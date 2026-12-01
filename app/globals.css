@@ -44,12 +44,14 @@ body.screen { height: 100dvh; overflow: hidden; }
 .stage > .flow, .stage > .empty { grid-row: 2; }
 .stage > .info { grid-row: 3; }
 .flow {
-  --ph: min(60dvh, calc((100vw - 64px) * 1.5), 620px); /* altezza della locandina centrale */
+  /* altezza della locandina centrale: mai più dello spazio che resta davvero (in Per sala la fila di sale e giorni ne toglie) */
+  container-type: size;
+  --ph: min(60dvh, calc(100cqh - 24px), calc((100vw - 64px) * 1.5), 620px);
   --pw: calc(var(--ph) / 1.5);
   position: relative; z-index: 1; min-height: 0; perspective: 1100px; touch-action: pan-y; user-select: none;
 }
 .cov {
-  position: absolute; left: 50%; top: 52%; width: var(--pw); height: var(--ph); margin: calc(var(--ph) / -2) 0 0 calc(var(--pw) / -2);
+  position: absolute; left: 50%; top: 50%; width: var(--pw); height: var(--ph); margin: calc(var(--ph) / -2) 0 0 calc(var(--pw) / -2);
   transition: transform 0.55s var(--ease), opacity 0.45s var(--ease), filter 0.45s var(--ease);
   /* filo chiaro: le locandine rosse e arancio non si sciolgono nel fondo */
   border: 1px solid rgb(255 255 255 / 0.55); background: var(--or-d); display: block; padding: 0;
