@@ -19,6 +19,8 @@ export interface Cinema {
   id: CinemaId;
   city: import("./cities").CityId;
   name: string;
+  /** How a sentence starts with it, article included ("Il Godard", "L'Arlecchino"). */
+  called: string;
   lat: number;
   lng: number;
   /** Public page of the cinema (shown to users). */

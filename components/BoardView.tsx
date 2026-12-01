@@ -78,6 +78,13 @@ export function BoardView({ board }: { board: Board }) {
   }, [board.films, day, firstBusyDay, now, dayKey]);
   const selHall = hall && near.has(hall) ? hall : (halls.find((h) => busy.has(h.id))?.id ?? halls[0]?.id ?? null);
   const selDay = day ?? firstBusyDay;
+  // a hall with nothing ahead at all: its source has not published the new programme yet (not "closed today")
+  const unpublished = useMemo(() => {
+    const c = board.cinemas.find((x) => x.id === selHall);
+    if (!c || c.todayOnly) return null;
+    return board.films.some((f) => f.screenings.some((r) => r.cinemaId === c.id && new Date(r.startsAt) > now)) ? null : c;
+  }, [board.cinemas, board.films, selHall, now]);
+  const month = useMemo(() => new Intl.DateTimeFormat("it-IT", { timeZone: city.tz, month: "long" }).format(now), [city.tz, now]);
 
   const list: Item[] = useMemo(() => {
     if (tab === "sala") {
@@ -262,7 +269,9 @@ export function BoardView({ board }: { board: Board }) {
           <p className="empty">
             {halls.length === 0
               ? "Nessuna sala d'essai in questo raggio: allargalo dalle impostazioni."
-              : tab === "sala"
+              : tab === "sala" && unpublished
+                ? `${unpublished.called} non ha ancora pubblicato il programma di ${month}`
+                : tab === "sala"
                 ? "Nessuna proiezione in questa sala, in questo giorno."
                 : "Niente in programma qui, per ora."}
           </p>
