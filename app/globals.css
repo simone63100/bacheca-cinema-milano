@@ -293,4 +293,6 @@ body.screen { height: 100dvh; overflow: hidden; }
 }
 .days button small { font-size: 13px; font-weight: 400; }
 .days button[aria-checked="true"] { background: var(--chip); color: var(--on-chip); }
-@media (min-width: 900px) { .halls { justify-content: center; } .days { max-width: 520px; margin: 0 auto; width: 100%; } }
+/* centrata quando ci sta, allineata a sinistra quando deborda (Bologna, 14 sale): i margini auto si annullano
+   in overflow, mentre justify-content: center spingerebbe le prime sale fuori dallo scorrimento */
+@media (min-width: 900px) { .halls > :first-child { margin-left: auto; } .halls > :last-child { margin-right: auto; } .days { max-width: 520px; margin: 0 auto; width: 100%; } }
