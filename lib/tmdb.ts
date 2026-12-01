@@ -17,6 +17,27 @@ export interface TmdbDetails extends TmdbMovie {
   trailer?: string;
 }
 
+/** Latin script only (accents and punctuation allowed): "Shōhei Imamura" yes, "今村昌平" no. */
+export const isLatin = (s: string) => !/[^\p{Script=Latin}\p{P}\p{Zs}\p{M}]/u.test(s);
+
+export type Crew = { id: number; job: string; name: string };
+
+/**
+ * Director names in Latin script. TMDB localises crew names and, when a person has no Italian (or
+ * Spanish) name, falls back to the original script (今村昌平, اصغر فرهادی). The English credits carry
+ * the romanised name: take it, matched by person id, only where the local one is not Latin.
+ */
+export function directorNames(local: Crew[], en: Crew[] | null): string[] {
+  const enName = new Map((en ?? []).filter((c) => c.job === "Director").map((c) => [c.id, c.name]));
+  return local
+    .filter((c) => c.job === "Director")
+    .map((c) => {
+      if (isLatin(c.name)) return c.name;
+      const alt = enName.get(c.id);
+      return alt && isLatin(alt) ? alt : c.name;
+    });
+}
+
 const BASE = "https://api.themoviedb.org/3";
 const cache = new Map<string, Promise<unknown>>();
 
@@ -63,13 +84,17 @@ export const tmdb = {
     const r = await get<
       TmdbMovie & {
         runtime?: number;
-        credits: { crew: { job: string; name: string }[] };
+        credits: { crew: Crew[] };
         videos: { results: { site: string; type: string; key: string; iso_639_1: string }[] };
       }
     >(`/movie/${id}`, { language, append_to_response: "credits,videos", include_video_language: `${language.slice(0, 2)},en,null` });
     const trailer =
       r.videos.results.find((v) => v.site === "YouTube" && v.type === "Trailer" && v.iso_639_1 === language.slice(0, 2)) ??
       r.videos.results.find((v) => v.site === "YouTube" && v.type === "Trailer");
+    const local = r.credits.crew.filter((c) => c.job === "Director");
+    const en = local.every((c) => isLatin(c.name))
+      ? null
+      : await get<{ crew: Crew[] }>(`/movie/${id}/credits`, { language: "en-US" }).then((x) => x.crew, () => null);
     return {
       id: r.id,
       title: r.title,
@@ -78,7 +103,7 @@ export const tmdb = {
       poster_path: r.poster_path,
       vote_count: r.vote_count,
       runtime: r.runtime,
-      directors: r.credits.crew.filter((c) => c.job === "Director").map((c) => c.name),
+      directors: directorNames(local, en),
       trailer: trailer ? `https://www.youtube.com/watch?v=${trailer.key}` : undefined,
     };
   },

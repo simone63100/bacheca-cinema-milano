@@ -9,7 +9,7 @@ import { q } from "./db";
 import { evaluateUser, type FomoFilm, type FomoScreening, type FomoUser } from "./fomo";
 import { freshness } from "./freshness";
 import { matchTitle, normalizeTitle } from "./match";
-import { notFoundAsNull, posterUrl, tmdb } from "./tmdb";
+import { isLatin, notFoundAsNull, posterUrl, tmdb } from "./tmdb";
 import { FALLBACK_ACCENT, posterAccent } from "./accent";
 
 /** Glow colour for films that have a poster but no colour yet; 6 posters at a time. */
@@ -61,7 +61,6 @@ export async function storeSpanishPoster(filmId: number, tmdbId: number) {
   if (es.poster_path) await q("UPDATE films SET poster_es = $2 WHERE id = $1", [filmId, posterUrl(es.poster_path)]);
 }
 
-const isLatin = (s: string) => !/[^\p{Script=Latin}\p{P}\p{Zs}\p{M}]/u.test(s);
 
 async function resolveFilm(key: string, sample: Screening, rows: Screening[], now: Date, city: City): Promise<number> {
   // a "none" is retried after a week: it may come from a run where the film page (director, year) failed
@@ -95,7 +94,7 @@ async function resolveFilm(key: string, sample: Screening, rows: Screening[], no
       return insertUnmatched(key, sample, rows, now);
     }
     const year = d.release_date ? Number(d.release_date.slice(0, 4)) : null;
-    // TMDB sometimes names directors in their own script (黒沢清): the cinema's spelling reads better
+    // tmdb.details already romanises directors from the English credits; if even those are not Latin, the cinema's spelling reads better
     const printedDirector = rows.find((r) => r.director)?.director;
     const director = d.directors.length && d.directors.every(isLatin) ? d.directors.join(", ") : (printedDirector ?? (d.directors.join(", ") || null));
     const ins = await q<{ id: number }>(
