@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+// avoid-ai-design-ignore: I3 (check = step done, chevron = back: state icons, not decoration)
 import { Check, ChevronLeft, Circle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useActionState, useRef, useState } from "react";
@@ -7,6 +8,7 @@ import { authClient } from "@/lib/auth/client";
 import { connectLetterboxd, savePlace, uploadCsv, type SaveState } from "@/lib/account";
 import { CITIES, cityById, cityNear, type CityId } from "@/lib/cities";
 import { defaultPlace } from "@/lib/view";
+import { Logo } from "./Logo";
 
 export interface AccountData {
   email: string;
@@ -140,6 +142,7 @@ export function SignIn() {
   return (
     <main className="auth">
       <Back />
+      <Logo width={168} className="auth-logo" />
       <h1 className="disp">{mode === "reset" ? "Nuova password" : "Account Bijoux"}</h1>
       <p className="lede">
         {mode === "reset"
@@ -149,10 +152,10 @@ export function SignIn() {
 
       {mode !== "reset" && (
         <div className="views auth-switch" role="group" aria-label="Accesso">
-          <button type="button" aria-pressed={mode === "signin"} onClick={() => switchTo("signin")}>
+          <button type="button" aria-pressed={mode === "signin"} data-text="Entra" onClick={() => switchTo("signin")}>
             Entra
           </button>
-          <button type="button" aria-pressed={mode === "signup"} onClick={() => switchTo("signup")}>
+          <button type="button" aria-pressed={mode === "signup"} data-text="Crea account" onClick={() => switchTo("signup")}>
             Crea account
           </button>
         </div>
@@ -280,6 +283,7 @@ export function AccountView({ data }: { data: AccountData }) {
   return (
     <main className="auth">
       <Back />
+      <Logo width={168} className="auth-logo" />
       <h1 className="disp">Impostazioni</h1>
       <p className="lede">{ready ? `Pronto. Ti scriviamo a ${data.email} quando stai per perderti un film.` : `Due passi e ti scriviamo a ${data.email} quando stai per perderti un film.`}</p>
 

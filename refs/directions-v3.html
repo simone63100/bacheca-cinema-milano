@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Bijoux — direzioni v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #2a2a2a; color: #ddd; font: 15px/1.4 system-ui; padding: 40px; }
+  .dir { margin-bottom: 64px; }
+  .dir > h2 { font: 600 22px system-ui; color: #fff; margin-bottom: 4px; }
+  .dir > p { color: #bbb; max-width: 1100px; margin-bottom: 18px; }
+  .frames { display: flex; gap: 32px; align-items: flex-start; }
+  .cap { color: #999; font-size: 13px; margin-top: 8px; }
+  .f { position: relative; overflow: hidden; display: grid; grid-template-rows: 1fr auto; }
+  .m { width: 390px; height: 844px; }
+  .d { width: 1280px; height: 800px; }
+
+  /* cover flow mock, shared */
+  .stage { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 0; }
+  .flow { position: relative; perspective: 1100px; --ph: min(62%, 560px); }
+  .m .flow { --pw: 290px; --ph: 435px; }
+  .d .flow { --pw: 330px; --ph: 495px; }
+  .cov { position: absolute; left: 50%; top: 50%; width: var(--pw); height: var(--ph); margin: calc(var(--ph) / -2) 0 0 calc(var(--pw) / -2); }
+  .cov img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cov[data-p="0"] { z-index: 5; }
+  .cov[data-p="1"] { transform: translateX(calc(var(--pw) * .78)) rotateY(-62deg) scale(.82); z-index: 4; }
+  .cov[data-p="-1"] { transform: translateX(calc(var(--pw) * -.78)) rotateY(62deg) scale(.82); z-index: 4; }
+  .cov[data-p="2"] { transform: translateX(calc(var(--pw) * 1.08)) rotateY(-62deg) scale(.72); z-index: 3; }
+  .cov[data-p="-2"] { transform: translateX(calc(var(--pw) * -1.08)) rotateY(62deg) scale(.72); z-index: 3; }
+  .d .cov[data-p="1"] { transform: translateX(calc(var(--pw) * 1.05)) rotateY(-55deg) scale(.86); }
+  .d .cov[data-p="-1"] { transform: translateX(calc(var(--pw) * -1.05)) rotateY(55deg) scale(.86); }
+  .d .cov[data-p="2"] { transform: translateX(calc(var(--pw) * 1.6)) rotateY(-55deg) scale(.76); }
+  .d .cov[data-p="-2"] { transform: translateX(calc(var(--pw) * -1.6)) rotateY(55deg) scale(.76); }
+  .cov:not([data-p="0"]) { filter: brightness(.5) saturate(.8); }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 0 12px 10px 20px; }
+  .views { display: flex; gap: 24px; }
+  .views span { min-height: 44px; display: inline-flex; align-items: center; }
+  .ico { width: 44px; height: 44px; display: grid; place-items: center; }
+
+  /* ================= A — Luce di sala ================= */
+  .A { --h: 35; --acc: oklch(0.72 0.17 var(--h)); --acc-t: oklch(0.82 0.12 var(--h));
+       --bg: oklch(0.17 0.022 var(--h)); --s1: oklch(0.22 0.026 var(--h)); --s2: oklch(0.27 0.03 var(--h));
+       --tx: oklch(0.95 0.012 var(--h)); --t2: oklch(0.76 0.03 var(--h)); --ln: oklch(0.95 0.02 var(--h) / .12);
+       background: var(--bg); color: var(--tx); font-family: Archivo, sans-serif; font-variation-settings: "wdth" 100; }
+  .A .cov { outline: 1px solid var(--ln); }
+  .A .cov[data-p="0"] { -webkit-box-reflect: below 2px linear-gradient(transparent 86%, rgb(255 255 255 / .1)); }
+  .A .flow { mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .A .info { text-align: center; padding: 0 24px 22px; }
+  .A .t { font: 500 32px/1.04 Newsreader, serif; font-variation-settings: "opsz" 72; letter-spacing: -.01em; text-wrap: balance; }
+  .d.A .t { font-size: 44px; }
+  .A .meta { color: var(--t2); font-size: 16px; margin-top: 6px; }
+  .A .next { margin-top: 10px; font-size: 16px; }
+  .A .next b { color: var(--acc-t); font-weight: 600; }
+  .A .num { font-variation-settings: "wdth" 75; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .A .views span { color: var(--t2); font-size: 16px; }
+  .A .views span.on { color: var(--tx); font-weight: 650; }
+  .A .ico { color: var(--t2); }
+  /* panel */
+  .A .panel { position: absolute; inset: 0 0 64px; background: var(--s1); display: grid; grid-template-rows: auto 1fr; }
+  .A .ph { display: grid; grid-template-columns: 72px 1fr 44px; gap: 16px; padding: 20px 12px 18px 20px; }
+  .A .ph img { width: 72px; height: 108px; object-fit: cover; border-radius: 3px; }
+  .A .ph h3 { font: 500 26px/1.05 Newsreader, serif; font-variation-settings: "opsz" 60; }
+  .A .ph .meta { font-size: 15px; margin-top: 4px; }
+  .A .tags { color: var(--t2); font-size: 15px; margin-top: 2px; }
+  .A .sc { font-variant-caps: all-small-caps; letter-spacing: .02em; }
+  .A .lk { display: flex; gap: 20px; margin-top: 8px; font-size: 15px; }
+  .A .lk a { color: var(--tx); text-underline-offset: .22em; text-decoration-color: var(--ln); text-decoration-thickness: 1px; }
+  .A .rows { padding: 4px 8px; list-style: none; }
+  .A .day { color: var(--t2); font-size: 14px; padding: 16px 12px 6px; }
+  .A .row { display: grid; grid-template-columns: 78px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; }
+  .A .row + .row { box-shadow: 0 -1px 0 var(--ln); }
+  .A .row .h { font: 600 26px/1 Archivo; font-variation-settings: "wdth" 72; font-variant-numeric: tabular-nums; }
+  .A .row .c { font-size: 16px; }
+  .A .row .c small { display: block; color: var(--t2); font-size: 14px; }
+  .A .row .a { font-size: 15px; color: var(--t2); display: flex; gap: 16px; }
+  .A .row.sel { background: var(--acc); color: oklch(0.18 0.03 var(--h)); box-shadow: none; }
+  .A .row.sel small, .A .row.sel .a { color: oklch(0.22 0.04 var(--h)); }
+  .A .row.sel + .row { box-shadow: none; }
+
+  /* ================= B — Foglio di sala ================= */
+  .B { --bg: #1f1f1f; --s1: #2a2a29; --tx: #efe9dd; --t2: #a9a398; --ln: rgb(239 233 221 / .14);
+       background: var(--bg); color: var(--tx); font-family: "Familjen Grotesk", sans-serif; }
+  .B .cov { outline: 1px solid rgb(239 233 221 / .25); }
+  .B .info { text-align: center; padding: 0 24px 22px; }
+  .B .t { font: 500 34px/1.02 "Bodoni Moda", serif; font-variation-settings: "opsz" 96; text-wrap: balance; }
+  .d.B .t { font-size: 48px; }
+  .B .meta { color: var(--t2); font: italic 400 17px "Bodoni Moda", serif; font-variation-settings: "opsz" 11; margin-top: 6px; }
+  .B .next { margin-top: 10px; font-size: 16px; }
+  .B .next i { font: italic 500 17px "Bodoni Moda"; }
+  .B .views span { color: var(--t2); font-size: 16px; }
+  .B .views span.on { color: var(--tx); text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+  .B .ico { color: var(--t2); }
+  .B .panel { position: absolute; inset: 0 0 64px; background: var(--bg); display: grid; grid-template-rows: auto 1fr; border-bottom: 1px solid var(--ln); }
+  .B .ph { padding: 24px 20px 18px; border-bottom: 1px solid var(--ln); display: grid; grid-template-columns: 1fr 44px; }
+  .B .ph h3 { font: 500 32px/1.02 "Bodoni Moda"; font-variation-settings: "opsz" 96; }
+  .B .ph .meta { font-size: 16px; }
+  .B .lk { display: flex; gap: 20px; margin-top: 10px; font-size: 15px; }
+  .B .lk a { color: var(--tx); text-underline-offset: .22em; }
+  .B .rows { list-style: none; padding: 0 20px; }
+  .B .day { font: italic 500 18px "Bodoni Moda"; padding: 18px 0 4px; }
+  .B .row { display: grid; grid-template-columns: 64px 1fr auto; align-items: baseline; gap: 12px; padding: 12px 0; border-top: 1px solid var(--ln); }
+  .B .row .h { font: 500 20px "Familjen Grotesk"; font-variant-numeric: tabular-nums; }
+  .B .row .c small { color: var(--t2); margin-left: 6px; }
+  .B .row .a { color: var(--t2); font-size: 15px; display: flex; gap: 14px; }
+  .B .row.sel { background: var(--tx); color: #1f1f1f; margin: 0 -20px; padding: 12px 20px; border-top-color: transparent; }
+  .B .row.sel small, .B .row.sel .a { color: #4a4740; }
+
+  /* ================= C — Titoli di testa ================= */
+  .C { --h: 35; --acc: oklch(0.74 0.17 var(--h)); --bg: oklch(0.14 0.02 var(--h)); --s1: oklch(0.2 0.03 var(--h));
+       --tx: #f4efe8; --t2: oklch(0.75 0.02 var(--h)); --ln: rgb(244 239 232 / .12);
+       background: var(--bg); color: var(--tx); font-family: Archivo, sans-serif; }
+  .C .info { padding: 0 20px 18px; text-align: left; }
+  .d.C .info { text-align: center; }
+  .C .t { font: 800 46px/.92 Archivo; font-variation-settings: "wdth" 62; letter-spacing: -.01em; text-wrap: balance; }
+  .d.C .t { font-size: 76px; }
+  .C .meta { color: var(--t2); font-size: 16px; margin-top: 8px; font-variation-settings: "wdth" 100; }
+  .C .next { margin-top: 6px; font-size: 16px; }
+  .C .next b { color: var(--acc); font-weight: 700; }
+  .C .views span { color: var(--t2); font: 500 17px Archivo; font-variation-settings: "wdth" 80; }
+  .C .views span.on { color: var(--tx); font-weight: 800; }
+  .C .ico { color: var(--t2); }
+  .C .panel { position: absolute; inset: 0 0 64px; background: var(--bg); display: grid; grid-template-rows: auto 1fr; }
+  .C .ph { padding: 22px 20px 14px; display: grid; grid-template-columns: 1fr 44px; }
+  .C .ph h3 { font: 800 40px/.92 Archivo; font-variation-settings: "wdth" 62; }
+  .C .ph .meta { margin-top: 6px; }
+  .C .lk { display: flex; gap: 20px; margin-top: 10px; font-size: 15px; }
+  .C .lk a { color: var(--tx); text-underline-offset: .22em; }
+  .C .rows { list-style: none; padding: 0 20px; }
+  .C .day { color: var(--t2); font: 600 15px Archivo; padding: 18px 0 6px; }
+  .C .row { display: grid; grid-template-columns: 96px 1fr; gap: 2px 14px; align-items: end; padding: 10px 0; border-top: 1px solid var(--ln); }
+  .C .row .h { font: 800 40px/.9 Archivo; font-variation-settings: "wdth" 62; grid-row: span 2; font-variant-numeric: tabular-nums; }
+  .C .row .a { color: var(--t2); font-size: 15px; display: flex; gap: 14px; }
+  .C .row.sel .h { color: var(--acc); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = {
+  f2001: "https://image.tmdb.org/t/p/w500/uvSRVMXGHaCeYAj2pCYNdC31b2u.jpg",
+  fjord: "https://image.tmdb.org/t/p/w500/e6qR7qbqxe66vh2ONZ8d5pCphA6.jpg",
+  mustang: "https://image.tmdb.org/t/p/w500/td0dZlkmJlXWIp8UkJPTJC39xFt.jpg",
+  marketa: "https://image.tmdb.org/t/p/w500/iAD1q8GOO1q1h6hRCXgslAxDHBY.jpg",
+  tenen: "https://image.tmdb.org/t/p/w500/duv8suhRosQiyi0OgYqH64PYS5d.jpg",
+};
+const order = ["mustang", "fjord", "f2001", "marketa", "tenen"];
+const flow = () => `<div class="flow">${order.map((k, i) => `<div class="cov" data-p="${i - 2}"><img src="${P[k]}" alt=""></div>`).join("")}</div>`;
+const ico = `<span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>`;
+const x = `<span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 6l12 12M18 6L6 18"/></svg></span>`;
+const bar = (D) => `<nav class="bar"><div class="views">${["Per te", "Stasera", "Per sala"].map((v, i) => `<span class="${i ? "" : "on"}">${v}</span>`).join("")}</div>${ico}</nav>`;
+
+const info = {
+  A: `<div class="info"><div class="t">2001: Odissea nello spazio</div><div class="meta">Stanley Kubrick, 1968</div><div class="next"><b>Ultime 2 sere.</b> Lunedì <span class="num">21:00</span> all’Arlecchino</div></div>`,
+  B: `<div class="info"><div class="t">2001: Odissea nello spazio</div><div class="meta">Stanley Kubrick, 1968</div><div class="next"><i>ultime due sere,</i> lunedì alle 21:00 all’Arlecchino</div></div>`,
+  C: `<div class="info"><div class="t">2001: Odissea nello spazio</div><div class="meta">Stanley Kubrick, 1968</div><div class="next"><b>Ultime 2 sere</b>, lunedì 21:00 all’Arlecchino</div></div>`,
+};
+const rowsData = [["Lunedì 30", [["21:00", "Cineteca Arlecchino", "0,6 km"]]], ["Mercoledì 2", [["18:00", "Cineteca Arlecchino", "0,6 km"], ["21:15", "Cinema Beltrade", "2,1 km"]]]];
+const panel = (D) => {
+  let i = 0;
+  const rows = rowsData.map(([day, rs]) => `<li class="day">${day}</li>` + rs.map(([h, c, km]) => {
+    const sel = i++ === 0 ? " sel" : "";
+    if (D === "C") return `<li class="row${sel}"><span class="h">${h}</span><span class="c">${c} <small style="color:var(--t2)">${km}, VO</small></span><span class="a"><span>Calendario</span><span>Biglietti</span></span></li>`;
+    return `<li class="row${sel}"><span class="h">${h}</span><span class="c">${c}<small>${km}${D === "A" ? ', <span class="sc">vo</span>' : ", v.o."}</small></span><span class="a"><span>Calendario</span><span>Biglietti</span></span></li>`;
+  }).join("")).join("");
+  const head = D === "A"
+    ? `<div class="ph"><img src="${P.f2001}" alt=""><div><h3>2001: Odissea nello spazio</h3><div class="meta">Stanley Kubrick, 1968, 141′</div><div class="tags"><span class="sc">vo</span>, restaurato</div><div class="lk"><a href="#">Trailer</a><a href="#">Letterboxd</a></div></div>${x}</div>`
+    : `<div class="ph"><div><h3>2001: Odissea nello spazio</h3><div class="meta">Stanley Kubrick, 1968, 141′${D === "B" ? ", restaurato" : " · restaurato".replace(" ·", ",")}</div><div class="lk"><a href="#">Trailer</a><a href="#">Letterboxd</a></div></div>${x}</div>`;
+  return `<div class="panel">${head}<ul class="rows">${rows}</ul></div>`;
+};
+const frame = (D, size, open) => `<div><div class="f ${size} ${D}"><div class="stage">${open ? panel(D) : flow() + info[D]}</div>${bar(D)}</div><div class="cap">${size === "m" ? "390" : "1280"} · ${open ? "pannello film" : "home Milano"}</div></div>`;
+
+const dirs = [
+  ["A", "A — Luce di sala (consigliata)", "Il colore lo dà la locandina centrale e governa tutta la stanza, in 60/30/10: il fondo è un tono scurissimo della locandina (OKLCH L 0.17), le superfici due gradini più chiari della stessa tinta, l’accento a piena forza solo su riga scelta, urgenza e focus. Via l’alone, via l’arancio fisso. Newsreader per i titoli (taglio editoriale, opsz alto, niente morbidezza Wes Anderson), Archivo per l’interfaccia con gli orari in larghezza stretta come un tabellone. Nel pannello gli orari diventano la colonna principale e le proiezioni si raggruppano per giorno."],
+  ["B", "B — Foglio di sala", "Monocromo antracite e carta, come il programma stampato di una cineteca: nessun colore d’interfaccia, l’unico colore sullo schermo sono le locandine. Bodoni Moda per titoli e giorni (il corsivo fa da secondo livello al posto del colore), Familjen Grotesk per il resto. Selezione = riga invertita carta su nero, urgenza = corsivo. Più severa e più sicura sul contrasto; rischio: senza colore l’urgenza si nota meno."],
+  ["C", "C — Titoli di testa", "Una famiglia sola, Archivo, usata come i titoli di un film: titolo enorme in larghezza 62 e peso 800 allineato a sinistra sotto la Cover Flow, orari a 40px nella stessa forma. Fondo tinto dalla locandina come in A, accento solo sull’orario scelto e sull’urgenza. È la più riconoscibile, ma il titolo grande compete con la locandina e sui titoli lunghi va a tre righe."],
+];
+document.getElementById("root").innerHTML = dirs.map(([D, h, p]) => `<section class="dir"><h2>${h}</h2><p>${p}</p><div class="frames">${frame(D, "m", false)}${frame(D, "m", true)}${frame(D, "d", false)}</div></section>`).join("");
+</script>
+</body>
+</html>

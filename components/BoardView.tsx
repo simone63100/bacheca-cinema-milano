@@ -6,6 +6,7 @@ import type { Board, BoardFilm, BoardScreening } from "@/lib/board";
 import { distanceKm } from "@/lib/geo";
 import { CITIES, type CityId } from "@/lib/cities";
 import { calendarUrl, cinemasInRadius, clock, defaultPlace, fmtKm, letterboxdUrl, rankForYou, ribbon, tonight, trailerUrl } from "@/lib/view";
+import { Logo } from "./Logo";
 import { usePlace } from "./usePlace";
 
 type Tab = "perte" | "stasera" | "sala";
@@ -14,7 +15,6 @@ interface Item {
   rows: BoardScreening[];
 }
 
-const ORANGE = "#f08a1f";
 const TABS: [Tab, string][] = [
   ["perte", "Per te"],
   ["stasera", "Stasera"],
@@ -144,6 +144,19 @@ export function BoardView({ board }: { board: Board }) {
       );
   }, [openFilm, board.cinemas, place, now, tab, selHall]);
 
+  // the sheet reads like a timetable: one heading per day, rows keep their flat index for the keyboard
+  const panelGroups = useMemo(() => {
+    const out: { day: string; key: string; label: string; rows: ((typeof panelRows)[number] & { i: number })[] }[] = [];
+    panelRows.forEach((r, i) => {
+      const day = dayKey(r.s.startsAt);
+      const last = out[out.length - 1];
+      // rows are sorted by distance first, so a day can come back after a farther cinema: a new heading, new key
+      if (last?.day === day) last.rows.push({ ...r, i });
+      else out.push({ day, key: `${day}-${out.length}`, label: `${cap(longDay(r.s.startsAt))} ${dayNum(r.s.startsAt)}`, rows: [{ ...r, i }] });
+    });
+    return out;
+  }, [panelRows, dayKey, longDay, dayNum]);
+
   // ---- keyboard: arrows, Enter, Esc
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -194,17 +207,15 @@ export function BoardView({ board }: { board: Board }) {
 
   const urgency = cur ? ribbon(cur.rows, now, city.tz) : null;
   const first = cur?.rows[0];
-  const accent = (openFilm ?? cur?.f)?.accent ?? ORANGE;
   const tags = (f: BoardFilm) =>
     [
-      f.screenings.some((s) => s.vo) && "v.o.",
+      f.screenings.some((s) => s.vo) && "VO",
       (f.tags.includes("restauro") || f.screenings.some((s) => s.special)) && (f.tags.includes("classico") ? "restaurato" : "evento"),
       f.tags.includes("prima-visione") && "prima visione",
     ].filter(Boolean) as string[];
 
   return (
-    <div className="ipod" style={{ ["--accent" as string]: accent }}>
-      <h1 className="sr">Bijoux, cinema d&apos;essai a {city.name}</h1>
+    <div className="ipod">
       {board.freshness.banner && (
         <p className="stale" role="status">
           {board.freshness.banner}
@@ -212,7 +223,7 @@ export function BoardView({ board }: { board: Board }) {
       )}
 
       <main className="stage" data-open={openFilm ? "true" : "false"}>
-        <div className="glow" aria-hidden="true" />
+        <h1 className="sr">Bijoux, cinema d&apos;essai a {city.name}</h1>
         {tab === "sala" && !openFilm && (
           <div className="picker">
             <div className="halls" role="radiogroup" aria-label="Sala">
@@ -310,13 +321,9 @@ export function BoardView({ board }: { board: Board }) {
                 drag.current = null;
               }}
             >
-              <button type="button" className="thumb" onClick={close} aria-label="Torna alle locandine">
-                <Poster f={openFilm} eager />
-              </button>
               <div>
                 <h2 className="disp">{openFilm.title}</h2>
-                <p className="meta">{[openFilm.director, openFilm.year, openFilm.runtime ? `${openFilm.runtime}′` : null].filter(Boolean).join(", ")}</p>
-                {tags(openFilm).length > 0 && <p className="tags">{tags(openFilm).join(", ")}</p>}
+                <p className="meta">{[openFilm.director, openFilm.year, openFilm.runtime ? `${openFilm.runtime}′` : null, ...tags(openFilm)].filter(Boolean).join(", ")}</p>
                 <p className="links">
                   <a href={trailerUrl(openFilm)} target="_blank" rel="noopener">
                     Trailer
@@ -333,34 +340,41 @@ export function BoardView({ board }: { board: Board }) {
             {panelRows.length === 0 ? (
               <p className="empty">Nessuna proiezione in programma.</p>
             ) : (
-              <ul className="rows" role="listbox" aria-label="Proiezioni" tabIndex={0}>
-                {panelRows.map(({ s, c, km }, i) => (
-                  <li
-                    key={`${c.id}-${s.startsAt}`}
-                    className="row"
-                    role="option"
-                    aria-selected={i === sel}
-                    data-row={i}
-                    data-testid="row"
-                    onClick={() => setSel(i)}
-                  >
-                    <span className="cin">{c.name}</span>
-                    <span className="km">{fmtKm(km)}</span>
-                    <span className="when">
-                      {cap(when(s.startsAt))}
-                      {s.vo && <span className="vo">v.o.</span>}
-                    </span>
-                    <span className="ra">
-                      <a href={calendarUrl(openFilm, s, c.name)} target="_blank" rel="noopener" aria-label={`Aggiungi al calendario: ${c.name}, ${when(s.startsAt)}`}>
-                        Calendario
-                      </a>
-                      <a href={s.url ?? c.url} target="_blank" rel="noopener">
-                        Biglietti
-                      </a>
-                    </span>
-                  </li>
+              // a plain list, not a listbox: each row holds links, and an option may not
+              <div className="rows" role="region" aria-label="Proiezioni" tabIndex={0}>
+                {panelGroups.map((g) => (
+                  <section key={g.key} aria-labelledby={`day-${g.key}`}>
+                    <h3 className="day" id={`day-${g.key}`}>
+                      {g.label}
+                    </h3>
+                    <ul>
+                      {g.rows.map(({ s, c, km, i }) => (
+                        <li
+                          key={`${c.id}-${s.startsAt}`}
+                          className="row"
+                          aria-current={i === sel ? "true" : undefined}
+                          data-row={i}
+                          data-testid="row"
+                          onClick={() => setSel(i)}
+                        >
+                          <span className="h">{hhmm(s.startsAt)}</span>
+                          <span className="c">
+                            {c.name} <small>{[fmtKm(km), s.vo && "VO"].filter(Boolean).join(", ")}</small>
+                          </span>
+                          <span className="a">
+                            <a href={calendarUrl(openFilm, s, c.name)} target="_blank" rel="noopener" aria-label={`Aggiungi al calendario: ${c.name}, ${when(s.startsAt)}`}>
+                              Calendario
+                            </a>
+                            <a href={s.url ?? c.url} target="_blank" rel="noopener">
+                              Biglietti
+                            </a>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 ))}
-              </ul>
+              </div>
             )}
           </section>
         )}
@@ -374,7 +388,11 @@ export function BoardView({ board }: { board: Board }) {
             </h2>
             {(cur.f.director || cur.f.year) && <p className="meta">{[cur.f.director, cur.f.year].filter(Boolean).join(", ")}</p>}
             {tab === "sala" && first ? (
-              <p className="next times">{cur.rows.map((r) => hhmm(r.startsAt)).join("  ·  ")}</p>
+              <p className="next times">
+                {cur.rows.map((r) => (
+                  <span key={r.startsAt}>{hhmm(r.startsAt)}</span>
+                ))}
+              </p>
             ) : first && (
               <p className={`next${urgency?.startsWith("ultima") || urgency === "solo oggi" ? " urgent" : ""}`}>
                 {/* one evening left: the line itself is the warning; several: say how many first */}
@@ -396,6 +414,7 @@ export function BoardView({ board }: { board: Board }) {
                 key={k}
                 type="button"
                 aria-pressed={tab === k}
+                data-text={label}
                 onClick={() => {
                   if (openFilm) close();
                   setTab(k);
@@ -414,6 +433,7 @@ export function BoardView({ board }: { board: Board }) {
       {settings && (
         <div className="sheet-scrim" onClick={() => setSettings(false)}>
           <section className="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-h" onClick={(e) => e.stopPropagation()}>
+            <Logo width={132} className="sheet-logo" />
             <div className="sheet-head">
               <h2 id="settings-h" className="disp">
                 Impostazioni

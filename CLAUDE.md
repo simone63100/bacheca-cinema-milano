@@ -1,6 +1,6 @@
 # Bijoux (bacheca-cinema-milano)
 
-Leggi prima `SPEC.md`: decisioni, fuori scope e pass bar. La direzione visiva è `refs/bijoux.html` sezione 1 "Mendl's".
+Leggi prima `SPEC.md`: decisioni, fuori scope e pass bar. La direzione visiva è `refs/orange-v1.html` sezione "A in arancio e bianco" (scelta di Simone, 2026-11-30), con le regole in `refs/charles-unemployed.md`. `films.accent` resta calcolato ma oggi la UI non lo usa.
 
 ## Comandi (pass bar)
 - `pnpm typecheck && pnpm lint && pnpm build`

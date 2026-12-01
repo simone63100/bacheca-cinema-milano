@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-/** WCAG 2 contrast on the real tokens in app/globals.css (TODO.md: AA on sabbia/bianco su nero e su arancio). */
+/** WCAG 2 contrast on the real tokens in app/globals.css (refs/orange-v1.html: bianco solo grande sull'arancio, inchiostro per il piccolo). */
 const css = readFileSync(path.join(__dirname, "..", "app", "globals.css"), "utf8");
 const token = (name: string) => {
   const m = css.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, "i"));
@@ -21,23 +21,31 @@ const ratio = (a: string, b: string) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-describe("contrasto AA dei token", () => {
-  const pairs: [string, string][] = [
-    ["text", "bg"],
-    ["sand", "bg"],
-    ["orange", "bg"],
-    ["text", "panel"],
-    ["sand", "panel"],
-    ["orange", "panel"],
-    ["on-orange", "orange"],
+describe("contrasto AA dei token (stanza arancio, foglio bianco)", () => {
+  // testo piccolo: 4.5:1
+  const small: [string, string][] = [
+    ["ink", "or"], // inchiostro sulla stanza arancio
+    ["ink", "wh"], // inchiostro sul foglio
+    ["or-d", "wh"], // link e azioni sul foglio
   ];
-  for (const [fg, bg] of pairs) {
+  for (const [fg, bg] of small) {
     it(`${fg} su ${bg} ≥ 4.5:1`, () => {
       expect(ratio(token(fg), token(bg))).toBeGreaterThanOrEqual(4.5);
     });
   }
 
-  it("il bianco caldo su arancio NON passa: per questo il testo sui bottoni arancio è nero", () => {
-    expect(ratio(token("text"), token("orange"))).toBeLessThan(4.5);
+  // testo grande (>= 24px, o >= 19px in grassetto): 3:1
+  const large: [string, string][] = [
+    ["wh", "or"], // titoli, orari, voce attiva
+    ["or", "wh"], // orari sul foglio
+  ];
+  for (const [fg, bg] of large) {
+    it(`${fg} su ${bg} ≥ 3:1 (solo testo grande)`, () => {
+      expect(ratio(token(fg), token(bg))).toBeGreaterThanOrEqual(3);
+    });
+  }
+
+  it("il bianco sull'arancio NON passa come testo piccolo: per questo il testo piccolo è inchiostro", () => {
+    expect(ratio(token("wh"), token("or"))).toBeLessThan(4.5);
   });
 });

@@ -74,11 +74,11 @@ test("un link /film/<id> (mail FOMO) apre il pannello", async ({ page }) => {
   await expect(page.getByTestId("panel")).toBeVisible();
 });
 
-test("l'alone cambia colore passando da un film all'altro", async ({ page }) => {
+test("le frecce scorrono le locandine", async ({ page }) => {
   await ready(page);
   const seen = new Set<string>();
-  for (let i = 0; i < 8; i++) {
-    seen.add(await page.locator(".ipod").evaluate((el) => getComputedStyle(el).getPropertyValue("--accent").trim()));
+  for (let i = 0; i < 4; i++) {
+    seen.add((await page.getByTestId("cover-active").getAttribute("aria-label")) ?? "");
     await page.keyboard.press("ArrowRight");
   }
   expect(seen.size).toBeGreaterThan(1);
