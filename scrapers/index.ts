@@ -75,12 +75,24 @@ export async function readSource(def: ScraperDef): Promise<string> {
   return fetchText(url);
 }
 
-/** Live scrape of one cinema. A parser that finds nothing throws: 0 rows is an error, not a success. */
+/**
+ * 0 rows is an error, and so is a programme that is entirely in the past: a source that stopped
+ * updating (Godard's monthly PDF still on November in December) must fail loudly, not count as read.
+ */
+export function upcomingOrThrow(rows: Screening[], now: Date, name: string): Screening[] {
+  if (rows.length === 0) throw new Error(`${name}: 0 proiezioni lette`);
+  const upcoming = rows.filter((r) => new Date(r.startsAt) > now);
+  if (upcoming.length === 0) {
+    const last = rows.map((r) => r.startsAt).sort().at(-1);
+    throw new Error(`${name}: ${rows.length} proiezioni lette ma nessuna futura (l'ultima è ${last}): la fonte non è aggiornata`);
+  }
+  return rows;
+}
+
+/** Live scrape of one cinema. */
 export async function scrape(id: CinemaId, now = new Date()): Promise<Screening[]> {
   const def = SCRAPERS[id];
-  const rows = sanitize(def.parse(await readSource(def), now));
-  if (rows.length === 0) throw new Error(`${cinemaById(id).name}: 0 proiezioni lette`);
-  return rows;
+  return upcomingOrThrow(sanitize(def.parse(await readSource(def), now)), now, cinemaById(id).name);
 }
 
 export const ALL_CINEMA_IDS = CINEMAS.map((c) => c.id);

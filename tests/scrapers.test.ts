@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CINEMAS } from "@/lib/cinemas";
-import { SCRAPERS, sanitize } from "@/scrapers";
+import { SCRAPERS, sanitize, upcomingOrThrow } from "@/scrapers";
 import { pdfToText } from "@/scrapers/godard";
 import { cleanTitle } from "@/scrapers/_text";
 
@@ -103,5 +103,19 @@ describe("scraper delle 13 sale su fixture", () => {
   it("beltrade: scarta i segnaposto alle 06:00", async () => {
     const rows = sanitize(SCRAPERS.beltrade.parse(await load("beltrade.ics", "text"), FIXTURE_NOW));
     expect(rows.some((r) => /keep calm/i.test(r.title))).toBe(false);
+  });
+});
+
+describe("gate: programma solo nel passato", () => {
+  const row = (startsAt: string) => ({ cinemaId: "godard" as const, title: "Film", startsAt, vo: true, special: false, url: "https://x" });
+  const now = new Date("2026-12-01T03:00:00Z");
+  it("0 righe è un errore", () => {
+    expect(() => upcomingOrThrow([], now, "Cinema Godard")).toThrow(/0 proiezioni lette/);
+  });
+  it("righe tutte passate (PDF del mese prima) è un errore, non un successo", () => {
+    expect(() => upcomingOrThrow([row("2026-11-29T19:00:00Z"), row("2026-11-30T20:00:00Z")], now, "Cinema Godard")).toThrow(/nessuna futura/);
+  });
+  it("basta una proiezione futura", () => {
+    expect(upcomingOrThrow([row("2026-11-30T20:00:00Z"), row("2026-12-03T17:30:00Z")], now, "Cinema Godard")).toHaveLength(2);
   });
 });
