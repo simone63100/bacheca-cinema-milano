@@ -197,7 +197,7 @@ body.screen { height: 100dvh; overflow: hidden; }
 .bar-row { display: flex; align-items: center; justify-content: space-between; }
 .bar-tools { display: flex; }
 .views { display: flex; gap: 22px; }
-.views button { min-height: 44px; font-size: 19px; color: var(--on-room); display: inline-grid; justify-items: start; }
+.views button { min-height: 44px; font-size: 19px; color: var(--on-room); display: inline-grid; justify-items: start; align-content: center; }
 /* larghezza riservata al grassetto: la voce attiva non sposta le vicine */
 .views button::after { content: attr(data-text); font-weight: 700; visibility: hidden; height: 0; overflow: hidden; }
 .views button[aria-pressed="true"] { color: var(--on-room-big); font-weight: 700; }
