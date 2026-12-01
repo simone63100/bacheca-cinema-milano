@@ -24,7 +24,7 @@ async function handle(request: Request): Promise<Response> {
   if (!CITIES.some((c) => c.id === cityId)) return new Response("unknown city", { status: 404 });
   const city = cityById(cityId);
   const now = new Date();
-  const site = (process.env.SITE_URL ?? "https://bijoux.ing-albertodimaria.workers.dev").replace(/\/$/, "");
+  const site = (process.env.SITE_URL ?? "https://bijouxfilms.com").replace(/\/$/, "");
   clearTmdbCache();
   const scraped = await Promise.all(
     cinemasIn(city.id).map(async (c) => {

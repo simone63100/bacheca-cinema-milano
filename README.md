@@ -4,7 +4,7 @@
 
 Bijoux reads the listings of independent cinemas (Milan, Rome, Bologna, Naples and Bogotá) every day. It matches each title to the right film and shows everything as a poster wall: what's on tonight, near you, and what is about to leave the screens. If you link your Letterboxd account, it emails you when a film from your watchlist is about to disappear.
 
-Live: **https://bijoux.ing-albertodimaria.workers.dev**
+Live: **https://bijouxfilms.com**
 
 <p>
   <img src="docs/screens/home-390.png" width="260" alt="Bijoux on a phone: Cover Flow of the posters on today">

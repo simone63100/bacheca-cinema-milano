@@ -1,7 +1,7 @@
 /** pnpm screens [baseUrl] — home and panel at 390px and 1280px, tiled into docs/screens/confronto.png. */
 import { chromium } from "@playwright/test";
 
-const base = process.argv[2] ?? "https://bijoux.ing-albertodimaria.workers.dev";
+const base = process.argv[2] ?? "https://bijouxfilms.com";
 const browser = await chromium.launch();
 for (const [name, viewport] of [
   ["390", { width: 390, height: 844 }],
