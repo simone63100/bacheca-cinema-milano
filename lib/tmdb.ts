@@ -83,8 +83,9 @@ export const tmdb = {
     };
   },
 
+  /** A candidate TMDB has since removed (404) has no directors, it does not stop the match. */
   async directors(id: number): Promise<string[]> {
-    return (await tmdb.details(id)).directors;
+    return (await tmdb.details(id).catch(notFoundAsNull))?.directors ?? [];
   },
 
   /** Most popular person with that name working in Directing. */
@@ -105,5 +106,11 @@ export const tmdb = {
   },
 };
 
-export const posterUrl = (path: string | null | undefined, size: "w342" | "w500" | "w780" = "w500") =>
+/** `.catch(notFoundAsNull)`: a TMDB 404 (film removed or merged) becomes null, anything else still throws. */
+export function notFoundAsNull(e: unknown): null {
+  if (e instanceof Error && /^TMDB 404 /.test(e.message)) return null;
+  throw e;
+}
+
+export const posterUrl =(path: string | null | undefined, size: "w342" | "w500" | "w780" = "w500") =>
   path ? `https://image.tmdb.org/t/p/${size}${path}` : null;

@@ -16,3 +16,11 @@ describe("similarità dei titoli", () => {
     expect(titleVariants("Pulse (Kairo)")).toEqual(expect.arrayContaining(["Pulse", "Kairo"]));
   });
 });
+
+describe("TMDB 404", () => {
+  it("un film rimosso da TMDB diventa null, gli altri errori restano errori", async () => {
+    const { notFoundAsNull } = await import("@/lib/tmdb");
+    expect(notFoundAsNull(new Error("TMDB 404 su /movie/263525"))).toBeNull();
+    expect(() => notFoundAsNull(new Error("TMDB 429 su /search/movie"))).toThrow(/429/);
+  });
+});

@@ -9,7 +9,7 @@ import { q } from "./db";
 import { evaluateUser, type FomoFilm, type FomoScreening, type FomoUser } from "./fomo";
 import { freshness } from "./freshness";
 import { matchTitle, normalizeTitle } from "./match";
-import { posterUrl, tmdb } from "./tmdb";
+import { notFoundAsNull, posterUrl, tmdb } from "./tmdb";
 import { FALLBACK_ACCENT, posterAccent } from "./accent";
 
 /** Glow colour for films that have a poster but no colour yet; 6 posters at a time. */
@@ -87,7 +87,13 @@ async function resolveFilm(key: string, sample: Screening, rows: Screening[], no
       if (city.tmdbLang === "es-CO" && !existing[0].poster_es) await storeSpanishPoster(existing[0].id, tmdbId);
       return existing[0].id;
     }
-    const d = await tmdb.details(tmdbId);
+    const d = await tmdb.details(tmdbId).catch(notFoundAsNull);
+    if (!d) {
+      // TMDB removed the film (Bologna, 2026-12-01: /movie/263525 → 404 stopped the whole run).
+      // Forget the match and keep the cinema's own title, like an unmatched film.
+      await q("UPDATE title_matches SET tmdb_id = NULL, method = 'none', created_at = now() WHERE title_key = $1", [key]);
+      return insertUnmatched(key, sample, rows, now);
+    }
     const year = d.release_date ? Number(d.release_date.slice(0, 4)) : null;
     // TMDB sometimes names directors in their own script (黒沢清): the cinema's spelling reads better
     const printedDirector = rows.find((r) => r.director)?.director;
@@ -102,6 +108,11 @@ async function resolveFilm(key: string, sample: Screening, rows: Screening[], no
     return ins[0].id;
   }
 
+  return insertUnmatched(key, sample, rows, now);
+}
+
+/** A film without TMDB: the cinema's title, keyed by the normalised title. */
+async function insertUnmatched(key: string, sample: Screening, rows: Screening[], now: Date): Promise<number> {
   const ins = await q<{ id: number }>(
     `INSERT INTO films (title, director, year, tags, title_key, poster) VALUES ($1,$2,$3,$4,$5,$6)
      ON CONFLICT (title_key) DO UPDATE SET tags = EXCLUDED.tags, poster = COALESCE(films.poster, EXCLUDED.poster),
