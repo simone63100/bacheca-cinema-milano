@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Fraunces, Newsreader } from "next/font/google";
+import { THEME_BOOT } from "@/lib/theme";
 import "./globals.css";
 
 // titles: Newsreader with its optical sizes; UI: Archivo, whose width axis gives the condensed showtimes
@@ -17,7 +18,11 @@ export const viewport: Viewport = { themeColor: "#e8500a", width: "device-width"
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${newsreader.variable} ${archivo.variable} ${fraunces.variable}`}>
+    // the boot script may set data-theme before React hydrates: that difference is expected
+    <html lang="it" className={`${newsreader.variable} ${archivo.variable} ${fraunces.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

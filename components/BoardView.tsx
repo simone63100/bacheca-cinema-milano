@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { SlidersHorizontal, X } from "lucide-react";
+import { Moon, SlidersHorizontal, Sun, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Board, BoardFilm, BoardScreening } from "@/lib/board";
 import { distanceKm } from "@/lib/geo";
@@ -8,6 +8,7 @@ import { CITIES, type CityId } from "@/lib/cities";
 import { calendarUrl, cinemasInRadius, clock, defaultPlace, fmtKm, letterboxdUrl, rankForYou, ribbon, tonight, trailerUrl } from "@/lib/view";
 import { Logo } from "./Logo";
 import { usePlace } from "./usePlace";
+import { useTheme } from "./useTheme";
 
 type Tab = "perte" | "stasera" | "sala";
 interface Item {
@@ -49,6 +50,7 @@ export function BoardView({ board }: { board: Board }) {
   const [openId, setOpenId] = useState<number | null>(null);
   const [sel, setSel] = useState(0);
   const [settings, setSettings] = useState(false);
+  const { theme, toggle } = useTheme();
   const [now, setNow] = useState(() => new Date(board.generatedAt));
   const pushed = useRef(false);
 
@@ -433,9 +435,14 @@ export function BoardView({ board }: { board: Board }) {
               </button>
             ))}
           </div>
-          <button type="button" className="icon" onClick={() => setSettings(true)} aria-label="Impostazioni: posizione e raggio" aria-haspopup="dialog">
-            <SlidersHorizontal size={20} strokeWidth={1.5} />
-          </button>
+          <div className="bar-tools">
+            <button type="button" className="icon" onClick={toggle} aria-label="Tema scuro" aria-pressed={theme === "dark"}>
+              {theme === "dark" ? <Sun size={20} strokeWidth={1.5} /> : <Moon size={20} strokeWidth={1.5} />}
+            </button>
+            <button type="button" className="icon" onClick={() => setSettings(true)} aria-label="Impostazioni: posizione e raggio" aria-haspopup="dialog">
+              <SlidersHorizontal size={20} strokeWidth={1.5} />
+            </button>
+          </div>
         </div>
       </nav>
 

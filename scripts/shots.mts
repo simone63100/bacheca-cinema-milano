@@ -4,6 +4,15 @@ import { chromium } from "@playwright/test";
 const base = process.argv[2] ?? "http://localhost:3000";
 const out = process.argv[3] ?? ".shots";
 const browser = await chromium.launch();
+// THEME=dark: every context starts with the dark theme stored, as a returning user would
+if (process.env.THEME === "dark") {
+  const nc = browser.newContext.bind(browser);
+  browser.newContext = async (o?: Parameters<typeof nc>[0]) => {
+    const c = await nc(o);
+    await c.addInitScript({ content: "localStorage.setItem('bijoux.theme','dark')" });
+    return c;
+  };
+}
 for (const [name, viewport] of [
   ["390", { width: 390, height: 844 }],
   ["1280", { width: 1280, height: 800 }],

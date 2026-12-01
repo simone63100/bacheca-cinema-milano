@@ -49,3 +49,22 @@ describe("contrasto AA dei token (stanza arancio, foglio bianco)", () => {
     expect(ratio(token("wh"), token("or"))).toBeLessThan(4.5);
   });
 });
+
+describe("contrasto AA del tema buio", () => {
+  const small: [string, string][] = [
+    ["sand", "dark"], // testo piccolo sulla sala buia
+    ["cream", "dark-2"], // testo sul foglio degli orari
+    ["peach", "dark-2"], // link, giorni e orari sul foglio
+    ["peach", "dark"],
+    ["ink", "or"], // riga scelta, giorno scelto, bottone
+    ["ink", "cream"], // striscia di errore e di dati vecchi
+  ];
+  for (const [fg, bg] of small) {
+    it(`${fg} su ${bg} ≥ 4.5:1`, () => {
+      expect(ratio(token(fg), token(bg))).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+  it("cream su dark ≥ 4.5:1 (titoli e voce attiva)", () => {
+    expect(ratio(token("cream"), token("dark"))).toBeGreaterThanOrEqual(4.5);
+  });
+});

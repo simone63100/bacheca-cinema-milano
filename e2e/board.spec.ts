@@ -84,6 +84,20 @@ test("le frecce scorrono le locandine", async ({ page }) => {
   expect(seen.size).toBeGreaterThan(1);
 });
 
+test("il tema buio si accende dalla barra e resta dopo il ricaricamento", async ({ page }) => {
+  await ready(page);
+  const html = page.locator("html");
+  await expect(html).not.toHaveAttribute("data-theme", "dark"); // arancio di partenza
+  const toggle = page.getByRole("button", { name: "Tema scuro" });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Tema scuro" }).click();
+  await expect(html).not.toHaveAttribute("data-theme", "dark");
+});
+
 test.describe("a Bogotá", () => {
   const SANTAFE_AREA = { latitude: 4.7465, longitude: -74.0462 }; // Toberín, near Santafé
   test.use({ geolocation: SANTAFE_AREA, timezoneId: "America/Bogota" });
