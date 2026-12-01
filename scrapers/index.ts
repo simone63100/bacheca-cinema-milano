@@ -10,8 +10,11 @@ import * as cineColombia from "./cine-colombia";
 import * as cinemateca from "./cinemateca-bogota";
 import * as cinemino from "./cinemino";
 import * as colosseo from "./colosseo";
+import * as farnese from "./farnese";
+import * as galliera from "./galliera";
 import * as godard from "./godard";
 import * as palestrina from "./palestrina";
+import * as troisi from "./troisi";
 
 export interface ScraperDef {
   id: CinemaId;
@@ -23,6 +26,10 @@ export interface ScraperDef {
 }
 
 const src = (id: CinemaId) => cinemaById(id).source;
+
+/** A cinema read with a shared parser, fixture named after its id. */
+const t18 = (id: CinemaId): ScraperDef => ({ id, fixture: `${id}.html`, format: "text", parse: (b) => parse18tickets(b, id) });
+const mp = (id: CinemaId): ScraperDef => ({ id, fixture: `${id}.html`, format: "text", parse: (b, n) => parseMovieplayer(b, id, src(id), n) });
 
 export const SCRAPERS: Record<CinemaId, ScraperDef> = {
   palestrina: { id: "palestrina", fixture: "palestrina.html", format: "text", parse: (b, n) => palestrina.parse(b, n, src("palestrina")) },
@@ -38,6 +45,40 @@ export const SCRAPERS: Record<CinemaId, ScraperDef> = {
   ariosto: { id: "ariosto", fixture: "ariosto.html", format: "text", parse: (b) => parse18tickets(b, "ariosto") },
   centrale: { id: "centrale", fixture: "centrale.html", format: "text", parse: (b, n) => parseMovieplayer(b, "centrale", src("centrale"), n) },
   mexico: { id: "mexico", fixture: "mexico.html", format: "text", parse: (b, n) => parseMovieplayer(b, "mexico", src("mexico"), n) },
+  // Roma
+  "nuovo-olimpia": { id: "nuovo-olimpia", fixture: "nuovo-olimpia.html", format: "text", parse: (b) => parse18tickets(b, "nuovo-olimpia") },
+  "quattro-fontane": { id: "quattro-fontane", fixture: "quattro-fontane.html", format: "text", parse: (b) => parse18tickets(b, "quattro-fontane") },
+  "giulio-cesare": { id: "giulio-cesare", fixture: "giulio-cesare.html", format: "text", parse: (b) => parse18tickets(b, "giulio-cesare") },
+  greenwich: { id: "greenwich", fixture: "greenwich.html", format: "text", parse: (b) => parse18tickets(b, "greenwich") },
+  mignon: { id: "mignon", fixture: "mignon.html", format: "text", parse: (b) => parse18tickets(b, "mignon") },
+  troisi: { id: "troisi", fixture: "troisi.html", format: "text", parse: (b) => troisi.parse(b, src("troisi")) },
+  farnese: { id: "farnese", fixture: "farnese.html", format: "text", parse: (b) => farnese.parse(b, src("farnese")) },
+  "nuovo-sacher": { id: "nuovo-sacher", fixture: "nuovo-sacher.html", format: "text", parse: (b, n) => parseMovieplayer(b, "nuovo-sacher", src("nuovo-sacher"), n) },
+  eden: { id: "eden", fixture: "eden.html", format: "text", parse: (b, n) => parseMovieplayer(b, "eden", src("eden"), n) },
+  intrastevere: { id: "intrastevere", fixture: "intrastevere.html", format: "text", parse: (b, n) => parseMovieplayer(b, "intrastevere", src("intrastevere"), n) },
+  tibur: { id: "tibur", fixture: "tibur.html", format: "text", parse: (b, n) => parseMovieplayer(b, "tibur", src("tibur"), n) },
+  // Bologna
+  "modernissimo-bo": t18("modernissimo-bo"),
+  lumiere: t18("lumiere"),
+  cervi: t18("cervi"),
+  fossolo: t18("fossolo"),
+  medica: t18("medica"),
+  jolly: t18("jolly"),
+  "arlecchino-bo": t18("arlecchino-bo"),
+  odeon: mp("odeon"),
+  rialto: mp("rialto"),
+  "roma-dessai": mp("roma-dessai"),
+  europa: mp("europa"),
+  chaplin: mp("chaplin"),
+  bellinzona: mp("bellinzona"),
+  galliera: { id: "galliera", fixture: "galliera.html", format: "text", parse: (b, n) => galliera.parse(b, src("galliera"), n) },
+  // Napoli
+  metropolitan: t18("metropolitan"),
+  "modernissimo-na": mp("modernissimo-na"),
+  vittoria: mp("vittoria"),
+  "america-hall": mp("america-hall"),
+  filangieri: mp("filangieri"),
+  plaza: mp("plaza"),
   "cinecolombia-santafe": {
     id: "cinecolombia-santafe",
     fixture: "cine-colombia-santafe.json",

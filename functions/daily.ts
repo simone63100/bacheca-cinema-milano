@@ -1,5 +1,5 @@
 /**
- * Neon Function `daily` — one Neon schedule trigger per city (never GitHub Actions): /milano daily, /bogota on Thursdays.
+ * Neon Function `daily` — one Neon schedule trigger per city (never GitHub Actions): /milano, /roma, /bologna and /napoli daily, /bogota on Thursdays.
  * scrape the city's cinemas → match TMDB → upsert → Letterboxd → FOMO mails → freshness guard.
  * DATABASE_URL is injected by Neon; TMDB_TOKEN, RESEND_API_KEY, MAIL_FROM, ADMIN_EMAIL,
  * SITE_URL, CRON_SECRET are function environment variables.
@@ -19,7 +19,7 @@ async function handle(request: Request): Promise<Response> {
   const manual = !!secret && request.headers.get("authorization") === `Bearer ${secret}`;
   if (request.method !== "POST" || !(fromTrigger || manual)) return new Response("not found", { status: 404 });
 
-  // one trigger per city: /milano (daily), /bogota (weekly, Thursdays). The path names the city.
+  // one trigger per city: /milano, /roma, /bologna, /napoli (daily), /bogota (weekly, Thursdays). The path names the city.
   const cityId = new URL(request.url).pathname.replace(/^\/+|\/+$/g, "") || "milano";
   if (!CITIES.some((c) => c.id === cityId)) return new Response("unknown city", { status: 404 });
   const city = cityById(cityId);

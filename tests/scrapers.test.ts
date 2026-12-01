@@ -100,6 +100,50 @@ describe("scraper delle 13 sale su fixture", () => {
     expect(rows.some((r) => !r.vo)).toBe(true);
   });
 
+  it("roma: 11 sale, 5 su 18tickets, 4 su movieplayer (solo oggi)", () => {
+    const roma = CINEMAS.filter((c) => c.city === "roma");
+    expect(roma).toHaveLength(11);
+    expect(roma.filter((c) => c.todayOnly).map((c) => c.id).sort()).toEqual(["eden", "intrastevere", "nuovo-sacher", "tibur"]);
+  });
+
+  it("troisi: JSON-LD, orari di Roma, data e VOS tolte dal titolo", async () => {
+    const rows = sanitize(SCRAPERS.troisi.parse(await load("troisi.html", "text"), FIXTURE_NOW));
+    expect(rows.length).toBeGreaterThan(50);
+    // "Butterfly Jam - 03/12/2026 13:15" → 12:15 UTC
+    expect(rows.find((r) => r.title === "Butterfly Jam" && r.startsAt === "2026-12-03T12:15:00.000Z")).toBeDefined();
+    expect(rows.some((r) => /\d{2}\/\d{2}\/\d{4}|cinemini|\bvos\b/i.test(r.title))).toBe(false);
+    expect(rows.some((r) => r.title === "Fjord" && r.vo)).toBe(true);
+    expect(rows.every((r) => r.url.startsWith("http"))).toBe(true);
+  });
+
+  it("farnese: una settimana, v.o. dall'orario, la nota di programmazione fuori dal titolo", async () => {
+    const rows = sanitize(SCRAPERS.farnese.parse(await load("farnese.html", "text"), FIXTURE_NOW));
+    const days = new Set(rows.map((r) => r.startsAt.slice(0, 10)));
+    expect(days.size).toBeGreaterThanOrEqual(6);
+    // "WILD HORSE NINE – dal 5 novembre": 17:15 ita, 19:15 vos ita on Tue 1 Dec
+    expect(rows.find((r) => r.title === "Wild Horse Nine" && r.startsAt === "2026-12-01T16:15:00.000Z")?.vo).toBe(false);
+    expect(rows.find((r) => r.title === "Wild Horse Nine" && r.startsAt === "2026-12-01T18:15:00.000Z")?.vo).toBe(true);
+    expect(rows.some((r) => /\bdal\b|dicembre|novembre/i.test(r.title))).toBe(false);
+    expect(rows.find((r) => r.title === "Il Corsetto")?.special).toBe(true);
+  });
+
+  it("bologna e napoli: 14 e 6 sale, nessun id in comune con altre città", () => {
+    expect(CINEMAS.filter((c) => c.city === "bologna")).toHaveLength(14);
+    expect(CINEMAS.filter((c) => c.city === "napoli")).toHaveLength(6);
+    expect(new Set(CINEMAS.map((c) => c.id)).size).toBe(CINEMAS.length);
+  });
+
+  it("galliera: agenda scritta a mano, anno dalla data del post, V.O.S. e ospiti dopo il titolo", async () => {
+    const rows = sanitize(SCRAPERS.galliera.parse(await load("galliera.html", "text"), FIXTURE_NOW));
+    expect(rows.length).toBeGreaterThan(20);
+    // "● martedì 1° dicembre / ore 21:00 L'ESSERE AMATO V.O.S.*" → 20:00 UTC
+    expect(rows.find((r) => r.startsAt === "2026-12-01T20:00:00.000Z")).toMatchObject({ title: "L’Essere Amato", vo: true });
+    // "ore 21.00" with a dot, guests in the room
+    expect(rows.find((r) => r.startsAt === "2026-12-03T20:00:00.000Z")).toMatchObject({ title: "Alice nel Paese dei Coloni", vo: true, special: true });
+    expect(rows.find((r) => r.startsAt === "2026-12-01T18:00:00.000Z")?.vo).toBe(false);
+    expect(rows.every((r) => r.startsAt.startsWith("2026-12"))).toBe(true);
+  });
+
   it("beltrade: scarta i segnaposto alle 06:00", async () => {
     const rows = sanitize(SCRAPERS.beltrade.parse(await load("beltrade.ics", "text"), FIXTURE_NOW));
     expect(rows.some((r) => /keep calm/i.test(r.title))).toBe(false);

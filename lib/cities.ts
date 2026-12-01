@@ -1,7 +1,7 @@
 import type { LatLng } from "./geo";
 import { distanceKm } from "./geo";
 
-export type CityId = "milano" | "bogota";
+export type CityId = "milano" | "roma" | "bologna" | "napoli" | "bogota";
 
 export interface City extends LatLng {
   id: CityId;
@@ -48,6 +48,76 @@ export const CITIES: City[] = [
       { label: "Bicocca / Niguarda", lat: 45.5148, lng: 9.2113 },
       { label: "Lambrate", lat: 45.4846, lng: 9.2398 },
       { label: "Corvetto", lat: 45.4405, lng: 9.2229 },
+    ],
+  },
+  {
+    id: "roma",
+    name: "Roma",
+    lat: 41.8986,
+    lng: 12.4769,
+    tz: "Europe/Rome",
+    tmdbLang: "it-IT",
+    tmdbRegion: "IT",
+    staleAfterHours: 26, // daily, like Milan: the movieplayer cinemas only list today
+    titles: "tmdb",
+    quartieri: [
+      { label: "Centro storico", lat: 41.8986, lng: 12.4769 },
+      { label: "Campo de' Fiori", lat: 41.8957, lng: 12.4722 },
+      { label: "Trastevere", lat: 41.8894, lng: 12.47 },
+      { label: "Testaccio", lat: 41.8766, lng: 12.4757 },
+      { label: "Prati", lat: 41.9073, lng: 12.4614 },
+      { label: "Monti", lat: 41.8947, lng: 12.493 },
+      { label: "Esquilino / Termini", lat: 41.8955, lng: 12.501 },
+      { label: "San Lorenzo", lat: 41.8976, lng: 12.515 },
+      { label: "Pigneto", lat: 41.8885, lng: 12.5285 },
+      { label: "Trieste / Salario", lat: 41.917, lng: 12.502 },
+      { label: "Flaminio", lat: 41.926, lng: 12.472 },
+      { label: "Ostiense / Garbatella", lat: 41.865, lng: 12.485 },
+      { label: "San Giovanni", lat: 41.886, lng: 12.507 },
+    ],
+  },
+  {
+    id: "bologna",
+    name: "Bologna",
+    lat: 44.4938,
+    lng: 11.3426,
+    tz: "Europe/Rome",
+    tmdbLang: "it-IT",
+    tmdbRegion: "IT",
+    staleAfterHours: 26,
+    titles: "tmdb",
+    quartieri: [
+      { label: "Piazza Maggiore", lat: 44.4938, lng: 11.3426 },
+      { label: "Università / Zamboni", lat: 44.4969, lng: 11.3524 },
+      { label: "Santo Stefano", lat: 44.491, lng: 11.35 },
+      { label: "Saragozza", lat: 44.4905, lng: 11.329 },
+      { label: "Manifattura / Porto", lat: 44.501, lng: 11.336 },
+      { label: "Stazione", lat: 44.5058, lng: 11.343 },
+      { label: "Bolognina", lat: 44.511, lng: 11.345 },
+      { label: "San Donato", lat: 44.504, lng: 11.37 },
+      { label: "Murri / Fossolo", lat: 44.483, lng: 11.38 },
+    ],
+  },
+  {
+    id: "napoli",
+    name: "Napoli",
+    lat: 40.8518,
+    lng: 14.2681,
+    tz: "Europe/Rome",
+    tmdbLang: "it-IT",
+    tmdbRegion: "IT",
+    staleAfterHours: 26,
+    titles: "tmdb",
+    quartieri: [
+      { label: "Centro storico", lat: 40.85, lng: 14.258 },
+      { label: "Toledo / Montesanto", lat: 40.846, lng: 14.249 },
+      { label: "Plebiscito", lat: 40.8358, lng: 14.2486 },
+      { label: "Chiaia", lat: 40.836, lng: 14.24 },
+      { label: "Vomero", lat: 40.845, lng: 14.232 },
+      { label: "Arenella", lat: 40.853, lng: 14.226 },
+      { label: "Posillipo", lat: 40.815, lng: 14.215 },
+      { label: "Fuorigrotta", lat: 40.827, lng: 14.195 },
+      { label: "Garibaldi", lat: 40.853, lng: 14.272 },
     ],
   },
   {
