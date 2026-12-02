@@ -5,9 +5,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Board, BoardFilm, BoardScreening } from "@/lib/board";
 import { distanceKm } from "@/lib/geo";
 import { CITIES, type CityId } from "@/lib/cities";
-import { calendarUrl, cinemasInRadius, clock, defaultPlace, fmtKm, letterboxdUrl, rankForYou, ribbon, tonight, trailerUrl } from "@/lib/view";
+import { savedId } from "@/lib/saved";
+import { calendarUrl, cinemasInRadius, clock, defaultPlace, fmtKm, letterboxdUrl, rankForYou, ribbon, trailerUrl } from "@/lib/view";
+import { isFilter, type Filter } from "@/lib/vetrina";
+import { categories } from "@/lib/categories";
 import { Logo } from "./Logo";
+import { Wraps } from "./Wraps";
 import { ReportForm } from "./ReportForm";
+import { SavedButton, SavedDialog, SavedNote, SavedPanel } from "./Saved";
+import { StaseraList, Star } from "./StaseraList";
+import { TimeTag } from "./TimeTag";
+import { useSaved } from "./useSaved";
 import { usePlace } from "./usePlace";
 import { useTheme } from "./useTheme";
 
@@ -42,11 +50,55 @@ function filmIdFromUrl(): number | null {
   return Number.isInteger(n) ? n : null;
 }
 
+const isTab = (v: string | null): v is Tab => v === "perte" || v === "stasera" || v === "sala";
+
+/** The address keeps the view and the filter (?view=stasera&f=vo), so a reload or a shared link lands there. */
+function urlWith(changes: Record<string, string | null>): string {
+  const q = new URLSearchParams(window.location.search);
+  for (const [k, v] of Object.entries(changes)) {
+    if (v == null) q.delete(k);
+    else q.set(k, v);
+  }
+  const s = q.toString();
+  return s ? `/?${s}` : "/";
+}
+
+/** Desktop layout from 1024px (spec "Confetteria", Modifica 4). */
+function useWide() {
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = matchMedia("(min-width: 1024px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return wide;
+}
+
 export function BoardView({ board }: { board: Board }) {
   const city = board.city;
   const { dayKey, hhmm, weekday, dayNum, when, longDay } = useMemo(() => clock(city.tz), [city.tz]);
   const { place, setPlace, locate, asking, denied, outside, switchCity } = usePlace(city);
-  const [tab, setTab] = useState<Tab>("perte");
+  const [tab, setTabState] = useState<Tab>("perte");
+  const [filter, setFilterState] = useState<Filter>("tutti");
+  const [savedOpen, setSavedOpen] = useState(false);
+  const wide = useWide();
+  const { ids: savedIds } = useSaved();
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const v = q.get("view"), f = q.get("f");
+    if (isTab(v)) setTabState(v);
+    if (isFilter(f)) setFilterState(f);
+  }, []);
+  const setTab = useCallback((t: Tab) => {
+    setTabState(t);
+    window.history.replaceState(window.history.state, "", urlWith({ view: t === "perte" ? null : t, f: t === "stasera" ? new URLSearchParams(window.location.search).get("f") : null }));
+  }, []);
+  const setFilter = useCallback((f: Filter) => {
+    setFilterState(f);
+    window.history.replaceState(window.history.state, "", urlWith({ f: f === "tutti" ? null : f }));
+  }, []);
   const [idx, setIdx] = useState(2);
   const [openId, setOpenId] = useState<number | null>(null);
   const [sel, setSel] = useState(0);
@@ -64,6 +116,7 @@ export function BoardView({ board }: { board: Board }) {
   const cinemaName = useCallback((id: string) => board.cinemas.find((c) => c.id === id)?.name ?? id, [board.cinemas]);
   const halls = useMemo(() => cinemasInRadius(board.cinemas, place), [board.cinemas, place]);
   const near = useMemo(() => new Set<string>(halls.map((c) => c.id)), [halls]);
+  const kmOf = useCallback((id: string) => halls.find((h) => h.id === id)?.km, [halls]);
 
   const days = useMemo(() => Array.from({ length: 7 }, (_, i) => dayKey(new Date(now.getTime() + i * 86_400_000))), [now, dayKey]);
   const [hall, setHall] = useState<string | null>(null);
@@ -96,10 +149,11 @@ export function BoardView({ board }: { board: Board }) {
         .filter((x) => x.rows.length)
         .sort((a, b) => a.rows[0].startsAt.localeCompare(b.rows[0].startsAt));
     }
-    const ranked = (tab === "perte" ? rankForYou(board.films, near, now) : tonight(board.films, near, now, city.tz)).slice(0, 24);
+    if (tab === "stasera") return []; // Stasera is the shop window list, not the carousel
+    const ranked = rankForYou(board.films, near, now).slice(0, 24);
     // symmetric composition: the best film in the middle, the runners-up on both sides
     return ranked.length >= 3 ? [ranked[2], ranked[1], ranked[0], ...ranked.slice(3)] : ranked;
-  }, [tab, board.films, near, now, selHall, selDay, dayKey, city.tz]);
+  }, [tab, board.films, near, now, selHall, selDay, dayKey]);
 
   const startIdx = tab !== "sala" && list.length >= 3 ? 2 : 0;
   useEffect(() => setIdx(startIdx), [startIdx, tab, place.lat, place.lng, place.radiusKm, selHall, selDay]);
@@ -113,7 +167,7 @@ export function BoardView({ board }: { board: Board }) {
     setOpenId(f.id);
     setSel(0);
     if (filmIdFromUrl() !== f.id) {
-      window.history.pushState({ film: f.id }, "", `/?film=${f.id}`);
+      window.history.pushState({ film: f.id }, "", urlWith({ film: String(f.id) }));
       pushed.current = true;
     }
   }, []);
@@ -122,7 +176,7 @@ export function BoardView({ board }: { board: Board }) {
       pushed.current = false;
       window.history.back();
     } else {
-      window.history.replaceState(null, "", "/");
+      window.history.replaceState(null, "", urlWith({ film: null }));
       setOpenId(null);
     }
   }, []);
@@ -175,6 +229,7 @@ export function BoardView({ board }: { board: Board }) {
         if (e.key === "Escape") setSettings(false);
         return;
       }
+      if (savedOpen) return; // the dialog handles its own keys
       if (openFilm) {
         if (e.key === "Escape" || e.key === "ArrowLeft") {
           e.preventDefault();
@@ -194,7 +249,7 @@ export function BoardView({ board }: { board: Board }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [openFilm, panelRows.length, close, move, open, cur, settings]);
+  }, [openFilm, panelRows.length, close, move, open, cur, settings, savedOpen]);
 
   useEffect(() => {
     document.querySelector(`[data-row="${sel}"]`)?.scrollIntoView({ block: "nearest" });
@@ -217,10 +272,13 @@ export function BoardView({ board }: { board: Board }) {
 
   const urgency = cur ? ribbon(cur.rows, now, city.tz) : null;
   const first = cur?.rows[0];
-  const tags = (f: BoardFilm) =>
+  // watchlist ids arrive with the board for a signed-in user with Letterboxd (step 3); empty otherwise
+  const watch = useMemo(() => new Set<number>(board.watch ?? []), [board.watch]);
+  const inWatch = useCallback((f: BoardFilm) => f.tmdbId != null && watch.has(f.tmdbId), [watch]);
+  // what the labels do not already say: an event that is not a restoration, a first release
+  const notes = (f: BoardFilm) =>
     [
-      f.screenings.some((s) => s.vo) && "VO",
-      (f.tags.includes("restauro") || f.screenings.some((s) => s.special)) && (f.tags.includes("classico") ? "restaurato" : "evento"),
+      !f.tags.includes("restauro") && f.screenings.some((s) => s.special) && "evento",
       f.tags.includes("prima-visione") && "prima visione",
     ].filter(Boolean) as string[];
 
@@ -232,7 +290,7 @@ export function BoardView({ board }: { board: Board }) {
         </p>
       )}
 
-      <main className="stage" data-open={openFilm ? "true" : "false"}>
+      <main className="stage" data-open={openFilm ? "true" : "false"} data-tab={tab}>
         <h1 className="sr">Bijoux, cinema d&apos;essai a {city.name}</h1>
         <Logo width={150} className="home-logo" />
         {tab === "sala" && !openFilm && (
@@ -269,7 +327,23 @@ export function BoardView({ board }: { board: Board }) {
             </div>
           </div>
         )}
-        {list.length === 0 && !openFilm ? (
+        {tab === "stasera" && !openFilm ? (
+          <div className="stasera-cols">
+            <StaseraList
+              films={board.films}
+              cinemas={board.cinemas}
+              kmOf={kmOf}
+              now={now}
+              tz={city.tz}
+              inWatch={inWatch}
+              hasWatch={watch.size > 0}
+              filter={filter}
+              setFilter={setFilter}
+              onOpen={open}
+            />
+            {wide && <SavedPanel tz={city.tz} inline />}
+          </div>
+        ) : list.length === 0 && !openFilm ? (
           <p className="empty">
             {halls.length === 0
               ? "Nessuna sala d'essai in questo raggio: allargalo dalle impostazioni."
@@ -310,7 +384,7 @@ export function BoardView({ board }: { board: Board }) {
                   data-testid={d === 0 ? "cover-active" : undefined}
                   tabIndex={pos === "hidden" || openFilm ? -1 : 0}
                   aria-hidden={pos === "hidden"}
-                  aria-label={d === 0 ? `Apri gli orari di ${f.title}` : `Mostra ${f.title}`}
+                  aria-label={`${d === 0 ? "Apri gli orari di" : "Mostra"} ${f.title}${inWatch(f) ? ", in watchlist" : ""}`}
                   onClick={() => {
                     if (drag.current?.moved) return;
                     if (d === 0) open(f);
@@ -318,6 +392,15 @@ export function BoardView({ board }: { board: Board }) {
                   }}
                 >
                   <Poster f={f} eager={Math.abs(d) <= 2} />
+                  {(() => {
+                    const main = categories(f, inWatch(f))[0];
+                    return main ? <span className={`strip strip-${main}`} aria-hidden="true" /> : null;
+                  })()}
+                  {inWatch(f) && (
+                    <span className="seal-lg" aria-hidden="true">
+                      <Star size={20} />
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -337,7 +420,8 @@ export function BoardView({ board }: { board: Board }) {
               <div>
                 <h2 className="disp">{openFilm.title}</h2>
                 {openFilm.subtitle && <p className="t2">{openFilm.subtitle}</p>}
-                <p className="meta">{[openFilm.director, openFilm.year, openFilm.runtime ? `${openFilm.runtime}′` : null, ...tags(openFilm)].filter(Boolean).join(", ")}</p>
+                <p className="meta">{[openFilm.director, openFilm.year, openFilm.runtime ? `${openFilm.runtime}′` : null, ...notes(openFilm)].filter(Boolean).join(", ")}</p>
+                <Wraps cats={categories(openFilm, inWatch(openFilm))} />
                 <p className="links">
                   <a href={trailerUrl(openFilm)} target="_blank" rel="noopener">
                     Trailer
@@ -371,7 +455,12 @@ export function BoardView({ board }: { board: Board }) {
                           data-testid="row"
                           onClick={() => setSel(i)}
                         >
-                          <span className="h">{hhmm(s.startsAt)}</span>
+                          <TimeTag
+                            item={{ id: savedId(openFilm.id, c.id, s.startsAt), filmId: openFilm.id, title: openFilm.title, start: s.startsAt, durationMin: openFilm.runtime, cinemaId: c.id, cinema: c.name, tickets: s.url ?? c.url }}
+                            time={hhmm(s.startsAt)}
+                            saved={savedIds.has(savedId(openFilm.id, c.id, s.startsAt))}
+                            label={`${openFilm.title}, ${hhmm(s.startsAt)}, ${c.name.replace(/^Cin(ema|eteca) /, "")}`}
+                          />
                           <span className="c">
                             {c.name} <small>{[fmtKm(km), s.vo && "VO"].filter(Boolean).join(", ")}</small>
                           </span>
@@ -402,11 +491,22 @@ export function BoardView({ board }: { board: Board }) {
             </h2>
             {cur.f.subtitle && <p className="t2">{cur.f.subtitle}</p>}
             {(cur.f.director || cur.f.year) && <p className="meta">{[cur.f.director, cur.f.year].filter(Boolean).join(", ")}</p>}
+            <Wraps cats={categories(cur.f, inWatch(cur.f))} />
             {tab === "sala" && first ? (
               <p className="next times">
-                {cur.rows.map((r) => (
-                  <span key={r.startsAt}>{hhmm(r.startsAt)}</span>
-                ))}
+                {cur.rows.map((r) => {
+                  const hallName = cinemaName(r.cinemaId);
+                  const id = savedId(cur.f.id, r.cinemaId, r.startsAt);
+                  return (
+                    <TimeTag
+                      key={r.startsAt}
+                      item={{ id, filmId: cur.f.id, title: cur.f.title, start: r.startsAt, durationMin: cur.f.runtime, cinemaId: r.cinemaId, cinema: hallName, tickets: r.url ?? board.cinemas.find((x) => x.id === r.cinemaId)?.url ?? null }}
+                      time={hhmm(r.startsAt)}
+                      saved={savedIds.has(id)}
+                      label={`${cur.f.title}, ${hhmm(r.startsAt)}, ${hallName.replace(/^Cin(ema|eteca) /, "")}`}
+                    />
+                  );
+                })}
               </p>
             ) : first && (
               <p className={`next${urgency?.startsWith("ultima") || urgency === "solo oggi" ? " urgent" : ""}`}>
@@ -423,12 +523,14 @@ export function BoardView({ board }: { board: Board }) {
 
       <nav className="bar" aria-label="Viste">
         <div className="bar-row">
-          <div className="views" role="group" aria-label="Selezione">
+          <Logo width={150} className="bar-logo" />
+          <div className="views" role="tablist" aria-label="Viste">
             {TABS.map(([k, label]) => (
               <button
                 key={k}
                 type="button"
-                aria-pressed={tab === k}
+                role="tab"
+                aria-selected={tab === k}
                 data-text={label}
                 onClick={() => {
                   if (openFilm) close();
@@ -440,6 +542,7 @@ export function BoardView({ board }: { board: Board }) {
             ))}
           </div>
           <div className="bar-tools">
+            <SavedButton onOpen={() => setSavedOpen(true)} />
             <button type="button" className="icon" onClick={toggle} aria-label="Tema scuro" aria-pressed={theme === "dark"}>
               {theme === "dark" ? <Sun size={20} strokeWidth={1.5} /> : <Moon size={20} strokeWidth={1.5} />}
             </button>
@@ -449,6 +552,9 @@ export function BoardView({ board }: { board: Board }) {
           </div>
         </div>
       </nav>
+
+      <SavedNote tz={city.tz} />
+      {savedOpen && <SavedDialog tz={city.tz} onClose={() => setSavedOpen(false)} />}
 
       {settings && (
         <div className="sheet-scrim" onClick={() => setSettings(false)}>

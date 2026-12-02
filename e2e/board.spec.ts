@@ -29,7 +29,7 @@ test("una sola schermata: nessuno scroll della pagina", async ({ page }) => {
 
 test("per sala: solo le sale nel raggio, e il raggio più stretto le riduce", async ({ page }) => {
   await ready(page);
-  await page.getByRole("button", { name: "Per sala" }).click();
+  await page.getByRole("tab", { name: "Per sala" }).click();
   const ids = async () =>
     page.locator("[data-hall]").evaluateAll((bs) => bs.map((b) => b.getAttribute("data-hall")!));
   const within5 = await ids();
@@ -110,7 +110,7 @@ test.describe("a Bogotá", () => {
     await expect(page.getByTestId("cover-active")).toBeVisible();
     await noPageScroll(page);
 
-    await page.getByRole("button", { name: "Per sala" }).click();
+    await page.getByRole("tab", { name: "Per sala" }).click();
     const halls = await page.locator("[data-hall]").evaluateAll((bs) => bs.map((b) => b.getAttribute("data-hall")));
     expect(halls).toEqual(["cinecolombia-santafe"]); // the Cinemateca is downtown, ~17 km
     await noPageScroll(page);

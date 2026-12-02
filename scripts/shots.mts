@@ -41,7 +41,7 @@ for (const [name, viewport] of [
     await page.getByTestId("panel").waitFor();
     await shot("pannello");
     await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: "Per sala" }).click();
+    await page.getByRole("tab", { name: "Per sala" }).click();
     await shot("sala");
     await page.getByRole("button", { name: /Impostazioni/ }).click();
     await shot("impostazioni");

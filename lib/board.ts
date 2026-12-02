@@ -33,6 +33,8 @@ export interface BoardFilm {
 
 export interface Board {
   films: BoardFilm[];
+  /** TMDB ids in the signed-in user's Letterboxd watchlist; absent for everyone else. */
+  watch?: number[];
   city: City;
   cinemas: ReturnType<typeof cinemasIn>;
   freshness: FreshnessState;

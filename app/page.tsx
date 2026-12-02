@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { BoardView } from "@/components/BoardView";
 import { loadBoard } from "@/lib/board";
 import { DEFAULT_CITY, cityById, isCity, type CityId } from "@/lib/cities";
+import { watchlistIds } from "@/lib/watchlist";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,6 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function Home({ searchParams }: Props) {
   const city = await pickCity(searchParams);
-  const board = await loadBoard(city);
-  return <BoardView key={city} board={board} />;
+  const [board, watch] = await Promise.all([loadBoard(city), watchlistIds()]);
+  return <BoardView key={city} board={watch.length ? { ...board, watch } : board} />;
 }
