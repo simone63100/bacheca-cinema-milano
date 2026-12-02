@@ -24,7 +24,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const { citta } = await searchParams;
   if (!isCity(citta)) return {};
   const title = `Bijoux · cinema d'essai a ${cityById(citta).name}`;
-  return { title, openGraph: { title, url: `/?citta=${citta}` }, twitter: { title } };
+  return { title, alternates: { canonical: `/?citta=${citta}` }, openGraph: { title, url: `/?citta=${citta}` }, twitter: { title } };
 }
 
 export default async function Home({ searchParams }: Props) {

@@ -19,9 +19,14 @@ export const metadata: Metadata = {
   title: TITLE,
   description: TAGLINE,
   applicationName: "Bijoux",
+  // the workers.dev address serves the same pages: this is the one to index
+  alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: "Bijoux", locale: "it_IT", url: "/", title: TITLE, description: TAGLINE },
   twitter: { card: "summary_large_image", title: TITLE, description: TAGLINE },
 };
+
+/** Structured data: only what the page itself shows (name, address, language), as on filoconduttore. */
+const SITE_LD = { "@context": "https://schema.org", "@type": "WebSite", name: "Bijoux", url: "https://bijouxfilms.com/", inLanguage: "it" };
 
 export const viewport: Viewport = {
   themeColor: [
@@ -35,6 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="it" className={`${newsreader.variable} ${archivo.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_LD) }} />
       </head>
       <body>{children}</body>
     </html>

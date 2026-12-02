@@ -6,7 +6,7 @@ import { auth } from "@/lib/auth/server";
 import { q } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Impostazioni · Bijoux" };
+export const metadata: Metadata = { title: "Impostazioni · Bijoux", robots: { index: false, follow: false } };
 
 export default async function AccountPage() {
   const { data } = await auth().getSession();
