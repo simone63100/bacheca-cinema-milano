@@ -41,7 +41,7 @@ export interface ScrapedCinema {
  * A run is ok when enough of the city's cinemas answered. Italian cities leave room for the
  * movieplayer cinemas, which list nothing on a day off; Bogotá needs both of its two.
  */
-const MIN_OK: Partial<Record<CityId, number>> = { milano: 11, roma: 9, bologna: 11, napoli: 4 };
+const MIN_OK: Partial<Record<CityId, number>> = { milano: 11, roma: 9, bologna: 11, napoli: 4, torino: 6 };
 export const minCinemasOk = (city: CityId) => MIN_OK[city] ?? cinemasIn(city).length;
 
 export function tagsFor(rows: Screening[], year: number | null, now: Date): string[] {

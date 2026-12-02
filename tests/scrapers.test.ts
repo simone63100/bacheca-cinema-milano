@@ -133,6 +133,23 @@ describe("scraper delle 13 sale su fixture", () => {
     expect(new Set(CINEMAS.map((c) => c.id)).size).toBe(CINEMAS.length);
   });
 
+  it("torino: 8 sale, nessun id in comune con altre città", () => {
+    const to = CINEMAS.filter((c) => c.city === "torino");
+    expect(to).toHaveLength(8);
+    expect(to.filter((c) => c.todayOnly).map((c) => c.id).sort()).toEqual(["centrale-to", "classico", "greenwich-to"]);
+    expect(new Set(CINEMAS.map((c) => c.id)).size).toBe(CINEMAS.length);
+  });
+
+  it("massimo: calendario a colonne, anno dedotto, V.O. dal badge, il segnaposto del festival saltato", async () => {
+    const rows = sanitize(SCRAPERS.massimo.parse(await load("massimo.html", "text"), new Date("2026-12-02T08:00:00Z")));
+    expect(new Set(rows.map((r) => r.startsAt.slice(0, 10))).size).toBeGreaterThanOrEqual(6);
+    // "Gio 3 Dic": 15:45 - Sala Tre, Cenere e diamanti, badge V.O. → 14:45 UTC
+    expect(rows.find((r) => r.startsAt === "2026-12-03T14:45:00.000Z")).toMatchObject({ title: "Cenere e diamanti", vo: true });
+    expect(rows.find((r) => r.title === "Mustang" && r.startsAt === "2026-12-03T15:00:00.000Z")?.vo).toBe(false);
+    expect(rows.some((r) => /festival/i.test(r.title))).toBe(false);
+    expect(rows.every((r) => r.url.startsWith("https://www.cinemamassimotorino.it/"))).toBe(true);
+  });
+
   it("galliera: agenda scritta a mano, anno dalla data del post, V.O.S. e ospiti dopo il titolo", async () => {
     const rows = sanitize(SCRAPERS.galliera.parse(await load("galliera.html", "text"), FIXTURE_NOW));
     expect(rows.length).toBeGreaterThan(20);

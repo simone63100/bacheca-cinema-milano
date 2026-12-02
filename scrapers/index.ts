@@ -12,6 +12,7 @@ import * as cinemino from "./cinemino";
 import * as colosseo from "./colosseo";
 import * as farnese from "./farnese";
 import * as galliera from "./galliera";
+import * as massimo from "./massimo";
 import * as godard from "./godard";
 import * as palestrina from "./palestrina";
 import * as troisi from "./troisi";
@@ -79,6 +80,15 @@ export const SCRAPERS: Record<CinemaId, ScraperDef> = {
   "america-hall": mp("america-hall"),
   filangieri: mp("filangieri"),
   plaza: mp("plaza"),
+  // Torino
+  massimo: { id: "massimo", fixture: "massimo.html", format: "text", parse: (b, n) => massimo.parse(b, src("massimo"), n) },
+  nazionale: t18("nazionale"),
+  eliseo: t18("eliseo"),
+  "fratelli-marx": t18("fratelli-marx"),
+  "due-giardini": t18("due-giardini"),
+  "centrale-to": mp("centrale-to"),
+  "greenwich-to": mp("greenwich-to"),
+  classico: mp("classico"),
   "cinecolombia-santafe": {
     id: "cinecolombia-santafe",
     fixture: "cine-colombia-santafe.json",

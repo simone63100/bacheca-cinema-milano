@@ -43,6 +43,14 @@ export type CinemaId =
   | "america-hall"
   | "filangieri"
   | "plaza"
+  | "massimo"
+  | "nazionale"
+  | "eliseo"
+  | "fratelli-marx"
+  | "due-giardini"
+  | "centrale-to"
+  | "greenwich-to"
+  | "classico"
   | "cinemateca-bogota"
   | "cinecolombia-santafe";
 

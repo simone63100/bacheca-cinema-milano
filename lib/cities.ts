@@ -1,7 +1,7 @@
 import type { LatLng } from "./geo";
 import { distanceKm } from "./geo";
 
-export type CityId = "milano" | "roma" | "bologna" | "napoli" | "bogota";
+export type CityId = "milano" | "roma" | "bologna" | "napoli" | "torino" | "bogota";
 
 export interface City extends LatLng {
   id: CityId;
@@ -118,6 +118,29 @@ export const CITIES: City[] = [
       { label: "Posillipo", lat: 40.815, lng: 14.215 },
       { label: "Fuorigrotta", lat: 40.827, lng: 14.195 },
       { label: "Garibaldi", lat: 40.853, lng: 14.272 },
+    ],
+  },
+  {
+    id: "torino",
+    name: "Torino",
+    lat: 45.0703,
+    lng: 7.6869,
+    tz: "Europe/Rome",
+    tmdbLang: "it-IT",
+    tmdbRegion: "IT",
+    staleAfterHours: 26,
+    titles: "tmdb",
+    quartieri: [
+      { label: "Centro / Piazza Castello", lat: 45.0712, lng: 7.6855 },
+      { label: "Vanchiglia / Piazza Vittorio", lat: 45.0675, lng: 7.6965 },
+      { label: "San Salvario", lat: 45.0565, lng: 7.6815 },
+      { label: "Crocetta", lat: 45.0565, lng: 7.6665 },
+      { label: "San Donato", lat: 45.0795, lng: 7.6665 },
+      { label: "Cenisia / San Paolo", lat: 45.0655, lng: 7.6485 },
+      { label: "Santa Rita", lat: 45.0465, lng: 7.6445 },
+      { label: "Vanchiglietta", lat: 45.0725, lng: 7.7085 },
+      { label: "Aurora / Porta Palazzo", lat: 45.0815, lng: 7.6855 },
+      { label: "Lingotto", lat: 45.0335, lng: 7.6625 },
     ],
   },
   {

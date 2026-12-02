@@ -49,6 +49,15 @@ export const CINEMAS: Cinema[] = [
   { id: "america-hall", called: "L’America Hall", city: "napoli", name: "America Hall", lat: 40.8457, lng: 14.2375, url: "https://america.cinemadinapoli.18tickets.it/", source: "https://movieplayer.it/cinema/america-hall_883/", todayOnly: true },
   { id: "filangieri", called: "Il Filangieri", city: "napoli", name: "Filangieri", lat: 40.8362, lng: 14.241, url: "https://filangieri.cinemadinapoli.18tickets.it/", source: "https://movieplayer.it/cinema/filangieri-multisala_887/", todayOnly: true },
   { id: "plaza", called: "Il Plaza", city: "napoli", name: "Plaza", lat: 40.8448, lng: 14.2326, url: "https://movieplayer.it/cinema/plaza-multisala_892/", source: "https://movieplayer.it/cinema/plaza-multisala_892/", todayOnly: true },
+  // Torino — refs/torino-ricognizione.md
+  { id: "massimo", called: "Il Massimo", city: "torino", name: "Cinema Massimo", lat: 45.0683, lng: 7.6925, url: "https://www.cinemamassimotorino.it/", source: "https://www.cinemamassimotorino.it/calendario/" },
+  { id: "nazionale", called: "Il Nazionale", city: "torino", name: "Nazionale", lat: 45.0627, lng: 7.6834, url: "https://nazionale.cctorino.18tickets.it/", source: "https://nazionale.cctorino.18tickets.it/" },
+  { id: "eliseo", called: "L’Eliseo", city: "torino", name: "Eliseo", lat: 45.0651, lng: 7.6501, url: "https://eliseo.cctorino.18tickets.it/", source: "https://eliseo.cctorino.18tickets.it/" },
+  { id: "fratelli-marx", called: "Il Fratelli Marx", city: "torino", name: "Fratelli Marx", lat: 45.0725, lng: 7.7096, url: "https://fratellimarx.cctorino.18tickets.it/", source: "https://fratellimarx.cctorino.18tickets.it/" },
+  { id: "due-giardini", called: "Il Due Giardini", city: "torino", name: "Due Giardini", lat: 45.0503, lng: 7.6423, url: "https://duegiardini.cctorino.18tickets.it/", source: "https://duegiardini.cctorino.18tickets.it/" },
+  { id: "centrale-to", called: "Il Centrale", city: "torino", name: "Centrale Arthouse", lat: 45.0663, lng: 7.6851, url: "https://cinemacentrale.wordpress.com/", source: "https://movieplayer.it/cinema/centrale-arthouse-university-friendly_3011/", todayOnly: true },
+  { id: "greenwich-to", called: "Il Greenwich Village", city: "torino", name: "Greenwich Village", lat: 45.067, lng: 7.6917, url: "https://movieplayer.it/cinema/greenwich-village_1448/", source: "https://movieplayer.it/cinema/greenwich-village_1448/", todayOnly: true },
+  { id: "classico", called: "Il Classico", city: "torino", name: "Classico", lat: 45.0661, lng: 7.6944, url: "https://movieplayer.it/cinema/empire_1444/", source: "https://movieplayer.it/cinema/empire_1444/", todayOnly: true },
   {
     id: "cinemateca-bogota", called: "La Cinemateca",
     city: "bogota",
