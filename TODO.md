@@ -60,3 +60,9 @@ Prove: `pnpm e2e` (nessuno scroll a 375/1280 anche col pannello aperto e in "per
 - Le tre viste (per te, stasera, per sala) sono parole in basso, dove arriva il pollice, con un punto arancio sulla vista attiva.
 - Niente più maiuscoletto spaziato né bottoni a pillola: tag e azioni sono testo semplice. L'urgenza è una riga arancio ("Ultima: mercoledì 21:00, Godard"), non un nastro.
 - Riflesso delle locandine più leggero: dietro il titolo non si legge più il manifesto al contrario.
+
+## Da decidere: Simone (2026-12-02)
+Domande dalla sessione che aggiunge le città. Dettaglio e caselle anche nella issue #1 (`simone63100/bijoux`). Spunta una scelta o scrivi la tua: la eseguo io.
+
+- [ ] **Cinema Godard senza fonte.** Il PDF Prada è fermo all'11/11. La biglietteria `ticketing.fondazioneprada.org` e tutto fondazioneprada.org rispondono ai bot con una challenge Cloudflare, che non aggiriamo. ComingSoon dice "programmazione sospesa". Scegli: **A** nasconderlo dalla bacheca finché non torna una fonte · **B** lasciarlo visibile senza proiezioni (com'è ora) · **C** chiedere a Fondazione Prada un feed o di far passare `BijouxBot/1.0`.
+- [ ] **Wanted Clan solo soci.** Sala nuova a Milano (Spazio Tertulliano, Via Tertulliano 68), letta da Mailticket. Si entra solo con la tessera (5 €, chiesta 24 ore prima) e oggi la scheda non lo dice. Scegli: **A** un campo "solo soci" con il link al modulo nella scheda della sala · **B** va bene così · **C** toglierlo. Dettaglio in `refs/wanted-clan.md`.
