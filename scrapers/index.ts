@@ -11,18 +11,21 @@ import * as cinemateca from "./cinemateca-bogota";
 import * as cinemino from "./cinemino";
 import * as colosseo from "./colosseo";
 import * as farnese from "./farnese";
+import * as alfieri from "./alfieri";
 import * as galliera from "./galliera";
+import * as lacompagnia from "./lacompagnia";
 import * as massimo from "./massimo";
 import * as godard from "./godard";
 import * as palestrina from "./palestrina";
 import * as troisi from "./troisi";
+import * as wanted from "./wanted";
 
 export interface ScraperDef {
   id: CinemaId;
   /** File name under scrapers/__fixtures__/. */
   fixture: string;
   /** "pdf" sources are converted to text before parse(). */
-  format: "text" | "pdf" | "cine-colombia" | "cinemateca";
+  format: "text" | "pdf" | "cine-colombia" | "cinemateca" | "mailticket";
   parse(body: string, now: Date): Screening[];
 }
 
@@ -45,6 +48,7 @@ export const SCRAPERS: Record<CinemaId, ScraperDef> = {
   cinemino: { id: "cinemino", fixture: "cinemino.html", format: "text", parse: (b, n) => cinemino.parse(b, n, src("cinemino")) },
   ariosto: { id: "ariosto", fixture: "ariosto.html", format: "text", parse: (b) => parse18tickets(b, "ariosto") },
   centrale: { id: "centrale", fixture: "centrale.html", format: "text", parse: (b, n) => parseMovieplayer(b, "centrale", src("centrale"), n) },
+  wanted: { id: "wanted", fixture: "wanted.json", format: "mailticket", parse: (b, n) => wanted.parseBundle(JSON.parse(b) as wanted.WantedBundle, n) },
   mexico: { id: "mexico", fixture: "mexico.html", format: "text", parse: (b, n) => parseMovieplayer(b, "mexico", src("mexico"), n) },
   // Roma
   "nuovo-olimpia": { id: "nuovo-olimpia", fixture: "nuovo-olimpia.html", format: "text", parse: (b) => parse18tickets(b, "nuovo-olimpia") },
@@ -89,6 +93,18 @@ export const SCRAPERS: Record<CinemaId, ScraperDef> = {
   "centrale-to": mp("centrale-to"),
   "greenwich-to": mp("greenwich-to"),
   classico: mp("classico"),
+  // Firenze
+  lacompagnia: { id: "lacompagnia", fixture: "lacompagnia.html", format: "text", parse: (b) => lacompagnia.parse(b, src("lacompagnia")) },
+  alfieri: { id: "alfieri", fixture: "alfieri.html", format: "text", parse: (b) => alfieri.parse(b, src("alfieri")) },
+  fiorella: mp("fiorella"),
+  flora: mp("flora"),
+  principe: mp("principe"),
+  portico: mp("portico"),
+  // Venezia
+  giorgione: mp("giorgione"),
+  rossini: mp("rossini"),
+  candiani: mp("candiani"),
+  "palazzo-ve": mp("palazzo-ve"),
   "cinecolombia-santafe": {
     id: "cinecolombia-santafe",
     fixture: "cine-colombia-santafe.json",
@@ -123,6 +139,7 @@ export async function readSource(def: ScraperDef): Promise<string> {
   if (def.format === "pdf") return godard.pdfToText(await fetchBytes(url));
   if (def.format === "cine-colombia") return JSON.stringify(await cineColombia.fetchBundle(url, "6659"));
   if (def.format === "cinemateca") return JSON.stringify(await cinemateca.fetchBundle(url));
+  if (def.format === "mailticket") return JSON.stringify(await wanted.fetchBundle(url));
   return fetchText(url);
 }
 

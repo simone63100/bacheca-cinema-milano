@@ -15,6 +15,8 @@ export const CINEMAS: Cinema[] = [
   { id: "ariosto", called: "L’Ariosto", city: "milano", name: "Ariosto", lat: 45.4693, lng: 9.1702, url: "https://www.spaziocinema.info/", source: "https://ariosto.spaziocinema.18tickets.it/" },
   { id: "centrale", called: "Il Centrale", city: "milano", name: "Centrale", lat: 45.4609, lng: 9.1847, url: "https://movieplayer.it/cinema/centrale_767/", source: "https://movieplayer.it/cinema/centrale_767/", todayOnly: true },
   { id: "mexico", called: "Il Mexico", city: "milano", name: "Mexico", lat: 45.4529, lng: 9.1607, url: "https://movieplayer.it/cinema/mexico_780/", source: "https://movieplayer.it/cinema/mexico_780/", todayOnly: true },
+  // Wanted Clan: sala per soci (tessera), giovedì-domenica — refs/wanted-clan.md
+  { id: "wanted", called: "Il Wanted Clan", city: "milano", name: "Wanted Clan", lat: 45.448, lng: 9.2217, url: "https://www.wantedcinema.eu/it/wanted-clan", source: "https://www.mailticket.it/manifestazione/0F46/wanted-clan-2026" },
   // Roma — sources and choices in refs/roma-ricognizione.md (2026-12-01)
   { id: "nuovo-olimpia", called: "Il Nuovo Olimpia", city: "roma", name: "Nuovo Olimpia", lat: 41.9028, lng: 12.479, url: "https://www.circuitocinema.com/cinema/nuovo-olimpia/", source: "https://nuovoolimpia.ccroma.18tickets.it/" },
   { id: "quattro-fontane", called: "Il Quattro Fontane", city: "roma", name: "Quattro Fontane", lat: 41.9013, lng: 12.492, url: "https://www.circuitocinema.com/cinema/quattro-fontane/", source: "https://quattrofontane.ccroma.18tickets.it/" },
@@ -58,6 +60,18 @@ export const CINEMAS: Cinema[] = [
   { id: "centrale-to", called: "Il Centrale", city: "torino", name: "Centrale Arthouse", lat: 45.0663, lng: 7.6851, url: "https://cinemacentrale.wordpress.com/", source: "https://movieplayer.it/cinema/centrale-arthouse-university-friendly_3011/", todayOnly: true },
   { id: "greenwich-to", called: "Il Greenwich Village", city: "torino", name: "Greenwich Village", lat: 45.067, lng: 7.6917, url: "https://movieplayer.it/cinema/greenwich-village_1448/", source: "https://movieplayer.it/cinema/greenwich-village_1448/", todayOnly: true },
   { id: "classico", called: "Il Classico", city: "torino", name: "Classico", lat: 45.0661, lng: 7.6944, url: "https://movieplayer.it/cinema/empire_1444/", source: "https://movieplayer.it/cinema/empire_1444/", todayOnly: true },
+  // Firenze — refs/firenze-ricognizione.md
+  { id: "lacompagnia", called: "La Compagnia", city: "firenze", name: "La Compagnia", lat: 43.7758, lng: 11.2569, url: "https://www.cinemalacompagnia.it/", source: "https://www.cinemalacompagnia.it/programma/" },
+  { id: "alfieri", called: "Lo Spazio Alfieri", city: "firenze", name: "Spazio Alfieri", lat: 43.7709, lng: 11.2638, url: "https://www.spazioalfieri.it/", source: "https://www.spazioalfieri.it/" },
+  { id: "fiorella", called: "Il Fiorella", city: "firenze", name: "Fiorella Atelier", lat: 43.7751, lng: 11.2886, url: "https://movieplayer.it/cinema/fiorella-atelier_443/", source: "https://movieplayer.it/cinema/fiorella-atelier_443/", todayOnly: true },
+  { id: "flora", called: "Il Flora", city: "firenze", name: "Flora Atelier", lat: 43.7953, lng: 11.2406, url: "https://movieplayer.it/cinema/flora_444/", source: "https://movieplayer.it/cinema/flora_444/", todayOnly: true },
+  { id: "principe", called: "Il Principe", city: "firenze", name: "Principe", lat: 43.7827, lng: 11.2627, url: "https://movieplayer.it/cinema/principe_454/", source: "https://movieplayer.it/cinema/principe_454/", todayOnly: true },
+  { id: "portico", called: "Il Portico", city: "firenze", name: "Il Portico", lat: 43.7746, lng: 11.2782, url: "https://movieplayer.it/cinema/portico_453/", source: "https://movieplayer.it/cinema/portico_453/", todayOnly: true },
+  // Venezia — refs/venezia-ricognizione.md
+  { id: "giorgione", called: "Il Giorgione", city: "venezia", name: "Giorgione Movie d’Essai", lat: 45.4413, lng: 12.3374, url: "https://movieplayer.it/cinema/multisala-giorgione_1558/", source: "https://movieplayer.it/cinema/multisala-giorgione_1558/", todayOnly: true },
+  { id: "rossini", called: "Il Rossini", city: "venezia", name: "Rossini", lat: 45.4352, lng: 12.3331, url: "https://movieplayer.it/cinema/multisala-rossini_2778/", source: "https://movieplayer.it/cinema/multisala-rossini_2778/", todayOnly: true },
+  { id: "candiani", called: "Il Candiani", city: "venezia", name: "IMG Candiani", lat: 45.4946, lng: 12.24, url: "https://imgcinemas.it/", source: "https://movieplayer.it/cinema/img-cinemas-candiani_1560/", todayOnly: true },
+  { id: "palazzo-ve", called: "Il Palazzo", city: "venezia", name: "IMG Palazzo", lat: 45.4956, lng: 12.2436, url: "https://imgcinemas.it/", source: "https://movieplayer.it/cinema/multisala-palazzo_1565/", todayOnly: true },
   {
     id: "cinemateca-bogota", called: "La Cinemateca",
     city: "bogota",

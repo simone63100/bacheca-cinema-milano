@@ -1,7 +1,7 @@
 import type { LatLng } from "./geo";
 import { distanceKm } from "./geo";
 
-export type CityId = "milano" | "roma" | "bologna" | "napoli" | "torino" | "bogota";
+export type CityId = "milano" | "roma" | "bologna" | "napoli" | "torino" | "firenze" | "venezia" | "bogota";
 
 export interface City extends LatLng {
   id: CityId;
@@ -141,6 +141,48 @@ export const CITIES: City[] = [
       { label: "Vanchiglietta", lat: 45.0725, lng: 7.7085 },
       { label: "Aurora / Porta Palazzo", lat: 45.0815, lng: 7.6855 },
       { label: "Lingotto", lat: 45.0335, lng: 7.6625 },
+    ],
+  },
+  {
+    id: "firenze",
+    name: "Firenze",
+    lat: 43.7696,
+    lng: 11.2558,
+    tz: "Europe/Rome",
+    tmdbLang: "it-IT",
+    tmdbRegion: "IT",
+    staleAfterHours: 26,
+    titles: "tmdb",
+    quartieri: [
+      { label: "Duomo / San Lorenzo", lat: 43.7731, lng: 11.2556 },
+      { label: "Santa Croce", lat: 43.7686, lng: 11.2625 },
+      { label: "Sant’Ambrogio", lat: 43.7705, lng: 11.2655 },
+      { label: "Oltrarno", lat: 43.7655, lng: 11.2485 },
+      { label: "San Marco / Libertà", lat: 43.7845, lng: 11.2595 },
+      { label: "Campo di Marte", lat: 43.7795, lng: 11.2805 },
+      { label: "Rifredi / Novoli", lat: 43.7935, lng: 11.2425 },
+      { label: "Gavinana", lat: 43.7575, lng: 11.2745 },
+    ],
+  },
+  {
+    id: "venezia",
+    name: "Venezia",
+    lat: 45.4371,
+    lng: 12.3326,
+    tz: "Europe/Rome",
+    tmdbLang: "it-IT",
+    tmdbRegion: "IT",
+    staleAfterHours: 26,
+    titles: "tmdb",
+    quartieri: [
+      { label: "San Marco", lat: 45.4341, lng: 12.3388 },
+      { label: "Cannaregio", lat: 45.4435, lng: 12.3318 },
+      { label: "Castello", lat: 45.4355, lng: 12.3485 },
+      { label: "Dorsoduro", lat: 45.4305, lng: 12.3265 },
+      { label: "San Polo / Santa Croce", lat: 45.4385, lng: 12.3285 },
+      { label: "Lido", lat: 45.4135, lng: 12.3685 },
+      { label: "Mestre centro", lat: 45.4935, lng: 12.2425 },
+      { label: "Marghera", lat: 45.4785, lng: 12.2285 },
     ],
   },
   {

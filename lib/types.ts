@@ -51,6 +51,17 @@ export type CinemaId =
   | "centrale-to"
   | "greenwich-to"
   | "classico"
+  | "lacompagnia"
+  | "alfieri"
+  | "fiorella"
+  | "flora"
+  | "principe"
+  | "portico"
+  | "giorgione"
+  | "rossini"
+  | "candiani"
+  | "palazzo-ve"
+  | "wanted"
   | "cinemateca-bogota"
   | "cinecolombia-santafe";
 

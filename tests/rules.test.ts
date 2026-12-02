@@ -138,8 +138,8 @@ describe("filtro raggio", () => {
     expect(ids).not.toContain("beltrade");
   });
 
-  it("raggio grande include tutte le 13 sale", () => {
-    expect(withinRadius(CINEMAS, duomo, 15)).toHaveLength(13);
+  it("raggio grande include tutte le 14 sale di Milano", () => {
+    expect(withinRadius(CINEMAS, duomo, 15)).toHaveLength(14);
   });
 });
 

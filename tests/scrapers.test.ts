@@ -10,7 +10,7 @@ import { cleanTitle } from "@/scrapers/_text";
 const FIXTURE_NOW = new Date("2026-11-20T09:00:00Z");
 const dir = path.join(__dirname, "..", "scrapers", "__fixtures__");
 
-async function load(fixture: string, format: "text" | "pdf" | "cine-colombia" | "cinemateca") {
+async function load(fixture: string, format: "text" | "pdf" | "cine-colombia" | "cinemateca" | "mailticket") {
   const buf = readFileSync(path.join(dir, fixture));
   if (format === "cinemateca") {
     // the agenda plus one film page (Pulse), as fetchBundle would return them
@@ -31,10 +31,10 @@ describe("cleanTitle", () => {
   });
 });
 
-describe("scraper delle 13 sale su fixture", () => {
-  it("copre esattamente le 13 sale", () => {
+describe("scraper delle sale su fixture", () => {
+  it("copre esattamente le sale del catalogo, 14 a Milano", () => {
     expect(Object.keys(SCRAPERS).sort()).toEqual(CINEMAS.map((c) => c.id).sort());
-    expect(CINEMAS.filter((c) => c.city === "milano")).toHaveLength(13);
+    expect(CINEMAS.filter((c) => c.city === "milano")).toHaveLength(14);
   });
 
   for (const def of Object.values(SCRAPERS)) {
@@ -148,6 +148,39 @@ describe("scraper delle 13 sale su fixture", () => {
     expect(rows.find((r) => r.title === "Mustang" && r.startsAt === "2026-12-03T15:00:00.000Z")?.vo).toBe(false);
     expect(rows.some((r) => /festival/i.test(r.title))).toBe(false);
     expect(rows.every((r) => r.url.startsWith("https://www.cinemamassimotorino.it/"))).toBe(true);
+  });
+
+  it("firenze e venezia: 6 e 4 sale, nessun id in comune con altre città", () => {
+    expect(CINEMAS.filter((c) => c.city === "firenze")).toHaveLength(6);
+    expect(CINEMAS.filter((c) => c.city === "venezia")).toHaveLength(4);
+    expect(new Set(CINEMAS.map((c) => c.id)).size).toBe(CINEMAS.length);
+  });
+
+  it("la compagnia: settimana a schede, data dal bottone, V.O. dai crediti, niente [SALETTA] nel titolo", async () => {
+    const rows = sanitize(SCRAPERS.lacompagnia.parse(await load("lacompagnia.html", "text"), FIXTURE_NOW));
+    expect(new Set(rows.map((r) => r.startsAt.slice(0, 10))).size).toBe(7);
+    // lunedì 07/12, 15:30, "v.o. sott. italiano, inglese"
+    expect(rows.find((r) => r.startsAt === "2026-12-07T14:30:00.000Z")).toMatchObject({ title: "Dispatches From The Wall Corner", vo: true });
+    // "v.o. italiano" is an Italian film, not a subtitled one
+    expect(rows.find((r) => r.title.startsWith("Sandokan"))?.vo).toBe(false);
+    expect(rows.some((r) => /saletta|\[/i.test(r.title))).toBe(false);
+  });
+
+  it("spazio alfieri: una riga per giorno, data MM.GG.AAAA, (vos) per orario, rassegna tolta dal titolo", async () => {
+    const rows = sanitize(SCRAPERS.alfieri.parse(await load("alfieri.html", "text"), FIXTURE_NOW));
+    expect(new Set(rows.map((r) => r.startsAt.slice(0, 10))).size).toBeGreaterThanOrEqual(6);
+    // "12.01.2026": La ballata del re delle api, 21.15 (vos) → 1 dicembre 20:15 UTC
+    expect(rows.find((r) => r.startsAt === "2026-12-01T20:15:00.000Z")).toMatchObject({ title: "La ballata del re delle api", vo: true });
+    expect(rows.find((r) => r.startsAt === "2026-12-01T16:30:00.000Z")?.title).toBe("Sorry We Missed You");
+    // "Club kid 15.00 (ita) – 19.00 (vos)": two times in one segment
+    const club = rows.filter((r) => r.title === "Club kid" && r.startsAt.startsWith("2026-12-04"));
+    expect(club.map((r) => r.vo)).toEqual([false, true]);
+  });
+
+  it("wanted clan: pagina della rassegna + una pagina per film su Mailticket, regista dalla rassegna", async () => {
+    const rows = sanitize(SCRAPERS.wanted.parse(await load("wanted.json", "mailticket"), FIXTURE_NOW));
+    expect(rows.find((r) => r.title === "Palestina 36" && r.startsAt === "2026-12-03T18:00:00.000Z")?.director).toBe("Annemarie Jacir");
+    expect(rows.every((r) => r.url.startsWith("https://www.mailticket.it/spettacolo/"))).toBe(true);
   });
 
   it("galliera: agenda scritta a mano, anno dalla data del post, V.O.S. e ospiti dopo il titolo", async () => {
