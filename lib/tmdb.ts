@@ -109,7 +109,7 @@ export const tmdb = {
       release_date: r.release_date,
       poster_path: r.poster_path,
       vote_count: r.vote_count,
-      runtime: r.runtime,
+      runtime: r.runtime || undefined, // TMDB says 0 when it does not know: unknown, not a zero-minute film
       directors: directorNames(local, en),
       trailer: trailer ? `https://www.youtube.com/watch?v=${trailer.key}` : undefined,
     };

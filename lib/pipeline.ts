@@ -100,7 +100,8 @@ async function resolveFilm(key: string, sample: Screening, rows: Screening[], no
     const ins = await q<{ id: number }>(
       `INSERT INTO films (tmdb_id, title, original_title, director, year, runtime, poster, trailer, tags, title_en)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
-       ON CONFLICT (tmdb_id) DO UPDATE SET title = EXCLUDED.title, title_en = COALESCE(EXCLUDED.title_en, films.title_en) RETURNING id`,
+       ON CONFLICT (tmdb_id) DO UPDATE SET title = EXCLUDED.title, title_en = COALESCE(EXCLUDED.title_en, films.title_en),
+         runtime = COALESCE(films.runtime, EXCLUDED.runtime) RETURNING id`,
       [tmdbId, d.title, d.original_title, director, year, d.runtime ?? null, posterUrl(d.poster_path) ?? rows.find((r) => r.poster)?.poster ?? null, d.trailer ?? null, tagsFor(rows, year, now), d.title_en ?? null],
     );
     if (city.tmdbLang === "es-CO") await storeSpanishPoster(ins[0].id, tmdbId);
