@@ -104,7 +104,8 @@ export const tmdb = {
     return {
       id: r.id,
       title_en,
-      title: r.title,
+      // no Italian title on TMDB: it falls back to the original script (द ग्रेट शम्सुद्दीन फ़ैमिली); the English one reads
+      title: latinLetters(r.title) ? r.title : (title_en ?? r.title),
       original_title: r.original_title,
       release_date: r.release_date,
       poster_path: r.poster_path,
