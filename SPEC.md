@@ -40,7 +40,7 @@ Per un cinefilo milanese che oggi controlla a mano 10+ siti di sale diverse: un 
 - `scrapers/<sala>.ts` — un modulo per sala, firma comune `scrape(): Promise<Screening[]>`; `scrapers/__fixtures__/<sala>.html` per i test.
 - `functions/daily.ts` — Neon Function: scrape tutte le sale → normalizza → match TMDB → upsert → refresh Letterboxd utenti → valuta regole FOMO → invia mail.
 - `db/schema.sql` — `cinemas(id, name, lat, lng, url)`, `films(id, tmdb_id, title, original_title, director, year, poster, tags[])`, `screenings(film_id, cinema_id, starts_at, vo, special, url)`, `users`, `user_films(user_id, tmdb_id, kind: watchlist|seen|favorite, stars)`, `notifications(user_id, film_id, rule, sent_at)`, `runs(started_at, ok, per_cinema jsonb)`.
-- Il prototipo (`index.html`, `data.json`, `targets.json`, `posters/`) va in `legacy/` come riferimento, poi si cancella.
+- Il prototipo (`index.html`, `data.json`, `targets.json`, `posters/`) è stato in `legacy/` come riferimento, cancellato il 2026-12-02.
 
 ## Pass bar
 - [ ] `pnpm typecheck && pnpm lint && pnpm build` esce 0.

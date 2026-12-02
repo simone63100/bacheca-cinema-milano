@@ -17,4 +17,3 @@ Leggi prima `SPEC.md`: decisioni, fuori scope e pass bar. La direzione visiva è
 - Scraping cortese: 1 richiesta per pagina, User-Agent dichiarato, cache, niente retry a raffica. Letterboxd: solo profili pubblici, 1 volta al giorno per utente.
 - Nessun dato personale degli utenti (email, watchlist) in log, fixture o commit.
 - Hosting: Cloudflare Workers (OpenNext). Non introdurre dipendenze da Vercel.
-- Il prototipo resta in `legacy/` finché la v1 non lo sostituisce.
