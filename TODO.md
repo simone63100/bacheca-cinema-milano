@@ -66,3 +66,26 @@ Domande dalla sessione che aggiunge le città. Dettaglio e caselle anche nella i
 
 - [ ] **Cinema Godard senza fonte.** Il PDF Prada è fermo all'11/11. La biglietteria `ticketing.fondazioneprada.org` e tutto fondazioneprada.org rispondono ai bot con una challenge Cloudflare, che non aggiriamo. ComingSoon dice "programmazione sospesa". Scegli: **A** nasconderlo dalla bacheca finché non torna una fonte · **B** lasciarlo visibile senza proiezioni (com'è ora) · **C** chiedere a Fondazione Prada un feed o di far passare `BijouxBot/1.0`.
 - [ ] **Wanted Clan solo soci.** Sala nuova a Milano (Spazio Tertulliano, Via Tertulliano 68), letta da Mailticket. Si entra solo con la tessera (5 €, chiesta 24 ore prima) e oggi la scheda non lo dice. Scegli: **A** un campo "solo soci" con il link al modulo nella scheda della sala · **B** va bene così · **C** toglierlo. Dettaglio in `refs/wanted-clan.md`.
+
+## Richieste di Simone (2026-12-02, sera)
+Scritte da Claude su dettatura di Simone, senza cambiare il codice. Le cose segnate "da verificare" sono ipotesi, non diagnosi. Gli screenshot e il video citati li ha Simone.
+
+### Priorità alta
+- [ ] **Cinema Godard: leggere la programmazione, subito.** È il cinema preferito di Simone. Sulla biglietteria (`https://ticketing.fondazioneprada.org/ticketing/UIPublic/CinemaHome.aspx`) la programmazione c'è, ma come **immagine**, per questo oggi la bacheca la vede vuota. Risposta di Simone alla domanda aperta qui sopra ("Cinema Godard senza fonte"): né A né B né C, vuole che sia letto. Da risolvere: leggere un'immagine (OCR o estrattore LLM, già annotato in SPEC) e, a parte, l'accesso alla pagina, che secondo la nota sopra risponde ai bot con una challenge Cloudflare.
+- [ ] **"Per te" non mostra tutti i film.** Esempio: *Hexe – Il regno delle streghe* (Jason Hand, 2026, Colosseo, gio 3 dic 17:00) compare in "Per sala" ma non in "Per te". Simone si aspetta che "Per te" li mostri **tutti**, i cinema vicini per primi e quelli lontani in fondo (da scorrere), non che alcuni spariscano. Da verificare: `rankForYou` in `lib/view.ts` ordina per "film difficili da prendere" e `components/BoardView.tsx` taglia a 24 (`slice(0, 24)`); Hexe ha poche ragioni per salire in classifica, quindi probabilmente resta fuori dal taglio. Decidere la regola: ordine per distanza della sala, senza taglio?
+- [ ] **Quali film prende il sito?** Solo cinema d'autore o anche multisala (UCI ecc.)? Hexe è un Disney, quindi qualcosa di non d'essai entra. Simone vuole sapere la regola e, se serve, deciderla.
+
+### Città da aggiungere
+- [ ] Verona, Palermo, Genova, Bari, Catania, Brescia, Padova, Modena (come le altre: `refs/<città>-ricognizione.md`, scraper, soglia in `CLAUDE.md`).
+
+### Cinema
+- [ ] **Wanted Clan** è già nella bacheca (commit `c116af2`), ma Simone vuole mostrarlo a un'amica che ci lavora, quindi deve essere giusto. Verificare la settimana 3–6 dic sui programmi pubblicati come immagini su `https://www.wantedcinema.eu/it/home`: gio 3 e ven 4: 17:00 *Urchin*, 19:00 *Palestina 36 – Quando tutto ebbe inizio*, 21:00 *Il canto della foresta*. Sab 5: 16:00 *Mary Anning, cacciatrice di fossili* (versione italiana), 19:00 *Il canto della foresta*, 21:00 *Palestina 36*. Dom 6: 17:00 e 21:00 *Il canto della foresta*, 19:00 *Palestina 36*. Il programma dice "l'ingresso è riservato ai soci Wanted Clan": la domanda "solo soci" qui sopra resta aperta, Simone non ha ancora scelto.
+
+### Grafica
+- [ ] **Sticker sulla locandina, stile VHS.** Invece di scrivere "VO", "restauro 4K" ecc. sotto la locandina, adesivi 3D attaccati sopra (copre un po' la copertina, va bene). Sul telefono il ticket "VO" occupa troppo spazio: spostarlo sulla copertina. Da decidere: tutti dello stesso colore (come gli adesivi delle VHS) o in palette.
+- [ ] **Font dei titoli dei film** (oggi Newsreader, `app/layout.tsx`): a Simone sembra "vibe-coded", da cercare un altro font.
+- [ ] **Seghettatura in fondo alla locandina** (il bordo a zig-zag): ha uno scopo? Se no, toglierla. Spiegare a Simone perché c'è.
+- [ ] **Animazione di apertura scheda.** Quando si apre una copertina c'è uno "scalino" e poi torna su: renderla fluida. Simone ha un video.
+
+### Altro
+- [ ] **Banner cookie.** Oggi qualcuno gli ha chiesto "non ha il banner per accettare i cookie?" e non ha saputo rispondere. `/privacy` dice che ci sono solo cookie tecnici (`bijoux.citta` e sessione). Serve una risposta chiara da dare, e decidere se basta l'informativa o serve un banner o un link visibile dalla home.
