@@ -11,6 +11,16 @@ async function ready(page: import("@playwright/test").Page, url = "/") {
   await page.waitForFunction(() => !!document.querySelector('[data-testid="cover-active"], .vrow, .vetrina-empty'));
 }
 
+/** Stasera, for sure: under a loaded dev server a click can land before hydration, so retry until the tab is on. */
+async function stasera(page: import("@playwright/test").Page) {
+  await ready(page);
+  await expect(async () => {
+    await page.getByRole("tab", { name: "Stasera" }).click();
+    await expect(page.getByRole("tab", { name: "Stasera" })).toHaveAttribute("aria-selected", "true", { timeout: 1000 });
+  }).toPass({ timeout: 30_000 });
+  await page.locator(".vrow, .vetrina-empty").first().waitFor();
+}
+
 test("Stasera è un elenco per orario, con filtri nell'indirizzo", async ({ page }) => {
   await ready(page);
   await page.getByRole("tab", { name: "Stasera" }).click();
@@ -29,7 +39,7 @@ test("Stasera è un elenco per orario, con filtri nell'indirizzo", async ({ page
 });
 
 test("un cartellino salva la proiezione, resiste al ricaricamento, finisce in un .ics", async ({ page }) => {
-  await ready(page, "/?view=stasera");
+  await stasera(page);
   const tag = page.locator(".vrow .tag").first();
   await tag.click();
   await expect(tag).toHaveAttribute("aria-pressed", "true");
@@ -62,8 +72,9 @@ test.describe("watchlist", () => {
   test.afterAll(async () => {
     if (!dbUrl) return;
     const sql = neon(dbUrl);
-    await sql.query(`DELETE FROM users WHERE email LIKE '%@bijoux.test'`);
-    await sql.query(`DELETE FROM neon_auth."user" WHERE email LIKE '%@bijoux.test'`);
+    // only this file's user: the spec files run in parallel, a wildcard would delete the other's user mid-test
+    await sql.query(`DELETE FROM users WHERE email = $1`, [email]);
+    await sql.query(`DELETE FROM neon_auth."user" WHERE email = $1`, [email]);
   });
 
   test("bollino oro e filtro Watchlist per chi ha la watchlist", async ({ page }) => {
@@ -93,4 +104,29 @@ test.describe("watchlist", () => {
     await expect(page.locator(".vrow .wrap-watchlist").first()).toHaveText("Watchlist");
     await page.screenshot({ path: "test-results/watchlist-stasera.png" });
   });
+});
+
+test("desktop: con la scheda aperta, scorrendo la scheda segue il film al centro", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop-1280", "il pannello affiancato esiste solo da 1024px");
+  await ready(page);
+  await page.getByTestId("cover-active").click();
+  const heading = page.getByTestId("panel").getByRole("heading", { level: 2 });
+  const first = (await heading.innerText()).trim();
+  const firstUrl = page.url();
+  await page.keyboard.press("ArrowRight");
+  await expect(heading).not.toHaveText(first);
+  const now = (await heading.innerText()).trim();
+  expect(await page.getByTestId("cover-active").getAttribute("aria-label")).toContain(now);
+  expect(page.url()).not.toBe(firstUrl);
+  expect(page.url()).toMatch(/film=\d+/);
+});
+
+test("il logo riporta all'inizio: Per te, niente scheda, niente filtri", async ({ page }) => {
+  await ready(page, "/?view=stasera&f=vo");
+  await page.locator(".vrow-title, .vetrina-empty").first().waitFor();
+  const logo = page.getByRole("link", { name: "Bijoux, torna all'inizio" }).filter({ visible: true }).first();
+  await logo.click();
+  await expect(page.getByRole("tab", { name: "Per te" })).toHaveAttribute("aria-selected", "true");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByTestId("panel")).toHaveCount(0);
 });

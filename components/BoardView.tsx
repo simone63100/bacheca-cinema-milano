@@ -159,7 +159,24 @@ export function BoardView({ board }: { board: Board }) {
   useEffect(() => setIdx(startIdx), [startIdx, tab, place.lat, place.lng, place.radiusKm, selHall, selDay]);
   const safeIdx = Math.min(idx, Math.max(0, list.length - 1));
   const cur = list[safeIdx];
-  const move = useCallback((d: number) => setIdx((i) => Math.max(0, Math.min(list.length - 1, i + d))), [list.length]);
+  /**
+   * Desktop keeps the carousel visible beside the open sheet: moving it there shows the new middle film
+   * in the sheet (replaceState: scrolling is not a new page in the history). On phones the sheet covers it.
+   */
+  const followRef = useRef({ open: false, wide: false, list: [] as Item[] });
+  const goTo = useCallback((i: number) => {
+    const { open: isOpen, wide: isWide, list: l } = followRef.current;
+    const n = Math.max(0, Math.min(l.length - 1, i));
+    setIdx(n);
+    const f = l[n]?.f;
+    if (isOpen && isWide && f) {
+      setOpenId(f.id);
+      setSel(0);
+      window.history.replaceState(window.history.state, "", urlWith({ film: String(f.id) }));
+    }
+  }, []);
+  const move = useCallback((d: number) => goTo(safeIdxRef.current + d), [goTo]);
+  const safeIdxRef = useRef(0);
 
   // ---- panel: open/close mirrored in the URL (?film=id), so mails and shared links land on it
   const openFilm = useMemo(() => (openId == null ? null : (board.films.find((f) => f.id === openId) ?? null)), [openId, board.films]);
@@ -191,6 +208,9 @@ export function BoardView({ board }: { board: Board }) {
     const i = list.findIndex((x) => x.f.id === openId);
     if (i >= 0) setIdx(i);
   }, [openId, list]);
+
+  followRef.current = { open: openId != null, wide, list };
+  safeIdxRef.current = safeIdx;
 
   const panelRows = useMemo(() => {
     if (!openFilm) return [];
@@ -231,7 +251,10 @@ export function BoardView({ board }: { board: Board }) {
       }
       if (savedOpen) return; // the dialog handles its own keys
       if (openFilm) {
-        if (e.key === "Escape" || e.key === "ArrowLeft") {
+        if (wide && tab !== "stasera" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+          e.preventDefault();
+          move(e.key === "ArrowRight" ? 1 : -1);
+        } else if (e.key === "Escape" || e.key === "ArrowLeft") {
           e.preventDefault();
           close();
         } else if (e.key === "ArrowDown") {
@@ -249,7 +272,7 @@ export function BoardView({ board }: { board: Board }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [openFilm, panelRows.length, close, move, open, cur, settings, savedOpen]);
+  }, [openFilm, panelRows.length, close, move, open, cur, settings, savedOpen, wide, tab]);
 
   useEffect(() => {
     document.querySelector(`[data-row="${sel}"]`)?.scrollIntoView({ block: "nearest" });
@@ -259,7 +282,7 @@ export function BoardView({ board }: { board: Board }) {
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const wheel = useRef({ acc: 0, t: 0 });
   const onWheel = (e: React.WheelEvent) => {
-    if (openFilm) return;
+    if (openFilm && !wide) return;
     const w = wheel.current;
     w.acc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     const t = performance.now();
@@ -270,6 +293,24 @@ export function BoardView({ board }: { board: Board }) {
     }
   };
 
+  /** The logo takes you back to the start: Per te, nothing open, no filter (the city stays). */
+  const home = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      e.preventDefault();
+      const el = e.currentTarget;
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        el.animate([{ transform: "scale(1)" }, { transform: "scale(0.92)" }, { transform: "scale(1.04)" }, { transform: "scale(1)" }], { duration: 320, easing: "ease-out" });
+      pushed.current = false;
+      setOpenId(null);
+      setSettings(false);
+      setSavedOpen(false);
+      setTabState("perte");
+      setFilterState("tutti");
+      setIdx(2);
+      window.history.replaceState(null, "", urlWith({ film: null, view: null, f: null }));
+    },
+    [],
+  );
   const urgency = cur ? ribbon(cur.rows, now, city.tz) : null;
   const first = cur?.rows[0];
   // watchlist ids arrive with the board for a signed-in user with Letterboxd (step 3); empty otherwise
@@ -292,7 +333,9 @@ export function BoardView({ board }: { board: Board }) {
 
       <main className="stage" data-open={openFilm ? "true" : "false"} data-tab={tab}>
         <h1 className="sr">Bijoux, cinema d&apos;essai a {city.name}</h1>
-        <Logo width={150} className="home-logo" />
+        <Link href="/" className="home-logo logo-link" onClick={home} aria-label="Bijoux, torna all'inizio">
+          <Logo width={150} />
+        </Link>
         {tab === "sala" && !openFilm && (
           <div className="picker">
             <div className="halls" role="radiogroup" aria-label="Sala">
@@ -362,7 +405,7 @@ export function BoardView({ board }: { board: Board }) {
             onPointerDown={(e) => (drag.current = { x: e.clientX, y: e.clientY, moved: false })}
             onPointerMove={(e) => {
               const d = drag.current;
-              if (!d || openFilm) return;
+              if (!d || (openFilm && !wide)) return;
               if (Math.abs(e.clientX - d.x) > 40) {
                 move(e.clientX < d.x ? 1 : -1);
                 drag.current = { x: e.clientX, y: e.clientY, moved: true };
@@ -382,13 +425,13 @@ export function BoardView({ board }: { board: Board }) {
                   className="cov"
                   data-pos={pos}
                   data-testid={d === 0 ? "cover-active" : undefined}
-                  tabIndex={pos === "hidden" || openFilm ? -1 : 0}
+                  tabIndex={pos === "hidden" || (openFilm && !wide) ? -1 : 0}
                   aria-hidden={pos === "hidden"}
                   aria-label={`${d === 0 ? "Apri gli orari di" : "Mostra"} ${f.title}${inWatch(f) ? ", in watchlist" : ""}`}
                   onClick={() => {
                     if (drag.current?.moved) return;
                     if (d === 0) open(f);
-                    else setIdx(i);
+                    else goTo(i);
                   }}
                 >
                   <Poster f={f} eager={Math.abs(d) <= 2} />
@@ -523,7 +566,9 @@ export function BoardView({ board }: { board: Board }) {
 
       <nav className="bar" aria-label="Viste">
         <div className="bar-row">
-          <Logo width={150} className="bar-logo" />
+          <Link href="/" className="bar-logo logo-link" onClick={home} aria-label="Bijoux, torna all'inizio">
+            <Logo width={150} />
+          </Link>
           <div className="views" role="tablist" aria-label="Viste">
             {TABS.map(([k, label]) => (
               <button

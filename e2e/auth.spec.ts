@@ -18,8 +18,9 @@ const password = `prova-${Math.random().toString(36).slice(2, 10)}`;
 test.afterAll(async () => {
   if (!dbUrl) return;
   const sql = neon(dbUrl);
-  await sql.query(`DELETE FROM users WHERE email LIKE '%@bijoux.test'`);
-  await sql.query(`DELETE FROM neon_auth."user" WHERE email LIKE '%@bijoux.test'`);
+  // only this file's user: the spec files run in parallel, a wildcard would delete the other's user mid-test
+  await sql.query(`DELETE FROM users WHERE email = $1`, [email]);
+  await sql.query(`DELETE FROM neon_auth."user" WHERE email = $1`, [email]);
 });
 
 test("crea account con email e password, esci, rientra", async ({ page }) => {

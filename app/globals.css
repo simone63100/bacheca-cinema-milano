@@ -501,6 +501,9 @@ body.screen { height: 100dvh; overflow: hidden; }
 .saved-done-acts .btn.ghost { color: var(--on-sheet); border-color: var(--on-sheet); }
 
 .bar-logo { display: none; }
+.logo-link svg { display: block; width: 100%; height: auto; }
+.logo-link { border-radius: 8px; transition: transform 0.15s ease-out; }
+.logo-link:active { transform: scale(0.95); }
 
 /* =====================================================================================
    Desktop da 1024px: menu in alto, lo spazio ai lati si usa (Modifica 4)

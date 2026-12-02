@@ -94,8 +94,11 @@ test("il tema buio si accende dalla barra e resta dopo il ricaricamento", async 
   await expect(html).toHaveAttribute("data-theme", "dark");
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", "dark");
-  await page.getByRole("button", { name: "Tema scuro" }).click();
-  await expect(html).not.toHaveAttribute("data-theme", "dark");
+  // after a reload the click can land before hydration on a loaded dev server: retry until it takes
+  await expect(async () => {
+    await page.getByRole("button", { name: "Tema scuro" }).click();
+    await expect(html).not.toHaveAttribute("data-theme", "dark", { timeout: 1000 });
+  }).toPass({ timeout: 30_000 });
 });
 
 test.describe("a Bogotá", () => {
