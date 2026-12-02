@@ -683,7 +683,10 @@ export function BoardView({ board }: { board: Board }) {
                 }}
               />
             </nav>
-            <p className="sheet-foot">{cap(board.freshness.label)}</p>
+            <p className="sheet-foot">
+              <Link href="/privacy">Privacy</Link>
+              <span>{cap(board.freshness.label)}</span>
+            </p>
           </section>
         </div>
       )}

@@ -296,7 +296,8 @@ body.screen { height: 100dvh; overflow: hidden; }
 }
 .textbtn { justify-self: start; min-height: 44px; color: var(--link); font-size: 16px; font-weight: 600; }
 .hint { color: var(--on-sheet-soft); font-size: 15px; }
-.sheet-foot { margin-top: 10px; color: var(--on-sheet-soft); font-size: 14px; text-align: center; }
+.sheet-foot { margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--on-sheet-soft); font-size: 14px; }
+.sheet-foot a { min-height: 44px; display: inline-flex; align-items: center; color: var(--link); font-weight: 600; font-size: 15px; }
 .sheet-logo { display: block; }
 
 /* ---------- account: accesso e impostazioni, sulla stanza arancio ---------- */
@@ -504,6 +505,14 @@ body.screen { height: 100dvh; overflow: hidden; }
 .saved-done-acts .btn.ghost { color: var(--on-sheet); border-color: var(--on-sheet); }
 
 .bar-logo { display: none; }
+
+/* pagina Privacy: elenchi rientrati nella colonna, codice nel carattere del testo */
+.privacy ul { padding-left: 20px; display: grid; gap: 4px; margin: 4px 0 8px; }
+.privacy p, .privacy li { color: var(--on-room); font-size: 16px; }
+.privacy code { font: 600 15px var(--sans); }
+/* azione che cancella: il rosso ceralacca, non l'aspetto del bottone principale */
+.btn.danger { background: var(--seal); color: var(--cream); }
+.btn.danger:hover { background: #a3241a; }
 .logo-link svg { display: block; width: 100%; height: auto; }
 .logo-link { border-radius: 8px; transition: transform 0.15s ease-out; }
 .logo-link:active { transform: scale(0.95); }

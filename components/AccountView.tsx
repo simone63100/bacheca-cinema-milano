@@ -466,7 +466,7 @@ function DeleteAccount() {
       <p className="hint">Si cancellano account, Letterboxd collegato, posizione e voti.</p>
       <button
         type="button"
-        className="btn"
+        className="btn danger"
         disabled={pending}
         onClick={async () => {
           setPending(true);
