@@ -9,6 +9,7 @@ Live: **https://bijouxfilms.com**
 <p>
   <img src="docs/screens/home-390.png" width="260" alt="Bijoux on a phone: Cover Flow of the posters on today">
   <img src="docs/screens/pannello-390.png" width="260" alt="A film's panel: cinemas and showtimes near you">
+  <img src="docs/screens/per-sala-390.png" width="260" alt="By cinema: one cinema's programme, day by day">
 </p>
 <img src="docs/screens/home-1280.png" width="800" alt="Bijoux on desktop">
 
