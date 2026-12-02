@@ -174,7 +174,7 @@ describe("fuso della città", () => {
   const now = new Date("2026-11-28T20:00:00Z");
   const row = (startsAt: string) => ({ cinemaId: "cinemateca-bogota", startsAt, vo: false, special: false, url: null });
   const filmWith = (...starts: string[]) =>
-    ({ id: 1, tmdbId: null, title: "Pulse", originalTitle: null, director: null, year: null, runtime: null, poster: null, trailer: null, tags: [], accent: null, screenings: starts.map(row) }) as BoardFilm;
+    ({ id: 1, tmdbId: null, title: "Pulse", originalTitle: null, subtitle: null, director: null, year: null, runtime: null, poster: null, trailer: null, tags: [], accent: null, screenings: starts.map(row) }) as BoardFilm;
   const near = new Set(["cinemateca-bogota"]);
 
   it("stasera: le 20:00 di Bogotá sono stasera a Bogotá, non a Milano (lì sono le 2 di notte di domani)", () => {

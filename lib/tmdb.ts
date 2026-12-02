@@ -1,4 +1,5 @@
 /** Thin TMDB v3 client (Bearer v4 read token). Responses are memoised per process. */
+import { latinLetters } from "./titles";
 
 export interface TmdbMovie {
   id: number;
@@ -13,6 +14,8 @@ export interface TmdbMovie {
 
 export interface TmdbDetails extends TmdbMovie {
   runtime?: number;
+  /** Only when the original title is not in Latin script: the English one, for the second line under the title. */
+  title_en?: string;
   directors: string[];
   trailer?: string;
 }
@@ -95,8 +98,12 @@ export const tmdb = {
     const en = local.every((c) => isLatin(c.name))
       ? null
       : await get<{ crew: Crew[] }>(`/movie/${id}/credits`, { language: "en-US" }).then((x) => x.crew, () => null);
+    const title_en = latinLetters(r.original_title)
+      ? undefined
+      : await get<{ title: string }>(`/movie/${id}`, { language: "en-US" }).then((x) => x.title, () => undefined);
     return {
       id: r.id,
+      title_en,
       title: r.title,
       original_title: r.original_title,
       release_date: r.release_date,

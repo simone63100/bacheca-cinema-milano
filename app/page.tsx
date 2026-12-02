@@ -15,12 +15,15 @@ async function pickCity(searchParams: Props["searchParams"]): Promise<CityId> {
   return isCity(citta) ? citta : isCity(saved) ? saved : DEFAULT_CITY;
 }
 
+/**
+ * A bare link (no ?citta=) keeps the generic title from the layout, whatever city the cookie remembers:
+ * a shared bijouxfilms.com is not about Milano. With ?citta= the title names the city.
+ */
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const city = cityById(await pickCity(searchParams));
-  return {
-    title: `Bijoux · cinema d'essai a ${city.name}`,
-    description: `Cosa passa nelle sale d'essai di ${city.name} vicino a te, in un posto solo.`,
-  };
+  const { citta } = await searchParams;
+  if (!isCity(citta)) return {};
+  const title = `Bijoux · cinema d'essai a ${cityById(citta).name}`;
+  return { title, openGraph: { title, url: `/?citta=${citta}` }, twitter: { title } };
 }
 
 export default async function Home({ searchParams }: Props) {

@@ -7,6 +7,7 @@ import { distanceKm } from "@/lib/geo";
 import { CITIES, type CityId } from "@/lib/cities";
 import { calendarUrl, cinemasInRadius, clock, defaultPlace, fmtKm, letterboxdUrl, rankForYou, ribbon, tonight, trailerUrl } from "@/lib/view";
 import { Logo } from "./Logo";
+import { ReportForm } from "./ReportForm";
 import { usePlace } from "./usePlace";
 import { useTheme } from "./useTheme";
 
@@ -50,7 +51,7 @@ export function BoardView({ board }: { board: Board }) {
   const [openId, setOpenId] = useState<number | null>(null);
   const [sel, setSel] = useState(0);
   const [settings, setSettings] = useState(false);
-  const { theme, toggle } = useTheme();
+  const { theme, pref, setPref, toggle } = useTheme();
   const [now, setNow] = useState(() => new Date(board.generatedAt));
   const pushed = useRef(false);
 
@@ -233,6 +234,7 @@ export function BoardView({ board }: { board: Board }) {
 
       <main className="stage" data-open={openFilm ? "true" : "false"}>
         <h1 className="sr">Bijoux, cinema d&apos;essai a {city.name}</h1>
+        <Logo width={150} className="home-logo" />
         {tab === "sala" && !openFilm && (
           <div className="picker">
             <div className="halls" role="radiogroup" aria-label="Sala">
@@ -334,6 +336,7 @@ export function BoardView({ board }: { board: Board }) {
             >
               <div>
                 <h2 className="disp">{openFilm.title}</h2>
+                {openFilm.subtitle && <p className="t2">{openFilm.subtitle}</p>}
                 <p className="meta">{[openFilm.director, openFilm.year, openFilm.runtime ? `${openFilm.runtime}′` : null, ...tags(openFilm)].filter(Boolean).join(", ")}</p>
                 <p className="links">
                   <a href={trailerUrl(openFilm)} target="_blank" rel="noopener">
@@ -397,6 +400,7 @@ export function BoardView({ board }: { board: Board }) {
                 {cur.f.title}
               </button>
             </h2>
+            {cur.f.subtitle && <p className="t2">{cur.f.subtitle}</p>}
             {(cur.f.director || cur.f.year) && <p className="meta">{[cur.f.director, cur.f.year].filter(Boolean).join(", ")}</p>}
             {tab === "sala" && first ? (
               <p className="next times">
@@ -449,15 +453,15 @@ export function BoardView({ board }: { board: Board }) {
       {settings && (
         <div className="sheet-scrim" onClick={() => setSettings(false)}>
           <section className="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-h" onClick={(e) => e.stopPropagation()}>
-            <Logo width={132} className="sheet-logo" />
             <div className="sheet-head">
-              <h2 id="settings-h" className="disp">
-                Impostazioni
-              </h2>
-              <button type="button" className="icon" onClick={() => setSettings(false)} aria-label="Chiudi le impostazioni">
+              <Logo width={132} className="sheet-logo" />
+              <button type="button" className="icon sheet-x" onClick={() => setSettings(false)} aria-label="Chiudi le impostazioni">
                 <X size={20} strokeWidth={1.5} />
               </button>
             </div>
+            <h2 id="settings-h" className="sr">
+              Impostazioni
+            </h2>
             <label htmlFor="citta">Città</label>
             <select id="citta" value={city.id} onChange={(e) => switchCity(e.target.value as CityId)}>
               {CITIES.map((c) => (
@@ -498,10 +502,36 @@ export function BoardView({ board }: { board: Board }) {
                 </option>
               ))}
             </select>
-            <p className="sheet-foot">
-              <Link href="/account">Collega Letterboxd</Link>
-              <span>{cap(board.freshness.label)}</span>
+            <p className="sheet-label" id="tema-l">
+              Tema
             </p>
+            <div className="seg" role="radiogroup" aria-labelledby="tema-l">
+              {(
+                [
+                  ["system", "Automatico"],
+                  ["light", "Chiaro"],
+                  ["dark", "Scuro"],
+                ] as const
+              ).map(([k, label]) => (
+                <button key={k} type="button" role="radio" aria-checked={pref === k} onClick={() => setPref(k)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <nav className="sheet-links" aria-label="Account e aiuto">
+              <Link href="/account">Account e Letterboxd</Link>
+              <ReportForm
+                context={{
+                  city: city.name,
+                  film: openFilm?.title ?? cur?.f.title,
+                  view: TABS.find(([k]) => k === tab)?.[1],
+                  theme: pref === "system" ? `automatico (${theme})` : theme,
+                  viewport: typeof window === "undefined" ? undefined : `${window.innerWidth}×${window.innerHeight}`,
+                  page: typeof window === "undefined" ? undefined : window.location.pathname + window.location.search,
+                }}
+              />
+            </nav>
+            <p className="sheet-foot">{cap(board.freshness.label)}</p>
           </section>
         </div>
       )}

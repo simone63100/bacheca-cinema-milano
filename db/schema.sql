@@ -114,6 +114,8 @@ CREATE TABLE IF NOT EXISTS lb_slugs (
 ALTER TABLE films ADD COLUMN IF NOT EXISTS accent text;
 -- v2: TMDB poster in Spanish for Bogotá (films.poster is the Italian one, shared with Milano)
 ALTER TABLE films ADD COLUMN IF NOT EXISTS poster_es text;
+-- English title, only for films whose original title is not in Latin script (愛のコリーダ → In the Realm of the Senses)
+ALTER TABLE films ADD COLUMN IF NOT EXISTS title_en text;
 
 -- v2: more cities
 ALTER TABLE cinemas ADD COLUMN IF NOT EXISTS city text NOT NULL DEFAULT 'milano';
@@ -121,3 +123,14 @@ ALTER TABLE runs ADD COLUMN IF NOT EXISTS city text NOT NULL DEFAULT 'milano';
 ALTER TABLE users ADD COLUMN IF NOT EXISTS city text NOT NULL DEFAULT 'milano';
 ALTER TABLE alerts ADD COLUMN IF NOT EXISTS city text NOT NULL DEFAULT 'milano';
 CREATE INDEX IF NOT EXISTS runs_city_ok ON runs (city, ok, finished_at);
+
+-- "Segnala un problema": stored first, then mailed to ADMIN_EMAIL. sender = salted hash of the IP, for the hourly limit
+CREATE TABLE IF NOT EXISTS reports (
+  id          bigserial PRIMARY KEY,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  body        text NOT NULL,
+  context     jsonb NOT NULL DEFAULT '{}',
+  sender      text NOT NULL,
+  mailed      boolean NOT NULL DEFAULT false
+);
+CREATE INDEX IF NOT EXISTS reports_sender ON reports (sender, created_at);

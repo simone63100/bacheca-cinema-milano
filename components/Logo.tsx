@@ -3,7 +3,8 @@ import { useId } from "react";
 /**
  * Bijoux wordmark: heavy lowercase, white face with a red outline, extruded with diagonal
  * orange/yellow stripes (the 70s shop-sign genre). Letters are Fraunces Black, already loaded
- * by the layout, so the mark is ours and not a traced lettering.
+ * by the layout, so the mark is ours and not a traced lettering. The viewBox hugs the drawing (ink from
+ * x≈10 to x≈340), so centring the box centres the word.
  * avoid-ai-design-ignore-file: T2 (Fraunces Black only in the wordmark, chosen with Simone 2026-11-30; UI type is Newsreader + Archivo)
  */
 export function Logo({ width = 160, className }: { width?: number; className?: string }) {
@@ -11,11 +12,11 @@ export function Logo({ width = 160, className }: { width?: number; className?: s
   const depth = 13;
   const at = (i: number) => ({ x: 14 + (depth - i) * 0.8, y: 108 + depth - i });
   return (
-    <svg viewBox="0 0 400 150" width={width} height={(width * 150) / 400} role="img" aria-label="Bijoux" className={className}>
+    <svg viewBox="0 0 350 150" width={width} height={(width * 150) / 350} role="img" aria-label="Bijoux" className={className}>
       <defs>
         <pattern id={id} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
           <rect width="10" height="10" fill="#ffd23f" />
-          <rect width="5" height="10" fill="#f39200" />
+          <rect width="5" height="10" fill="#f78b43" />
         </pattern>
       </defs>
       <g

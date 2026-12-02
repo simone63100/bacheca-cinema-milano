@@ -2,6 +2,7 @@ import { cache } from "react";
 import { cinemasIn } from "./cinemas";
 import { DEFAULT_CITY, cityById, type City, type CityId } from "./cities";
 import { q } from "./db";
+import { secondTitle } from "./titles";
 import { freshness, type FreshnessState } from "./freshness";
 
 export interface BoardScreening {
@@ -17,6 +18,8 @@ export interface BoardFilm {
   tmdbId: number | null;
   title: string;
   originalTitle: string | null;
+  /** Original title (Latin script) or English one, null when it repeats the title. */
+  subtitle: string | null;
   director: string | null;
   year: number | null;
   runtime: number | null;
@@ -49,6 +52,7 @@ export async function loadBoard(cityId: CityId = DEFAULT_CITY, now = new Date())
       tmdb_id: number | null;
       title: string;
       original_title: string | null;
+      title_en: string | null;
       director: string | null;
       year: number | null;
       runtime: number | null;
@@ -58,7 +62,7 @@ export async function loadBoard(cityId: CityId = DEFAULT_CITY, now = new Date())
       accent: string | null;
       poster_es: string | null;
     }>(
-      `SELECT f.id, f.tmdb_id, f.title, f.original_title, f.director, f.year, f.runtime, f.poster, f.trailer, f.tags, f.accent, f.poster_es
+      `SELECT f.id, f.tmdb_id, f.title, f.original_title, f.title_en, f.director, f.year, f.runtime, f.poster, f.trailer, f.tags, f.accent, f.poster_es
        FROM films f WHERE EXISTS (SELECT 1 FROM screenings s JOIN cinemas c ON c.id = s.cinema_id
          WHERE s.film_id = f.id AND s.starts_at > $1 AND s.starts_at < $2 AND c.city = $3)`,
       [now.toISOString(), until, city.id],
@@ -90,6 +94,7 @@ export async function loadBoard(cityId: CityId = DEFAULT_CITY, now = new Date())
         tmdbId: f.tmdb_id,
         title: city.titles === "sala" ? hallTitle(printed.get(Number(f.id))) ?? f.title : f.title,
         originalTitle: f.original_title,
+        subtitle: secondTitle(city.titles === "sala" ? hallTitle(printed.get(Number(f.id))) ?? f.title : f.title, f.original_title, f.title_en),
         director: f.director,
         year: f.year,
         runtime: f.runtime,
@@ -111,8 +116,8 @@ export async function loadBoard(cityId: CityId = DEFAULT_CITY, now = new Date())
 export const loadFilm = cache(async (id: number): Promise<BoardFilm | null> => {
   const now = new Date().toISOString();
   const [films, screenings] = await Promise.all([
-    q<{ id: string; tmdb_id: number | null; title: string; original_title: string | null; director: string | null; year: number | null; runtime: number | null; poster: string | null; trailer: string | null; tags: string[]; accent: string | null }>(
-      "SELECT id, tmdb_id, title, original_title, director, year, runtime, poster, trailer, tags, accent FROM films WHERE id = $1",
+    q<{ id: string; tmdb_id: number | null; title: string; original_title: string | null; title_en: string | null; director: string | null; year: number | null; runtime: number | null; poster: string | null; trailer: string | null; tags: string[]; accent: string | null }>(
+      "SELECT id, tmdb_id, title, original_title, title_en, director, year, runtime, poster, trailer, tags, accent FROM films WHERE id = $1",
       [id],
     ),
     q<{ cinema_id: string; starts_at: string; vo: boolean; special: boolean; url: string | null }>(
@@ -127,6 +132,7 @@ export const loadFilm = cache(async (id: number): Promise<BoardFilm | null> => {
     tmdbId: f.tmdb_id,
     title: f.title,
     originalTitle: f.original_title,
+    subtitle: secondTitle(f.title, f.original_title, f.title_en),
     director: f.director,
     year: f.year,
     runtime: f.runtime,

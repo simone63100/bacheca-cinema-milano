@@ -9,12 +9,25 @@ const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", axes: 
 // only for the wordmark (components/Logo.tsx)
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axes: ["SOFT", "WONK", "opsz"], preload: false });
 
+// copy decided by Alberto (2026-12-01): "cinema d'essai vicini", nothing added. The images come from
+// app/opengraph-image.png, app/twitter-image.png, app/icon.png, app/apple-icon.png (file conventions).
+const TITLE = "Bijoux · cinema d'essai vicini";
+const TAGLINE = "cinema d'essai vicini";
+
 export const metadata: Metadata = {
-  title: "Bijoux · cinema d'essai a Milano",
-  description: "Cosa passa nelle sale d'essai di Milano vicino a te, in un posto solo.",
+  metadataBase: new URL("https://bijouxfilms.com"),
+  title: TITLE,
+  description: TAGLINE,
+  applicationName: "Bijoux",
+  openGraph: { type: "website", siteName: "Bijoux", locale: "it_IT", url: "/", title: TITLE, description: TAGLINE },
+  twitter: { card: "summary_large_image", title: TITLE, description: TAGLINE },
 };
 
-export const viewport: Viewport = { themeColor: "#e8500a", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f78b43" },
+    { media: "(prefers-color-scheme: dark)", color: "#170a04" },
+  ], width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
