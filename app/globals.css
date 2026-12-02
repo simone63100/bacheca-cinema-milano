@@ -382,15 +382,16 @@ body.screen { height: 100dvh; overflow: hidden; }
 .tag {
   position: relative; width: 72px; min-height: 56px; border-radius: 6px; flex: 0 0 auto;
   background: var(--tag-bg, var(--or)); color: var(--ink); border: 1px solid rgb(43 13 2 / 0.16);
-  display: grid; place-items: center; padding: 6px 4px 6px 10px; cursor: pointer;
-  font: 700 22px/1 var(--sans); font-variation-settings: "wdth" 78; font-variant-numeric: tabular-nums;
+  /* a sinistra una corsia fissa per il forellino (7–13px): il testo comincia dopo, anche nei cartellini a due righe */
+  display: grid; place-items: center; padding: 6px 3px 6px 16px; cursor: pointer;
+  font: 700 22px/1 var(--sans); font-variation-settings: "wdth" 72; font-variant-numeric: tabular-nums;
   transition: transform 0.15s ease-out, background-color 0.2s var(--ease);
 }
 .tag:active { transform: scale(0.96); }
 /* il forellino del cartellino, del colore della superficie sotto */
 .tag::before { content: ""; position: absolute; left: 7px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--hole, var(--sheet)); box-shadow: inset 0 0 0 1px rgb(43 13 2 / 0.25); }
 .tag > span { display: grid; justify-items: center; }
-.tag small { display: block; font: 500 14px/1 var(--sans); font-variation-settings: "wdth" 70; margin-top: 4px; max-width: 58px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag small { display: block; font: 500 14px/1 var(--sans); font-variation-settings: "wdth" 66; margin-top: 4px; max-width: 51px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tag[aria-pressed="true"] { background: var(--kraft); }
 .tag[aria-pressed="true"]::after {
   content: ""; position: absolute; right: -6px; top: -6px; width: 20px; height: 20px; border-radius: 50%;
