@@ -348,7 +348,8 @@ export function BoardView({ board }: { board: Board }) {
                   data-hall={h.id}
                   data-empty={!busy.has(h.id)}
                   ref={(el) => {
-                    if (el && h.id === selHall) el.scrollIntoView({ block: "nearest", inline: "center" });
+                    // only if it is out of sight: the row keeps starting on the 20px line, under the days
+                    if (el && h.id === selHall) el.scrollIntoView({ block: "nearest", inline: "nearest" });
                   }}
                   onClick={() => setHall(h.id)}
                 >
