@@ -79,7 +79,17 @@ export async function uploadCsv(_prev: SaveState, form: FormData): Promise<SaveS
   }
 }
 
-export async function deleteAccount(): Promise<void> {
+/**
+ * Deletes everything about the user: Bijoux's own rows (watchlist, votes, mails sent cascade from users)
+ * and the sign-in identity in neon_auth. Its tables have no foreign keys, so sessions, linked accounts
+ * (password, Google) and pending codes go one by one, the user row last.
+ */
+export async function deleteAccount(): Promise<SaveState> {
   const u = await currentUser();
   await q("DELETE FROM users WHERE id = $1", [u.id]);
+  await q(`DELETE FROM neon_auth.session WHERE "userId" = $1`, [u.id]);
+  await q(`DELETE FROM neon_auth.account WHERE "userId" = $1`, [u.id]);
+  await q(`DELETE FROM neon_auth.verification WHERE identifier = $1`, [u.email]);
+  await q(`DELETE FROM neon_auth."user" WHERE id = $1`, [u.id]);
+  return { ok: true, message: "Account eliminato." };
 }

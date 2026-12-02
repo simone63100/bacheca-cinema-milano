@@ -5,7 +5,7 @@ import { Check, ChevronLeft, Circle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useActionState, useRef, useState } from "react";
 import { authClient } from "@/lib/auth/client";
-import { connectLetterboxd, savePlace, uploadCsv, type SaveState } from "@/lib/account";
+import { connectLetterboxd, deleteAccount, savePlace, uploadCsv, type SaveState } from "@/lib/account";
 import { CITIES, cityById, cityNear, type CityId } from "@/lib/cities";
 import { defaultPlace } from "@/lib/view";
 import { Logo } from "./Logo";
@@ -223,6 +223,9 @@ export function SignIn() {
           </button>
         </>
       )}
+      <Link href="/privacy" className="textbtn">
+        Privacy
+      </Link>
     </main>
   );
 }
@@ -439,6 +442,55 @@ export function AccountView({ data }: { data: AccountData }) {
           Esci dall&apos;account
         </button>
       </div>
+      <DeleteAccount />
+      <Link href="/privacy" className="textbtn">
+        Privacy
+      </Link>
     </main>
+  );
+}
+
+/** Two steps: the first click only asks. Deletes Bijoux's data and the sign-in identity (lib/account.ts). */
+function DeleteAccount() {
+  const [asking, setAsking] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  if (!asking)
+    return (
+      <button type="button" className="textbtn" onClick={() => setAsking(true)}>
+        Elimina account
+      </button>
+    );
+  return (
+    <section className="fields" aria-label="Elimina account">
+      <p className="hint">Si cancellano account, Letterboxd collegato, posizione e voti.</p>
+      <button
+        type="button"
+        className="btn"
+        disabled={pending}
+        onClick={async () => {
+          setPending(true);
+          setError("");
+          try {
+            await deleteAccount();
+            await authClient.signOut().catch(() => {});
+            window.location.assign("/");
+          } catch {
+            setError("Non sono riuscito a eliminarlo: riprova.");
+            setPending(false);
+          }
+        }}
+      >
+        {pending ? "Elimino…" : "Elimina tutto"}
+      </button>
+      <button type="button" className="textbtn" onClick={() => setAsking(false)} disabled={pending}>
+        Annulla
+      </button>
+      {error && (
+        <p className="err" role="alert">
+          {error}
+        </p>
+      )}
+    </section>
   );
 }

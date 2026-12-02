@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://bijouxfilms.com";
   return [
     { url: `${base}/`, changeFrequency: "daily", priority: 1 },
+    { url: `${base}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     ...CITIES.map((c) => ({ url: `${base}/?citta=${c.id}`, changeFrequency: "daily" as const, priority: 0.8 })),
   ];
 }
