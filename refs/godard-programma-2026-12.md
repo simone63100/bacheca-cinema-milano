@@ -23,7 +23,7 @@ Colonne: data, ora, titolo come scritto, sezione, note (Film+Talk = c'è un inco
 | dom 6 dic | 20:15 | Club Kid | Selezione | |
 | mer 10 dic | 16:45 | Club Kid | Selezione | |
 | mer 10 dic | 20:00 | Caregiving e Alzheimer: il valore delle relazioni umane | Human Brains: Screen Talk | |
-| gio 11 dic | 16:00 | Il corsetto (ita) | Selezione | data in grigio nello screenshot; versione italiana |
+| gio 11 dic | 16:00 | Il corsetto (ita) | Selezione | versione italiana |
 | gio 11 dic | 17:45 | I Swear – È più forte di me | Selezione | |
 | gio 11 dic | 20:30 | Ben'imana + incontro con Marie-Clementine Dusabejambo | Anteprima | Film+Talk |
 | ven 12 dic | 16:00 | Il corsetto | Selezione | v.o. francese, sottotitoli italiani |
