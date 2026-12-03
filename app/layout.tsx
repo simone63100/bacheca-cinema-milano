@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Fraunces, Newsreader } from "next/font/google";
+import { Archivo, Corben, Fraunces, Newsreader } from "next/font/google";
 import { THEME_BOOT } from "@/lib/theme";
 import "./globals.css";
 
 // titles: Newsreader with its optical sizes; UI: Archivo, whose width axis gives the condensed showtimes
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", axes: ["opsz"] });
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", axes: ["wdth"] });
+// film titles: a soft 70s serif, kin to the logo (TODO di Simone, 3 dic: Newsreader read as "vibe-coded")
+const corben = Corben({ subsets: ["latin"], weight: ["700"], variable: "--font-corben" });
 // only for the wordmark (components/Logo.tsx)
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axes: ["SOFT", "WONK", "opsz"], preload: false });
 
@@ -37,7 +39,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // the boot script may set data-theme before React hydrates: that difference is expected
-    <html lang="it" className={`${newsreader.variable} ${archivo.variable} ${fraunces.variable}`} suppressHydrationWarning>
+    <html lang="it" className={`${newsreader.variable} ${archivo.variable} ${corben.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_LD) }} />

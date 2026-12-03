@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import { Moon, SlidersHorizontal, Sun, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Board, BoardFilm, BoardScreening } from "@/lib/board";
 import { distanceKm } from "@/lib/geo";
 import { CITIES, type CityId } from "@/lib/cities";
 import { savedId } from "@/lib/saved";
 import { calendarUrl, cinemasInRadius, clock, defaultPlace, fmtKm, forYou, letterboxdUrl, ribbon, trailerUrl } from "@/lib/view";
 import { isFilter, type Filter } from "@/lib/vetrina";
-import { categories } from "@/lib/categories";
+import { CATEGORY_LABEL, categories } from "@/lib/categories";
 import { Logo } from "./Logo";
 import { Wraps } from "./Wraps";
 import { ReportForm } from "./ReportForm";
@@ -180,7 +180,10 @@ export function BoardView({ board }: { board: Board }) {
 
   // ---- panel: open/close mirrored in the URL (?film=id), so mails and shared links land on it
   const openFilm = useMemo(() => (openId == null ? null : (board.films.find((f) => f.id === openId) ?? null)), [openId, board.films]);
+  // the poster's box when it is opened: the sheet grows out of it (phones; desktop slides in beside the carousel)
+  const growFrom = useRef<DOMRect | null>(null);
   const open = useCallback((f: BoardFilm) => {
+    growFrom.current = document.querySelector('[data-testid="cover-active"]')?.getBoundingClientRect() ?? null;
     setOpenId(f.id);
     setSel(0);
     if (filmIdFromUrl() !== f.id) {
@@ -211,6 +214,24 @@ export function BoardView({ board }: { board: Board }) {
 
   followRef.current = { open: openId != null, wide, list };
   safeIdxRef.current = safeIdx;
+
+  const panelEl = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const el = panelEl.current;
+    const from = growFrom.current;
+    growFrom.current = null;
+    if (!el || !from || wide || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const to = el.getBoundingClientRect();
+    const sx = from.width / to.width, sy = from.height / to.height;
+    el.animate(
+      [
+        { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${sx}, ${sy})`, opacity: 0.2, borderRadius: "4px" },
+        { opacity: 1, offset: 0.35 },
+        { transform: "none", opacity: 1, borderRadius: "14px" },
+      ],
+      { duration: 380, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+    );
+  }, [openId, wide]);
 
   const panelRows = useMemo(() => {
     if (!openFilm) return [];
@@ -428,7 +449,10 @@ export function BoardView({ board }: { board: Board }) {
                   data-testid={d === 0 ? "cover-active" : undefined}
                   tabIndex={pos === "hidden" || (openFilm && !wide) ? -1 : 0}
                   aria-hidden={pos === "hidden"}
-                  aria-label={`${d === 0 ? "Apri gli orari di" : "Mostra"} ${f.title}${inWatch(f) ? ", in watchlist" : ""}`}
+                  aria-label={`${d === 0 ? "Apri gli orari di" : "Mostra"} ${f.title}${inWatch(f) ? ", in watchlist" : ""}${categories(f, false)
+                    .filter((c) => c !== "watchlist")
+                    .map((c) => `, ${CATEGORY_LABEL[c]}`)
+                    .join("")}`}
                   onClick={() => {
                     if (drag.current?.moved) return;
                     if (d === 0) open(f);
@@ -437,8 +461,17 @@ export function BoardView({ board }: { board: Board }) {
                 >
                   <Poster f={f} eager={Math.abs(d) <= 2} />
                   {(() => {
-                    const main = categories(f, inWatch(f))[0];
-                    return main ? <span className={`strip strip-${main}`} aria-hidden="true" /> : null;
+                    // VHS-rental stickers on the cover (TODO di Simone, 3 dic): the category is the word, one colour for all
+                    const st = categories(f, false).filter((c) => c !== "watchlist");
+                    return st.length ? (
+                      <span className="stickers" aria-hidden="true">
+                        {st.map((c) => (
+                          <span key={c} className="sticker">
+                            {CATEGORY_LABEL[c]}
+                          </span>
+                        ))}
+                      </span>
+                    ) : null;
                   })()}
                   {inWatch(f) && (
                     <span className="seal-lg" aria-hidden="true">
@@ -452,7 +485,7 @@ export function BoardView({ board }: { board: Board }) {
         )}
 
         {openFilm && (
-          <section className="panel" aria-label={`Orari di ${openFilm.title}`} data-testid="panel">
+          <section ref={panelEl} className="panel" aria-label={`Orari di ${openFilm.title}`} data-testid="panel">
             <div
               className="ph"
               onPointerDown={(e) => (drag.current = { x: e.clientX, y: e.clientY, moved: false })}
@@ -535,7 +568,6 @@ export function BoardView({ board }: { board: Board }) {
             </h2>
             {cur.f.subtitle && <p className="t2">{cur.f.subtitle}</p>}
             {(cur.f.director || cur.f.year) && <p className="meta">{[cur.f.director, cur.f.year].filter(Boolean).join(", ")}</p>}
-            <Wraps cats={categories(cur.f, inWatch(cur.f))} />
             {tab === "sala" && first ? (
               <p className="next times">
                 {cur.rows.map((r) => {

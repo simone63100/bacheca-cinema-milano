@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Bijoux — sticker VHS e font dei titoli (3 dic)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,900,100,1&family=Corben:wght@400;700&family=Gloock&display=block" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #3a3a3a; color: #ddd; font: 15px/1.4 system-ui; padding: 40px; }
+.dir { margin-bottom: 56px; }
+.dir > h2 { font: 600 22px system-ui; color: #fff; margin-bottom: 4px; }
+.dir > p { color: #bbb; max-width: 1250px; margin-bottom: 18px; }
+.frames { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.cap { color: #ccc; font-size: 14px; margin-top: 8px; max-width: 390px; }
+.t { --or: #f78b43; --ink: #2b0d02; --cream: #fbeee4; --sand: #e6c9b5; --dark: #170a04; --gold: #d9a441; --gold-hi: #f3d27a; --sky: #a9c8ef; --mint: #9fd3b8; --yellow: #ffd23f; }
+.light { --room: var(--or); --on: var(--ink); --big: var(--ink); }
+.dark { --room: var(--dark); --on: var(--sand); --big: var(--cream); }
+.f { position: relative; width: 390px; height: 760px; overflow: hidden; background: var(--room); color: var(--on); font-family: Archivo, sans-serif; }
+.top { display: grid; justify-items: center; padding-top: 10px; }
+.flow { position: relative; height: 470px; perspective: 1100px; }
+.cov { position: absolute; left: 50%; top: 26px; width: 280px; height: 420px; margin-left: -140px; background: center/cover; border: 1px solid rgb(255 255 255 / .3); }
+.cov.c { z-index: 5; -webkit-box-reflect: below 2px linear-gradient(transparent 88%, rgb(255 255 255 / .14)); }
+.cov.l { transform: translateX(-218px) rotateY(62deg) scale(.82); filter: brightness(.6); }
+.cov.r { transform: translateX(218px) rotateY(-62deg) scale(.82); filter: brightness(.6); }
+.seal { position: absolute; right: -12px; top: -12px; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-hi)); border: 1px solid rgb(43 13 2 / .3); box-shadow: 0 2px 6px rgb(0 0 0 / .35); display: grid; place-items: center; z-index: 3; }
+/* sticker VHS: etichetta adesiva lucida, un filo d'inchiostro, leggermente storta, con il riflesso in alto */
+.stickers { position: absolute; left: -8px; top: 18px; display: grid; justify-items: start; gap: 6px; z-index: 3; }
+.st { position: relative; padding: 5px 9px 4px; border-radius: 5px; color: var(--ink); font: 800 16px/1 Archivo; font-variation-settings: "wdth" 80; letter-spacing: .01em;
+  border: 1.5px solid var(--ink); box-shadow: 0 2px 0 rgb(43 13 2 / .35), 0 4px 10px rgb(0 0 0 / .25); transform: rotate(-4deg); }
+.st:nth-child(2) { transform: rotate(3deg); margin-left: 6px; }
+.st::after { content: ""; position: absolute; inset: 2px 2px auto 2px; height: 40%; border-radius: 3px 3px 8px 8px; background: linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / 0)); pointer-events: none; }
+.one .st { background: var(--yellow); }
+.pal .st-vo { background: var(--sky); } .pal .st-re { background: var(--mint); }
+.info { text-align: center; padding: 0 22px; }
+.tt { color: var(--big); line-height: 1.04; text-wrap: balance; }
+.sub { font: italic 400 23px/1.15 Newsreader; color: var(--on); margin-top: 4px; }
+.meta { font-size: 17px; margin-top: 6px; }
+.next { font-size: 17px; margin-top: 6px; }
+.old .wraps { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.old .wrap { height: 24px; padding: 0 12px; display: inline-flex; align-items: center; font: 600 14px Archivo; color: var(--ink); clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 25%, 100% 50%, calc(100% - 5px) 75%, 100% 100%, 0 100%, 5px 75%, 0 50%, 5px 25%); }
+.old .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--mint); clip-path: polygon(0 0, 4% 100%, 8% 0, 12% 100%, 16% 0, 20% 100%, 24% 0, 28% 100%, 32% 0, 36% 100%, 40% 0, 44% 100%, 48% 0, 52% 100%, 56% 0, 60% 100%, 64% 0, 68% 100%, 72% 0, 76% 100%, 80% 0, 84% 100%, 88% 0, 92% 100%, 96% 0, 100% 100%, 0 100%); }
+/* i quattro font dei titoli */
+.f-news .tt { font: 500 34px/1.04 Newsreader; font-variation-settings: "opsz" 72; }
+.f-corben .tt { font: 700 33px/1.05 Corben; letter-spacing: -.01em; }
+.f-archivo .tt { font: 800 42px/.95 Archivo; font-variation-settings: "wdth" 66; letter-spacing: -.005em; }
+.f-gloock .tt { font: 400 36px/1.02 Gloock; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 22px; padding: 0 20px; font-size: 19px; }
+.bar b { font-weight: 700; color: var(--big); text-decoration: underline 3px; text-underline-offset: 9px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = {"vertigo": "https://image.tmdb.org/t/p/w500/5Aae7GBLVvuCPHlWDhvswcxuaZv.jpg", "k2001": "https://image.tmdb.org/t/p/w500/uvSRVMXGHaCeYAj2pCYNdC31b2u.jpg", "a": "https://image.tmdb.org/t/p/w500/e6qR7qbqxe66vh2ONZ8d5pCphA6.jpg", "b": "https://image.tmdb.org/t/p/w500/aV3dZ2xlUoGHT0N6a47ZZOACZmv.jpg"};
+let uid = 0;
+function logo(w) {
+  const id = "lg" + uid++, depth = 13, at = (i) => `x="${14 + (depth - i) * 0.8}" y="${108 + depth - i}"`;
+  let L = "";
+  for (let i = 0; i <= depth; i++) L += `<text ${at(i)} fill="#b3121b" stroke="#b3121b" stroke-width="6" stroke-linejoin="round">bijoux</text>`;
+  for (let i = 0; i < depth; i++) L += `<text ${at(i)} fill="url(#${id})">bijoux</text>`;
+  return `<svg viewBox="0 8 350 150" width="${w}" height="${(w * 150) / 350}"><defs><pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><rect width="10" height="10" fill="#ffd23f"/><rect width="5" height="10" fill="#f78b43"/></pattern></defs><g font-family="Fraunces" font-size="120" font-weight="900" letter-spacing="-3" style="font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144">${L}<text x="14" y="108" fill="#fff" stroke="#b3121b" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke">bijoux</text></g></svg>`;
+}
+const star = `<svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#2b0d02"/></svg>`;
+function frame({ theme, mode, font, title, sub, meta, next, poster, sides, seal }) {
+  const stick = mode === "old" ? `<span class="strip"></span>` : `<div class="stickers"><span class="st st-vo">VO</span><span class="st st-re">Restaurato</span></div>`;
+  const wraps = mode === "old" ? `<div class="wraps"><span class="wrap" style="background:var(--mint)">Restaurato</span><span class="wrap" style="background:var(--sky)">VO</span></div>` : "";
+  return `<div class="t ${theme} ${mode} ${font}"><div class="f"><div class="top">${logo(112)}</div>
+    <div class="flow"><div class="cov l" style="background-image:url(${sides[0]})"></div>
+    <div class="cov c" style="background-image:url(${poster})">${stick}${seal ? `<span class="seal">${star}</span>` : ""}</div>
+    <div class="cov r" style="background-image:url(${sides[1]})"></div></div>
+    <div class="info"><div class="tt">${title}</div>${sub ? `<div class="sub">${sub}</div>` : ""}<div class="meta">${meta}</div>${wraps}<div class="next">${next}</div></div>
+    <div class="bar"><b>Per te</b><span>Stasera</span><span>Per sala</span></div></div></div>`;
+}
+const V = { title: "La donna che visse due volte", sub: "Vertigo", meta: "Alfred Hitchcock, 1958", next: "Martedì 11:00, Arlecchino", poster: P.vertigo, sides: [P.a, P.b], seal: true };
+const K = { title: "2001: Odissea nello spazio", sub: "2001: A Space Odyssey", meta: "Stanley Kubrick, 1968", next: "Solo oggi: 18:00, Arlecchino", poster: P.k2001, sides: [P.b, P.a], seal: false };
+const cell = (o, cap) => `<div>${frame(o)}<p class="cap">${cap}</p></div>`;
+document.getElementById("root").innerHTML = `
+<section class="dir"><h2>1 e 3 — sticker VHS sulla locandina, senza seghettatura</h2>
+<p>Le categorie escono dalla didascalia (dove sul telefono rubavano una riga) e diventano adesivi in alto a sinistra sulla copertina: etichetta lucida, filo d'inchiostro, un po' storta, come sulle cassette a noleggio. Il bollino oro della watchlist resta a destra. La seghettatura in basso sparisce: era la "fascetta" della spec Confetteria, il colore della categoria principale; con gli sticker non dice più niente.</p>
+<div class="frames">
+${cell({ ...K, theme: "light", mode: "old", font: "f-news" }, "oggi: etichette sotto il titolo, seghettatura in basso")}
+${cell({ ...K, theme: "light", mode: "one", font: "f-news" }, "A. un solo colore, il giallo delle righe del logo (consigliato)")}
+${cell({ ...K, theme: "light", mode: "pal", font: "f-news" }, "B. in palette: celeste VO, verde Restaurato")}
+${cell({ ...K, theme: "dark", mode: "one", font: "f-news" }, "A al buio")}
+</div></section>
+<section class="dir"><h2>2 — font dei titoli dei film (stesso film, sticker A)</h2>
+<p>Il titolo originale sotto resta in Newsreader corsivo in tutte e quattro, per confrontare solo il titolo.</p>
+<div class="frames">
+${cell({ ...V, theme: "light", mode: "one", font: "f-news" }, "oggi: Newsreader 500")}
+${cell({ ...V, theme: "light", mode: "one", font: "f-corben" }, "Corben 700: graziato morbido anni '70, parente del logo e dell'insegna (consigliato)")}
+${cell({ ...V, theme: "light", mode: "one", font: "f-archivo" }, "Archivo 800 stretto: titolo da manifesto, la direzione C della prima tavola")}
+${cell({ ...V, theme: "light", mode: "one", font: "f-gloock" }, "Gloock: graziato ad alto contrasto, più da rivista")}
+</div></section>`;
+</script>
+</body>
+</html>
