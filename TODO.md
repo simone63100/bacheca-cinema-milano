@@ -89,3 +89,9 @@ Scritte da Claude su dettatura di Simone, senza cambiare il codice. Le cose segn
 
 ### Altro
 - [ ] **Banner cookie.** Oggi qualcuno gli ha chiesto "non ha il banner per accettare i cookie?" e non ha saputo rispondere. `/privacy` dice che ci sono solo cookie tecnici (`bijoux.citta` e sessione). Serve una risposta chiara da dare, e decidere se basta l'informativa o serve un banner o un link visibile dalla home.
+
+### Email FOMO (3 dic, da una mail ricevuta da Simone)
+- [ ] **Film duplicati.** Nella mail di Simone *Naked – Nudo* e *The Dreamers – I sognatori* compaiono due volte, con le stesse sale e gli stessi orari: una volta come "dalla tua watchlist, sta per uscire dalle sale" e una come "dalle tue liste, solo una o due proiezioni". Da verificare: in `lib/fomo.ts` ogni regola produce un suo risultato (`watchlist_last` e `rare_event` possono scattare insieme per lo stesso film) e `lib/mail.ts` disegna un blocco per ogni risultato. Un blocco per film, con la ragione più forte (o le due unite).
+- [ ] **Niente locandine.** L'app è tutta basata sulle copertine, la mail no: ogni film deve avere la sua locandina (come nell'app, via URL TMDB).
+- [ ] **Logo.** In testa c'è la parola "Bijoux" in Georgia, non il logo vero (quello dell'app, Fraunces con il bordo arancio). Mettere il logo vero, come immagine.
+- [ ] **Branding.** Mancano i colori del sito, l'arancione in particolare: la mail è ancora nella palette "Arcanine al buio" (nero, sabbia, `#f08a1f`), e non nell'arancio e bianco scelto il 30 nov (vedi `CLAUDE.md`). Allineare colori, font e sticker/bollini a quelli dell'app, e controllare come viene in modalità scura di Gmail (nello screenshot di Simone i colori sono invertiti).
