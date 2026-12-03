@@ -1,6 +1,6 @@
 # Cinema Godard — programma dal 3 dicembre 2026 al 3 gennaio 2027
 
-Trascritto a mano da 7 screenshot che Simone ha fatto dal sito della Fondazione Prada il 3 dicembre 2026 (la pagina blocca i bot, vedi issue #1). Serve da fonte finché lo scraper non legge la biglietteria. Gli screenshot non mostrano il nome della sala: Simone dice che è il programma del Godard. Da ricontrollare con la pagina prima di caricarlo: i titoli sono copiati come scritti, per il 28 dicembre la sezione è tagliata.
+Trascritto a mano da 7 screenshot che Simone ha fatto dal sito della Fondazione Prada il 3 dicembre 2026 (la pagina blocca i bot, vedi issue #1). Serve da fonte finché lo scraper non legge la biglietteria. Gli screenshot non mostrano il nome della sala: Simone dice che è il programma del Godard. Da ricontrollare con la pagina prima di caricarlo: i titoli sono copiati come scritti.
 
 Film con titolo diverso da quello scritto, dati forniti da Simone:
 - **Il corsetto** = *Le Corset*, regia di Louis Clichy, Belgio/Francia 2026, 90'. "(ita)" è la versione italiana; senza "(ita)" è la v.o. francese con sottotitoli italiani.
@@ -49,7 +49,7 @@ Colonne: data, ora, titolo come scritto, sezione, note (Film+Talk = c'è un inco
 | dom 27 dic | 16:00 | Il corsetto (ita) | Selezione | versione italiana |
 | dom 27 dic | 18:00 | I diavoli | Classici | |
 | dom 27 dic | 20:30 | Se mi lasci ti cancello | Replay | |
-| lun 28 dic | 16:00 | Minotaur – Nel labirinto del potere | (tagliata) | sezione non visibile; v.o. russa, sottotitoli italiani |
+| lun 28 dic | 16:00 | Minotaur – Nel labirinto del potere | Replay | v.o. russa, sottotitoli italiani |
 | lun 28 dic | 18:45 | A New Dawn | Replay | |
 | lun 28 dic | 20:30 | Digger | Replay | |
 | mer 30 dic | 16:00 | L'estranea | Replay | |
