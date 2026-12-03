@@ -34,7 +34,9 @@
    "section": "Classici",
    "vo": false,
    "special": true,
-   "guest": "Claudia Weill"
+   "guest": "Claudia Weill",
+   "director": "Claudia Weill",
+   "year": 1978
   },
   {
    "date": "2026-12-04",
@@ -43,7 +45,8 @@
    "section": "Queerelle / LD",
    "vo": false,
    "special": true,
-   "guest": "Lukas Dhont"
+   "guest": "Lukas Dhont",
+   "director": "Lukas Dhont"
   },
   {
    "date": "2026-12-05",
@@ -134,7 +137,8 @@
    "section": "Anteprima",
    "vo": false,
    "special": true,
-   "guest": "Marie-Clementine Dusabejambo"
+   "guest": "Marie-Clementine Dusabejambo",
+   "director": "Marie-Clementine Dusabejambo"
   },
   {
    "date": "2026-12-12",
@@ -218,7 +222,9 @@
    "title": "Lady Bird",
    "section": "Moderni",
    "vo": false,
-   "special": false
+   "special": false,
+   "director": "Greta Gerwig",
+   "year": 2017
   },
   {
    "date": "2026-12-18",
@@ -226,7 +232,9 @@
    "title": "The Lighthouse",
    "section": "Replay",
    "vo": false,
-   "special": false
+   "special": false,
+   "director": "Robert Eggers",
+   "year": 2019
   },
   {
    "date": "2026-12-19",
@@ -253,7 +261,8 @@
    "section": "Anteprima",
    "vo": false,
    "special": true,
-   "guest": "Markus Schleinzer"
+   "guest": "Markus Schleinzer",
+   "director": "Markus Schleinzer"
   },
   {
    "date": "2026-12-20",
@@ -261,7 +270,9 @@
    "title": "Microcosmos – Il popolo dell'erba",
    "section": "Moderni",
    "vo": false,
-   "special": false
+   "special": false,
+   "director": "Claude Nuridsany e Marie Pérennou",
+   "year": 1996
   },
   {
    "date": "2026-12-20",
@@ -301,7 +312,9 @@
    "title": "Drive",
    "section": "Replay",
    "vo": false,
-   "special": false
+   "special": false,
+   "director": "Nicolas Winding Refn",
+   "year": 2011
   },
   {
    "date": "2026-12-27",

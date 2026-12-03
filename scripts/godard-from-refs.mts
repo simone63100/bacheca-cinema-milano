@@ -43,7 +43,8 @@ for (const line of text.split(/\r?\n/)) {
     vo: !ita && /v\.o\./i.test(notes),
     special: !!guest || cells[3] === "Anteprima",
     ...(guest ? { guest: guest.trim() } : {}),
-    ...(known.get(title.toLowerCase()) ?? {}),
+    // at the Godard the guest of a "Film+Talk" is the director: a hint for TMDB when the notes say nothing
+    ...(known.get(title.toLowerCase()) ?? (guest ? { director: guest.trim() } : {})),
   });
 }
 if (!screenings.length) throw new Error(`${file}: nessuna riga della tabella letta`);

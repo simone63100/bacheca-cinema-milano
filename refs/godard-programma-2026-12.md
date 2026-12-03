@@ -5,6 +5,12 @@ Trascritto a mano da 7 screenshot che Simone ha fatto dal sito della Fondazione 
 Film con titolo diverso da quello scritto, dati forniti da Simone:
 - **Il corsetto** = *Le Corset*, regia di Louis Clichy, Belgio/Francia 2026, 90'. "(ita)" è la versione italiana; senza "(ita)" è la v.o. francese con sottotitoli italiani.
 - **Minotaur – Nel labirinto del potere**: regia di Andrey Zvyagintsev, Francia/Lettonia/Germania 2026, 135', v.o. russa con sottotitoli italiani.
+Regia e anno aggiunti da Claude (3 dic) per i classici che senza anno TMDB non distingue; da correggere se la sala proietta un altro film con lo stesso titolo:
+- **Girlfriends**: regia di Claudia Weill, Stati Uniti 1978 (è lei l'ospite dell'incontro).
+- **Drive**: regia di Nicolas Winding Refn, Stati Uniti 2011.
+- **Lady Bird**: regia di Greta Gerwig, Stati Uniti 2017.
+- **The Lighthouse**: regia di Robert Eggers, Stati Uniti 2019.
+- **Microcosmos – Il popolo dell'erba**: regia di Claude Nuridsany e Marie Pérennou, Francia 1996.
 
 Colonne: data, ora, titolo come scritto, sezione, note (Film+Talk = c'è un incontro).
 
