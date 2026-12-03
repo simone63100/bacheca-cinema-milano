@@ -95,3 +95,12 @@ Scritte da Claude su dettatura di Simone, senza cambiare il codice. Le cose segn
 - [ ] **Niente locandine.** L'app è tutta basata sulle copertine, la mail no: ogni film deve avere la sua locandina (come nell'app, via URL TMDB).
 - [ ] **Logo.** In testa c'è la parola "Bijoux" in Georgia, non il logo vero (quello dell'app, Fraunces con il bordo arancio). Mettere il logo vero, come immagine.
 - [ ] **Branding.** Mancano i colori del sito, l'arancione in particolare: la mail è ancora nella palette "Arcanine al buio" (nero, sabbia, `#f08a1f`), e non nell'arancio e bianco scelto il 30 nov (vedi `CLAUDE.md`). Allineare colori, font e sticker/bollini a quelli dell'app, e controllare come viene in modalità scura di Gmail (nello screenshot di Simone i colori sono invertiti).
+
+### Sicurezza
+- [ ] **Test di sicurezza del sito (richiesta di Simone, 3 dic): "bucarlo" noi per ridurre la vulnerabilità.** Un giro di prove sul nostro sito, prima che lo faccia qualcun altro. Solo su Bijoux (meglio sull'ambiente locale o su una copia con dati finti, non sui dati reali degli utenti) e con le regole del repo: niente segreti nei log, niente dati personali nei commit. Punti da guardare, scelti dal codice:
+  - login e account: email/password e Google (Neon Auth), reset password, "Elimina account" (`/account`, `/api/auth`), sessioni e cookie;
+  - input degli utenti: modulo "Segnala" (`components/ReportForm.tsx`, `lib/report.ts`), username Letterboxd, ricerca e parametri nell'indirizzo (`?film=`, `?view=`, città): iniezioni, XSS, limiti di lunghezza e di frequenza;
+  - la function `daily` e il suo `CRON_SECRET` (`functions/daily.ts`): che non si possa chiamare dall'esterno e che l'invio di mail non si possa abusare;
+  - le mail FOMO (`lib/mail.ts`): che un utente non possa far scrivere a un altro o far arrivare contenuto non controllato;
+  - intestazioni di sicurezza e `middleware.ts`, dipendenze (`pnpm audit`), che nessun segreto finisca nel repo pubblico né nei bundle.
+  Alla fine una lista di cosa è stato trovato e corretto.
