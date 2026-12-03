@@ -95,6 +95,8 @@ Scritte da Claude su dettatura di Simone, senza cambiare il codice. Le cose segn
 
 - [ ] **Titolo tagliato: la "y" di "Poetry" (3 dic, sera).** Nella scheda del film (Poetry, Lee Chang-dong, 2010) la coda della "y" nel titolo è tagliata in basso: il font Corben grande ha il discendente che esce dalla riga e viene tagliato (probabile line-height troppo basso o overflow nascosto sul titolo). Da controllare su tutti i titoli con lettere che scendono (y, g, p, q, j), anche a più righe e su telefono.
 
+- [ ] **Cartellino dell'orario da ripensare (3 dic, sera).** Simone ha visto il cartellino arancio con buchino e l'ora (es. "20:30", `TimeTag`) e non ha capito cosa rappresenta: non si capisce che è l'orario di una proiezione né che toccandolo si salva. Dice che "si può pensare meglio". Da ripensare come si presenta l'orario, in modo che si capisca subito cos'è e cosa fa. *(Dubbio mio, non richiesta: oggi non c'è nessuna scritta o segno che dica che è un pulsante per salvare.)*
+
 ### Altro
 - [x] **Banner cookie.** Oggi qualcuno gli ha chiesto "non ha il banner per accettare i cookie?" e non ha saputo rispondere. `/privacy` dice che ci sono solo cookie tecnici (`bijoux.citta` e sessione). Serve una risposta chiara da dare, e decidere se basta l'informativa o serve un banner o un link visibile dalla home.
   *Risposta (3 dic): il banner non serve. Le linee guida del Garante (2021) chiedono il consenso solo per cookie di profilazione o di terze parti che tracciano. Bijoux ha solo cookie tecnici (`bijoux.citta` e la sessione dopo il login), niente analytics, pubblicità o embed; posizione, tema e film salvati restano nel browser. Basta l'informativa, che c'è: `/privacy`, linkata dal foglio impostazioni, dall'accesso e da `/account`.*
