@@ -52,9 +52,37 @@ export function parseBundle(bundle: WantedBundle, now: Date): Screening[] {
     const dir = $s(el).find(".descrizione_plus i").text().replace(/^\s*di\s+/i, "").trim();
     if (href && dir) directorOf.set(href.split("/")[2], dir);
   });
+  // titles from the season page too: a one-off screening's page has no list to read them from
+  const titleOf = new Map<string, string>();
+  $s(".artist-event-item").each((_, el) => {
+    const href = $s(el).find("a[href*='/spettacolo/']").attr("href");
+    const h3 = decodeEntities($s(el).find("h3").first().text()).replace(/\s+/g, " ").trim();
+    if (href && h3) titleOf.set(href.split("/")[2], h3);
+  });
   const out: Screening[] = [];
   for (const [url, html] of Object.entries(bundle.films)) {
     const $ = cheerio.load(html);
+    const filmId = new URL(url).pathname.split("/")[2];
+    // a film with one date redirects to /evento/<id>: no list, the date is in og:description
+    // ("… - sabato 05/12/2026 - 16:00")
+    if (!$("#eventi_container .artist-event-item").length) {
+      const og = $("meta[property='og:description']").attr("content") ?? "";
+      const when = og.match(/(\d{2})\/(\d{2})\/(\d{4})\s*-\s*(\d{1,2})[:.](\d{2})/);
+      const printed = titleOf.get(filmId);
+      if (when && printed) {
+        const { title, vo, special } = cleanTitle(printed);
+        out.push({
+          cinemaId: "wanted",
+          title,
+          startsAt: romeToIso(Number(when[3]), Number(when[2]), Number(when[1]), Number(when[4]), Number(when[5])),
+          vo,
+          special,
+          url,
+          director: directorOf.get(filmId),
+        });
+      }
+      continue;
+    }
     $("#eventi_container .artist-event-item").each((_, el) => {
       const item = $(el);
       const spans = item.find(".big-date span").map((_, s) => $(s).text().trim()).get();

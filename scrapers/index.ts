@@ -16,6 +16,7 @@ import * as galliera from "./galliera";
 import * as lacompagnia from "./lacompagnia";
 import * as massimo from "./massimo";
 import * as godard from "./godard";
+import godardProgramme from "./__data__/godard.json";
 import * as palestrina from "./palestrina";
 import * as troisi from "./troisi";
 import * as wanted from "./wanted";
@@ -25,7 +26,7 @@ export interface ScraperDef {
   /** File name under scrapers/__fixtures__/. */
   fixture: string;
   /** "pdf" sources are converted to text before parse(). */
-  format: "text" | "pdf" | "cine-colombia" | "cinemateca" | "mailticket";
+  format: "text" | "pdf" | "cine-colombia" | "cinemateca" | "mailticket" | "manual";
   parse(body: string, now: Date): Screening[];
 }
 
@@ -39,7 +40,8 @@ export const SCRAPERS: Record<CinemaId, ScraperDef> = {
   palestrina: { id: "palestrina", fixture: "palestrina.html", format: "text", parse: (b, n) => palestrina.parse(b, n, src("palestrina")) },
   arlecchino: { id: "arlecchino", fixture: "arlecchino.html", format: "text", parse: (b) => parse18tickets(b, "arlecchino") },
   mic: { id: "mic", fixture: "mic.html", format: "text", parse: (b) => parse18tickets(b, "mic") },
-  godard: { id: "godard", fixture: "godard.pdf", format: "pdf", parse: (b) => godard.parseProgrammeText(b, cinemaById("godard").url) },
+  // manual source: the programme is an image behind Cloudflare, transcribed into scrapers/__data__/godard.json
+  godard: { id: "godard", fixture: "../__data__/godard.json", format: "manual", parse: (b) => godard.parseManual(b) },
   anteo: { id: "anteo", fixture: "anteo.html", format: "text", parse: (b) => parse18tickets(b, "anteo") },
   citylife: { id: "citylife", fixture: "citylife.html", format: "text", parse: (b) => parse18tickets(b, "citylife") },
   colosseo: { id: "colosseo", fixture: "colosseo.html", format: "text", parse: (b, n) => colosseo.parse(b, n, src("colosseo")) },
@@ -136,6 +138,7 @@ export function sanitize(rows: Screening[]): Screening[] {
 
 export async function readSource(def: ScraperDef): Promise<string> {
   const url = src(def.id);
+  if (def.format === "manual") return JSON.stringify(godardProgramme);
   if (def.format === "pdf") return godard.pdfToText(await fetchBytes(url));
   if (def.format === "cine-colombia") return JSON.stringify(await cineColombia.fetchBundle(url, "6659"));
   if (def.format === "cinemateca") return JSON.stringify(await cinemateca.fetchBundle(url));

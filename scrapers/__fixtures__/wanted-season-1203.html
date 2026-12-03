@@ -1,0 +1,1875 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        // Default consent mode is "denied" for both ads and analytics, but delay for 2 seconds until the Cookie Solution is loaded
+        gtag("consent", "default", {
+            ad_storage: "denied",
+            analytics_storage: "denied",
+            functionality_storage: "granted", // optional
+            personalization_storage: "denied", // optional
+            security_storage: "granted", // optional
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            wait_for_update: 2000 // milliseconds
+        });
+        // Improve ad click measurement quality (optional)
+        gtag('set', 'url_passthrough', false);
+        // Further redact your ads data (optional)
+        gtag("set", "ads_data_redaction", true);
+    </script>
+
+    
+        <script type="text/javascript">
+            var lg = 'it';
+            var policyId = 33091255;
+            var customizeButtonText = 'Imposta cookies';
+
+            var _iub = _iub || [];
+            _iub.csConfiguration = {
+                "askConsentAtCookiePolicyUpdate": true,
+                "countryDetection": true,
+                "enableLgpd": true,
+                "enableUspr": true,
+                "lgpdAppliesGlobally": false,
+                "logLevel": "debug",
+                "perPurposeConsent": true,
+                "siteId": 2858941,
+                "whitelabel": true,
+                "cookiePolicyId": policyId,
+                "privacyPolicyUrl": "/info/privacy",
+                "privacyPolicyNoticeAtCollectionUrl": "/info/privacy",
+                "lang": lg,
+                
+                "callback": {
+                    onPreferenceExpressedOrNotNeeded: function (preference) {
+                        dataLayer.push({
+                            iubenda_ccpa_opted_out: _iub.cs.api.isCcpaOptedOut()
+                        });
+                        if (!preference) {
+                            dataLayer.push({
+                                event: "iubenda_preference_not_needed"
+                            });
+                        } else {
+                            if (preference.consent === true) {
+                                dataLayer.push({
+                                    event: "iubenda_consent_given"
+                                });
+                            } else if (preference.consent === false) {
+                                dataLayer.push({
+                                    event: "iubenda_consent_rejected"
+                                });
+                            } else if (preference.purposes) {
+                                for (var purposeId in preference.purposes) {
+                                    if (preference.purposes[purposeId]) {
+                                        dataLayer.push({
+                                            event: "iubenda_consent_given_purpose_" + purposeId
+                                        });
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                
+                "banner": {
+                    "acceptButtonCaptionColor": "#FFFFFF",
+                    "acceptButtonColor": "#0073CE",
+                    "acceptButtonDisplay": true,
+                    "backgroundColor": "#FFFFFF",
+                    "backgroundOverlay": true,
+                    "brandBackgroundColor": "#FFFFFF",
+                    "brandTextColor": "#000000",
+                    "closeButtonDisplay": false,
+                    "continueWithoutAcceptingButtonCaptionColor": "#4D4D4D",
+                    "continueWithoutAcceptingButtonColor": "#00000000",
+                    "continueWithoutAcceptingButtonDisplay": true,
+                    "customizeButtonCaptionColor": "#4D4D4D",
+                    "customizeButtonColor": "#DADADA",
+                    "customizeButtonDisplay": true,
+                    "rejectButtonDisplay": false,
+                    "explicitWithdrawal": true,
+                    "listPurposes": true,
+                    "logo": "/imagesn/mailticket_logo.png",
+                    "position": "bottom",
+                    "prependOnBody": true,
+                    "showPurposesToggles": false,
+                    "textColor": "#000000",
+                    "customizeButtonCaption": customizeButtonText,
+                }
+            };
+        </script>
+        <script type="text/javascript" src="//cdn.iubenda.com/cs/gpp/stub.js"></script>
+        <script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
+    <meta charset="utf-8" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <base href="/" />    
+    
+    <meta name="viewport" content="width=device-width" /><meta name="author" /><meta property="og:description" content="Solo su Mailticket, a partire da € 6,50, le prevendite per WANTED CLAN 2026 - Spazio Tertulliano - Dal 22/07/2026 Al 31/12/2026 - 08:00" /><meta property="og:title" content="Vendita Biglietti WANTED CLAN 2026 Milano 07 2026" /><meta property="og:site_name" content="Mailticket: biglietti low cost per concerti, spettacoli ed eventi in tutta Italia" /><title>
+	Vendita Biglietti WANTED CLAN 2026 Milano 07 2026
+</title><meta name="description" content="Solo su Mailticket, a partire da € 6,50, le prevendite per WANTED CLAN 2026 - Spazio Tertulliano - Dal 22/07/2026 Al 31/12/2026 - 08:00" /><meta property="og:image" content="//boxfiles.mailticket.it//files/manifestazioni/2026/7/wanted-clan-2026-2026-milano.jpg?h=250&amp;w=250&amp;mode=max" /><meta property="og:url" content="https://www.mailticket.it/manifestazione/0F46/wanted-clan-2026" /><meta property="og:type" content="website" /><meta property="og:locale" content="it_IT" /><link rel="shortcut icon" href="../../imagesn/favicon.png" type="image/png" />
+
+    <!-- ELEMENTI DA CARICARE IN PRELOAD -->
+    <link rel="preload" class="image" href="../../imagesn/mailticket_logo_white.png" as="image" /><link href="../../js/jquery-ui-1.12.1.custom/jquery-ui.css" rel="stylesheet" />
+
+    <!-- FILE CSS NECESSARI PER GRAFICA E TRANSIZIONI -->
+    <link rel="stylesheet" href="../../cssn/bootstrap.min.css" /><link rel="stylesheet" href="../../cssn/bootstrap-select.min.css" /><link rel="stylesheet" href="../../cssn/bootstrap-slider.min.css" /><link rel="stylesheet" href="../../cssn/jquery.scrolling-tabs.min.css" /><link rel="stylesheet" href="../../cssn/bootstrap-checkbox.css" /><link rel="stylesheet" href="../../cssn/flexslider.css" /><link rel="stylesheet" href="../../cssn/owl.carousel.min.css" /><link rel="stylesheet" href="../../cssn/owl.theme.default.css" /><link rel="stylesheet" href="../../cssn/featherlight.min.css" /><link href="../../fa-webfont/css/all.min.css" rel="stylesheet" /><link rel="stylesheet" href="../../cssn/bootstrap.offcanvas.min.css" /><link rel="stylesheet" href="../../cssn/core.css?v=4.1.1" /><link rel="stylesheet" href="../../cssn/style.css?v=4.5.2" /><link rel="stylesheet" href="../../cssn/responsive.css?v=3.7" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" />
+
+    <!-- HoldOn -->
+    <link href="../../css/HoldOn.min.css" rel="stylesheet" />
+
+    <!-- stili custom non compresi nella grafica originale -->
+    <link rel="stylesheet" href="../../cssn/mods.css?v=3.7.3" /><link rel="stylesheet" href="../../cssn/styleN.css?v=1.3" /><link rel="stylesheet" href="../../cssn/intTelnput/intlTelInput.css?v=12.1.5" /><script type="text/plain" class="_iub_cs_activate" async src="https://www.googletagmanager.com/gtag/js?id=G-5HPWBVHYS4"></script>
+<script type="text/plain" class="_iub_cs_activate">
+gtag('js', new Date());
+gtag('config', "G-5HPWBVHYS4");
+</script>
+
+    <script src="jsn/jquery-3.2.0.min.js"></script>
+    <script src="js/jquery-ui-1.12.1.custom/jquery-ui.js"></script>
+    <script src="js/yukLib.js?v=3.5"></script>
+    <script src="js/HoldOn.min.js?v=3.5"></script>
+    <script src="js/mltk_util.js?v=3.7.4"></script>
+    <script src="js/mltk_profile.js?v=3.8"></script>
+    <script src="js/mltk_gtm.js?v=1.0"></script>
+    <script src="plugin/js/custom-bam.js?v=5.5"></script>
+    <script src="jsn/intTelinput/intlTelInput.min.js?v=12.1.5" type="text/javascript"></script>
+    <script src="jsn/intTelinput/utils.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            /**
+             * aggiunta LM: evita che l'offcanvas contenente il textbox di ricerca in modalità mobile venga chiuso quando si clicca 
+             *      sul textbox di ricerca (blocca la propagazione dell'evento resize che si verifica perchè su mobile appare la tastiera)
+             */
+            $(window).on('resize', function (ev) {
+                if ($(document.activeElement).attr('id') == 'search_input_mobile') {
+                    ev.stopImmediatePropagation();
+                }
+
+            });
+            /**
+             * aggiunta LM evita auto submit del form aspnet sul keypress
+             */
+            $("#aspnetForm").keypress(function (event) {
+                if (event.which == 13) {
+                    //event.stopImmediatePropagation();
+                    event.preventDefault();
+                }
+            });
+        });
+
+    </script>
+
+    <!--cookie consent 3.1 cookieconsent.insites.com-->
+    <!--<link rel="stylesheet" type="text/css" href="../../js/cookieconsent/cookieconsent.min.css" />-->
+    <!--<script src="js/cookieconsent/cookieconsent.min.js"></script>-->
+    <!--end cookie consent-->
+<title>
+
+</title></head>
+<body>
+
+        <noscript><iframe class="_iub_cs_activate" src="https://www.googletagmanager.com/ns.html?id=G-5HPWBVHYS4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <noscript><iframe class="_iub_cs_activate" src="https://www.googletagmanager.com/ns.html?id=" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+    <!-- <script>
+
+        //cookie consent config
+        window.addEventListener("load", function () {
+            window.cookieconsent.initialise({
+                "palette": {
+                    "popup": {
+                        "background": "#eb6c44",
+                        "text": "#ffffff"
+                    },
+                    "button": {
+                        "background": "#f5d948"
+                    }
+                },
+                "theme": "classic",
+                "content": {
+                    "message": "Questo sito utilizza cookie tecnici di prima parte e cookie analitici e di profilazione di terze parti per offrire agli utenti una migliore esperienza di navigazione e per raccogliere informazioni sull’utilizzo del sito stesso. Per maggiori dettagli, consulta la nostra <a href='/info/privacy'>Informativa Privacy</a> e <a href='/info/cookies'>Cookie Policy</a> alla pagina dedicata",
+                  "dismiss": "OK",
+                  "link": "More Info...",
+                    "href": "/info/cookies"
+                }
+            })
+        });
+    </script> -->
+
+   <form method="post" action="/manifestazione/0F46/wanted-clan-2026" id="ctl01">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="pBnSWWFcoptFgrGz0CARleHmDHgtGzfpfM0PbADqNMpadMWzmFwIUBB9TRVE+ulZhW0W3GHVLRC4XuY/dfYcnmOdZWYv78qadgqMk6CVWbm+fdkqT5eDKJWQhX2y/uA20OXbRL7EwOyoaPjS27oa3t6DK75vZ2hm0j6UxI2sBb9NCaKNFGO40090th9B1Escr15OaIc+oQq3sZTZv4+SYD6SIKfhrPvtGa/OiYpu/sZVEQ200t7//DsqbZuCno4QPr3eRJVA0FyNOeu9QNPRchA4Blzkz6GmIOKlVi/ApPycxclqvIndb5Bua6F3yxJeYeLRfu7bgBiGZnvZRZlJ3L2a6dfzgpTj9KMomEA5jh321MFrovH1mORAQcZw0LQtrmoKCf/LZHLM6DpXaGv+2kEMl7tR1l7ono7OCCoNlqegqK5ap2HLHVAq9ZaihCRZIjtLnz3j4DClpxg95pdMPj52R8+/lNO+vWMK150je+kAuGyYYpNqn9rVbTIwvZ+mhX43PRFweDXzgJJXT9tiCXI4xDb6a9xnCwFJ88IZNzY3UYPGUe6ksuPcd5ndLKlQkFnDyjpEBtNb+snlkEjm2qwazO0LcQlAZ5RvwdwLt1qg5zz2PGlzvLQVshXLBrBadx77guFK/NCdUYHCtSJOqNO1fQG5e/CGIARxFvw3ZbyZDvQoC8N8iCxmHG6HQN3kHuLZaMmYcCvcfoWMpIfPDQeIBDeMCzQxz+6bjx8Gsq5+/JW3MN3hnng71LwbePsqX4Hw87RWzgLWjz6HpCj0W08dL1PRqxrUsBB1Y/6NO82ddsFl5cLDPyAeyn+DoDocJA4yGvtRUdEDgcPjb1OllrMUT2HMvO0rsPHYVmgNIlAe7lGmewYk2iSZYvA5ZmjFSwK0yMHLAGoqRkppIZt/4x4ohIdJPdUfogS/5tHyZ8e9UvHs38wJUgVu2knuaIs46HHbRuh19xXMmloFVWSew9YbtAiQEcKCks7WBAuzdpJTFdIyiIj3hZtwFVAT7TYXm1fVKB9IJbZTX6LLiLE63E/u8m2Sm39fJx4uQJKjfKmt2o9Tr9bFNlXarTPavovaGTjtK5D7F7Kfm+u5jMc0E0QFDGf6ZJyA0vE8ao97fwxaB/dJdkP+VPMCa2yEQoSvGRyeby3LvGxY2bAiO6vCAxvz0CYgN6uJ6fB6ybliz8Jf/MbKHQTbgXnx0xNVvh84y5PBi8BNfknoQqWQL1UTqee97PrLuf/H3lBaPMu1hu+GV9pSbeo9XSha7c0IhE1dqWRwQ2FnS5ffkqQJvPZv5hzcgLURyHNULX9e+KbdJLiCvgAnMyw2QDBH/mdWV14c6PFuccQdcPQEdw+Sv2ykIX1Jr5xzRCtFAaBqV3vsua1X6dMFqt3Nsi4BJRbhY7nf9kL//RyZHouVTgO4BbGV92yahOKEKe/q9H5/Tv+bmM4a6kd83knQPn2vvtYKSDtBGBv1+Iv+6EnKWeXzlAWS+8m6sVZNl+qjAEnVaUR1KbppVTxpupEPOVrZ8MIUX1Ka8Hj4ozHElry1/z0TQ2GIdPlHFsawvjVY0ggxdKDl0u9fgTvFw8CCDlPckvWW0RINkwaX0axrYcSDavS7M87V+HS5lnjj4QKOzc/X00G9ystfqTOPL7cYrC2gWeBzGZ+UT4gaTv20+g1xtVfKrqvw2/1H9sYRNWCXKBKX3lU3NBXyib/SMwSmOI9uY/4ZfRLDfFgdMj6uKPiBhbTwCXZyw849hihzLkL0WBsXLvLuqh2PtGUWjNguynjF31msGSENLtx4TvcM9Ww9AoIRe8+gPLm0OzdaicDF49/z33lGoO/MvZE4UQ+RgHqZPx1DQWXwwR/adQCixsQIQp/VCUuWKqGXP6QeS36VZBUSirjeJZhkUZrjsrL4Dvqp6yXCvsoq4YWYO+idI9v3Hxvqjvu3sNy9pEMKsn2XnNcScR84UohRqJAJe+xfRdSt4Zi8UMD2gitm6nHNWMJamkeK5I203GMBnJtuEIeckLUU0iu2JzdQ2Qc15bkIc0kNxzyoMtebjC5mBWcnGa+MCZeyM2yiad9NLF39L+MV4eaQYeDalKrmtUqGgYaqo/k6HkXvBHJtSpZd1i6ZxjASFs3U3ipCLVPQ5Qy5hwM4PaEunEg885ZWa1WWpmmYtB4716sWrP0cfAJiK7ZsnB2y7Eow/OslRM2M8W0WCKiY66uv/BLMVjv5mDDowkQQ/+uNaiRfG3TiHtkUc3dqgDRK0wjJg1DnP/d44UjsK83F6tCIIsmlsp95XwvkS1um1vnGaATX4uqTKM5fSd+NpzMk10evfadWKqA3e+832s2YKp9DBPiK+hITG4hb1H10Wrq8Nu4HOWA0T5QtCXsyyLn3W/PPVaeGGsRNWA19JBqGNfbyCthXY/o8NNqgh8U7EJUrM97iuk44v/6jhvpW1H9Ix5cpYekTDWzbrdWLhBtkLqk1QUmB6UhbvO76hmiFCwL+vZvRsVBlt4lWIEhkCKIqz9RfMk6KlSyFBVw1WHW0u+VJrEsl22u2yPKFFzIrV1GdhNvJPZEYHRlmnYx3l0kz6OXSlOm3BthneWHu0BSy5TqF8ILN5hny296KaMK8ziK9pYIQ9aQDn6HynJAUMjpO/caLkyOszJf3yiuz0fmPJfJCjSDntvF71lAyGnWErZoEDCXmW86wmaRNnv9jn6Eu6wquiOiPwrHAMwQUOe+e8CNS2MwIAidJmpd45EnLaun4GjWwYXXbCPhUPRxx1zF3isvvv/UTNkOEhFJKMGMHklOMmuWKBtN+0SsKkEOpspZ29eITxK1pRSZdD9R/byWyEZASxiAmaCcznehn1bdXPbHasVOHSsw7PgMLemW0aq0mIYaF53heMuvjIgC2+zAfMH7ahAYBrqR+3VUPYQt3zO4jE68R7XZoze+mvxl1VCK7Rp1+vLHnLOGB3QrVfuV5F6GRpB49RuuUB9m+k5/K/iKyJGNBbEmbuz+iSM/IiiAWHqe/U+4Sae2uqKMvw0Z19pUBjKLtFkNZs+VMC8ozJ5tlhHDxjLnmuI6kOgL3yz6MPklcNJh+visCkhF5tlRQXzVRXBIMFNG1pK/VifZMm2mYPggpl/8DSkiXSeotkMEXjzJL/3wFpLLOm7R3EJNHZQBIzOTpHPEN+cmaRS8iIcSp7Pi1uKyt8ME2sJTaKje8QL2fXZD4WhrtqKNZwZrtXnn93x6VjzIFLpe31887LhN2NAF3iXRAOFB5680QNl72dWeAIC57uw9ychhiF0DgAEHc0+68Ic4APGwlsPQpC6jxVIWIBOk34CM8R48al3AgbY0nO+rIfNRwZ7wryBNTT0vpnGgWCjW3n171PqvoqD4FKUZ8RDvT/S4hoI4ga2BtrkJARIN3sXGXovuOXCdavo2fOjEQeSdcvQxCRF7d3nfpL4GiPcU/TlKWh1s5My9r7c4UxG90Qpvrb/V8sAd4Xz2S0qsw/fO6WUfHHxYknJMH1Ao6yPK6g6gzoAlE7uIz58C1QMHg0O5zP8fAic4CffY0yOkdcLaD+M1OXf/u15/qIpcR767KgfP5Pakc9BqbuvtAYlqqSTesHHDwM2n/1QG9FIQZHQ0CIE9vtq55cTDIHjVUE8Wyf2sDfvW3V5wSxXlIVwdS+tNzjBMGX+NMuUoQ1E/ndH1l5YuLA1qRLLlnzP8nPS0MPpo4zC3iuAie4cJ2JIKOFoZ1QCbxxmoUebIk+F08Ub0bnFuVrif8irtxT31TmrV6YbTc93UgI6tTSaoce27bS1K5ScrExiUvzjSleYXIXgwserIXCCdpKA38rhOcqunn+kEx52T8ZvE3SXaWEkSzXRA3x8aCa539dhg5vdhtX63a9ErLK7VjqHzukfC3SSYL9W0iIv2tpHNVMr5iO5/wHe8lLzO6WbQdZdh8b1p0q5UNm2U8glIc6b6p9UVdVuf3rSJwAcUCdZQjX78bCDrBzwiuEHK+u55T3rb5Y11xM+kWfmvxUCzVTSxM8ASpt5NKjlXW+FsR8z9VzRG6wmPdq61Lw2yGoP6fzkAuSfOluGWUXMnT/jaI+gIq768Pf13uGb3hy7QSXjALIgYTIqyfE5xdDSF4v897x/HsAEkkxiMBNATlvsI00nfzx1Zc9hCHPbiGE3+ejQ0zTlx7YoBt9BJFm8bh8KYvVnZ6YLfkDuFPioguFSqyCchQn4clfQekpRtvBS15ZlYv2Fq2x4dSLAbYefewodEdD3etCiB2r2mFthNhStYJllRsUytCSegJNPO+/XhP6yYeTZkt4D91z33lN435PRcAcsVG6po7U+sWZEFxTVSpN6NMy5EnEgBq+JL5CztoUeAlXokS1zDsqFF2t0aYzq6gGVgKY8vF0OhO9plhVdWvr7rVlLclpRjuKkLGi614Ivv+cwwqgZ3vsLb5qk8XTk0oTOseeh30uXdHxzXJLM2Xh3dEncSVtl4po/5ULawbPXR9CU+zVZPuFCjGR20Z7jKhkzl01zZ+HMJGRf9J2uHWZItjYqATJ9E3R7QkHfsG2bNssF1unzl6DfoxoLJ6HEZijPZ3g/vac9DMOCc4qGleKyrULaJlM64UDRqrVUckYFuWcrZn1uJ+YXItrY5bNfrHCyYv0fel72KGO/CATlOTjPNj6Pc2/X/ijxze2I4Iy9oIj8ZLd1qhFCDOGFGlYLO0KekRf4ZM9Gkg+PYLjON17KXStofB+5DCrE/OvXL7+k2/Qn2FWyfDXcl1J3eABuWnQyC+EYNrMAKutS5jBicgM5XDZc59j4qq2iywpIi4RKJftEZAdjesxUDkYn5OQ5nOuXHqA4yNpO7AgWJc0e3621jm9Ae+4opEvlRAzM0OjScGt7rp1oRE9K2vrSOvNAmw/YehLSTwx+MGw0zaUDJUuauOCnHp1hIcNLq5RIY3q0RxEnkqsKxv/fawSl9xEM59XWT+giXRUINPi8mLGNeR++FUua9ObposP1u5rEaHORikc9eJdbGuOflfy+novdbx5mmoHSHcoZEX1F4HnKKoHeou/eWh1MF1WBtgjKvzK4Wgk75RPtJkdayofkcRp+VirJMkZ7cxh0wZ0XbBtJubGKdnzdefti8o77TOwBoKPjGKRMzTjP9uxmCDAuXETX3bCBPr+9JFSCADmG6UhKzEAPxXJlM/tg3Ok08j/0NNDU8gSy7gU/wIQL23/3GPOiPCJh0HYTCW1hPNsrAIuY9Q9ImO31NA9/zcVOZuTgH5iZehwutcPQ4fDdb9Nq8AK9P1pV9UByjVvWF9Seuj+o3dNzD8y96Lt6CfHRCarz1UKrGsZXs3TH4tFIWT7EwS/enGsIaJIy7+0p6gJVyKa6ESsnURZatnIeOWtSEKAwPG3S9shUio0aZGnD+pBGx6IJnC66S1HLSu0nWSE09ivMBkng+4xKRNiKBJyfYm3GBWTzI+2DYJ5jgbtpozHUohKJvYL+WX8MwgqREmJYM3b1dLRFnZrSYS/Luo1eQoIQmvr99uvZQAxej/LGtUmSEOeO/BMX79au2xXoDefI703F61Q95WDHooeDc8IqV473AKrs1r6Dy8qGOHpLIGc6Sb9Mz4pOWBWpgtqwh9TXRs920piYcP/Pb5pGFEOLrshIbDohQIbZjUjyl2H71LChG2IOsBKb/NeQhefDdSnICTxuaVlESDMpW5ltQynrKI261ZSwn7NVv5braifZ1cfh/SdwQ5dwx9Bt/GZGPO3Fprte3DT/oApha8sCJ+wrZd0Eg5IE3eNZuw59lZ8xIjWxzHSKhWOFdxAKXHZyw7uF/mv0Wmehj0iZdY4ykIMW42qzs9CdZAfIeg2/f0hyd3beZdBbidwAs80y3sM0ZUeJ1vPKPC1WNr0YDaWMsZ6EfuMJ2Vh1yclzPe9jFLaI7vtXZdYekea/BAVqmEMWGN4LwBmw4TD9v2xw16SPWWK+NXjgsFFwh98FpEmy458H2O3XhGnea2FmibnA3QvfervAG3rDtKscNT83hbJwwGIQZvEYKNbgouWzl4EcLtaaOctnJUe0roz9hNG61ct9OCrmOZ3dHq2kHY9DR6P94RDRrKCzNxFdAIN78LAuxTxUmqz3tJpUosuaKjUmxRHT/d6FGigDTTwGd4S0OSdoNtJIlEgbb3C+x1Fv+HHo0ohEbDF4q8ItSZ+kbRVuX34ovCrwUdxojQrTsQJHVf0OTDo0LayLV64cfTYfDHKAabr5Gt2qfZmtyDEH7aFsZoqqrZcjOXVmE+e7OxuUrsgVqyCl7h7s+KnWTAY2RKE6poQezIoexBJVZLJuvJib2SuXj6yDM7tyqoRPkDXJmyCbTCmJBqBAOcIGEzFZsLOMcGIwAvkjpCYG2tjiKtxMWV+EXULL92GkCvVVcdttBHPhFZZi0Bgwx20kdjFcMcKqp/5bxdKJDqs/uFG2iWbJVgBG5N0R9cPsXOK8xHtHFCahBCuSYj+lbhiJrAih/GZBd9vyTNtj2wCXhGVfbYwjI/Fvyw2+o/wTjsTvdsITjbMz+vb/plT/gJffZHPNIzo2oOCeGBnBzDa0Vul8Qm+sER94BJL5EH1197Z+AnKZ8RGwC6iOQaZaZIVhimBvN3P1AiyRWz9V5Sswh/0bAiMTkR+455oNwntMYcaJWpUGN4KMctgimCGF9i4lB5KD4yBqAQbGPEU1gAQEjzb9E/yEeBE5U1SGFFiOQQJCvCasbLQLhpnVP1S3bkD07Z0xO5Mhf3j0+L17sEHsaxXm2wNYMsrVJUBUMN2Zs80VOJBOkUBWtDSeBjOY330Ha0RozDc9aNHQWxomggq9MLCT5F2Mp9nX0zeqMRvz7pK1tvCPJXfOa9QP7OAIzOe49aFiT3t91YFCELJVi0je/AQGOR/GdCBNOzp8tq8xITmXyXIyZKBAoR4W45Uk4ED3aOWiUP9CwTctf5vOY0vwFZAK0wpj43L2lYAGKjXXZ7/sBOcAinJwNMmM55nZ1Oylnl2/IPefKikYX2EkHGsVYHLq3aIQT7CugazpBgqmNisvxWuNx87O53j3AXjJTUQ29V3vN0mTLtiAm628RD53jwfadD5ANj7gohEd51lqc8PMmYFMfzy3s1Wulfk2u22CBubTczgHqyBVPICYumRP/btn3/moAlk9UgFTOQkWYFOjn7/47MTXP5f1Ai+sDdkeavX0ygE5C5C3J3rpyJNZElhWKpDMaL+uC0NxivdKMJ9RPPIHap4cpxeBOldpFJO2fzXGtbQioNS/OPKir2+4YkB7HhTluMjuWpB00xSzJES61R35UgzOyGOcIFCVRUxutwVa1lBEUel2o6O+u5SECEXtSnQldtlN8RJ4E5qZwoy9bgeka769qH80NsRvxLYUJO7JYJjBudrtpI+2q6yN49dUdmJyqKB0vaoBGq4ZvZ7R6p1LU+iqGMB20kvhdla8X6gDjhp4s4WZv3q+nVSo6DN+MxZT/9fxCxkyNZdEYqI0wL9FVAaT7vGU8/fQUvBUrsp7gYFswx9lzb+v692DMH0VpSldiobVZN8CYoniRDowmK7ewMKUQiJo8LuX5vyDtqTicwVAmKCdvIQwj75qfTMFYr87FzLuyfcOLeV/Z53wXGl+6sVHJugPQX/+5WA+rBZR9jUL7KLHX/y0+KlgfWtBD97mRlDg==" />
+
+
+<script src="/ScriptResource.axd?d=uHIkleVeDJf4xS50Krz-yEeCzlkZ9CVQCMxK-SJD0oVE01VGXkrfmo6XeKwqiynXKL80b_iz-2MUWLVGp2X2vblAy9NBqVPxcQALR_U-GoKNr0JaKhvMscIoajm-5opUlYi6mawvjI1pJ_ryULFTpQYfUcCMHMiV7rgYaLKXUAk1&amp;t=ffffffffbec1863d" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+var PageMethods = function() {
+PageMethods.initializeBase(this);
+this._timeout = 0;
+this._userContext = null;
+this._succeeded = null;
+this._failed = null;
+}
+PageMethods.prototype = {
+_get_path:function() {
+ var p = this.get_path();
+ if (p) return p;
+ else return PageMethods._staticInstance.get_path();},
+getAllTranslations:function(lng,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'getAllTranslations',false,{lng:lng},succeededCallback,failedCallback,userContext); },
+getCartCaptcha:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'getCartCaptcha',false,{},succeededCallback,failedCallback,userContext); },
+getPostiEvento:function(idMan,idEv,requiredIdDett,requiredLivDett,ordinePosto,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'getPostiEvento',false,{idMan:idMan,idEv:idEv,requiredIdDett:requiredIdDett,requiredLivDett:requiredLivDett,ordinePosto:ordinePosto},succeededCallback,failedCallback,userContext); },
+getPianta:function(idMan,idMacroarea,idDettaglio,tipoDettaglio,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'getPianta',false,{idMan:idMan,idMacroarea:idMacroarea,idDettaglio:idDettaglio,tipoDettaglio:tipoDettaglio},succeededCallback,failedCallback,userContext); },
+bloccoPosto:function(idMan,idPosto,idEvento,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'bloccoPosto',false,{idMan:idMan,idPosto:idPosto,idEvento:idEvento},succeededCallback,failedCallback,userContext); },
+postiAutoBlocco:function(idMan,idEvento,ordinePosto,idSettore,numeroPosti,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'postiAutoBlocco',false,{idMan:idMan,idEvento:idEvento,ordinePosto:ordinePosto,idSettore:idSettore,numeroPosti:numeroPosti},succeededCallback,failedCallback,userContext); },
+rilascioPosto:function(idMan,idPosto,idEvento,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'rilascioPosto',false,{idMan:idMan,idPosto:idPosto,idEvento:idEvento},succeededCallback,failedCallback,userContext); },
+verifyCdPromo:function(idEveMailtick,id_tit,type_cd_ass,cd_tt_verify,id_posto,bsid,autoa,ds_tit,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'verifyCdPromo',false,{idEveMailtick:idEveMailtick,id_tit:id_tit,type_cd_ass:type_cd_ass,cd_tt_verify:cd_tt_verify,id_posto:id_posto,bsid:bsid,autoa:autoa,ds_tit:ds_tit},succeededCallback,failedCallback,userContext); }}
+PageMethods.registerClass('PageMethods',Sys.Net.WebServiceProxy);
+PageMethods._staticInstance = new PageMethods();
+PageMethods.set_path = function(value) { PageMethods._staticInstance.set_path(value); }
+PageMethods.get_path = function() { return PageMethods._staticInstance.get_path(); }
+PageMethods.set_timeout = function(value) { PageMethods._staticInstance.set_timeout(value); }
+PageMethods.get_timeout = function() { return PageMethods._staticInstance.get_timeout(); }
+PageMethods.set_defaultUserContext = function(value) { PageMethods._staticInstance.set_defaultUserContext(value); }
+PageMethods.get_defaultUserContext = function() { return PageMethods._staticInstance.get_defaultUserContext(); }
+PageMethods.set_defaultSucceededCallback = function(value) { PageMethods._staticInstance.set_defaultSucceededCallback(value); }
+PageMethods.get_defaultSucceededCallback = function() { return PageMethods._staticInstance.get_defaultSucceededCallback(); }
+PageMethods.set_defaultFailedCallback = function(value) { PageMethods._staticInstance.set_defaultFailedCallback(value); }
+PageMethods.get_defaultFailedCallback = function() { return PageMethods._staticInstance.get_defaultFailedCallback(); }
+PageMethods.set_enableJsonp = function(value) { PageMethods._staticInstance.set_enableJsonp(value); }
+PageMethods.get_enableJsonp = function() { return PageMethods._staticInstance.get_enableJsonp(); }
+PageMethods.set_jsonpCallbackParameter = function(value) { PageMethods._staticInstance.set_jsonpCallbackParameter(value); }
+PageMethods.get_jsonpCallbackParameter = function() { return PageMethods._staticInstance.get_jsonpCallbackParameter(); }
+PageMethods.set_path("evento.aspx");
+PageMethods.getAllTranslations= function(lng,onSuccess,onFailed,userContext) {PageMethods._staticInstance.getAllTranslations(lng,onSuccess,onFailed,userContext); }
+PageMethods.getCartCaptcha= function(onSuccess,onFailed,userContext) {PageMethods._staticInstance.getCartCaptcha(onSuccess,onFailed,userContext); }
+PageMethods.getPostiEvento= function(idMan,idEv,requiredIdDett,requiredLivDett,ordinePosto,onSuccess,onFailed,userContext) {PageMethods._staticInstance.getPostiEvento(idMan,idEv,requiredIdDett,requiredLivDett,ordinePosto,onSuccess,onFailed,userContext); }
+PageMethods.getPianta= function(idMan,idMacroarea,idDettaglio,tipoDettaglio,onSuccess,onFailed,userContext) {PageMethods._staticInstance.getPianta(idMan,idMacroarea,idDettaglio,tipoDettaglio,onSuccess,onFailed,userContext); }
+PageMethods.bloccoPosto= function(idMan,idPosto,idEvento,onSuccess,onFailed,userContext) {PageMethods._staticInstance.bloccoPosto(idMan,idPosto,idEvento,onSuccess,onFailed,userContext); }
+PageMethods.postiAutoBlocco= function(idMan,idEvento,ordinePosto,idSettore,numeroPosti,onSuccess,onFailed,userContext) {PageMethods._staticInstance.postiAutoBlocco(idMan,idEvento,ordinePosto,idSettore,numeroPosti,onSuccess,onFailed,userContext); }
+PageMethods.rilascioPosto= function(idMan,idPosto,idEvento,onSuccess,onFailed,userContext) {PageMethods._staticInstance.rilascioPosto(idMan,idPosto,idEvento,onSuccess,onFailed,userContext); }
+PageMethods.verifyCdPromo= function(idEveMailtick,id_tit,type_cd_ass,cd_tt_verify,id_posto,bsid,autoa,ds_tit,onSuccess,onFailed,userContext) {PageMethods._staticInstance.verifyCdPromo(idEveMailtick,id_tit,type_cd_ass,cd_tt_verify,id_posto,bsid,autoa,ds_tit,onSuccess,onFailed,userContext); }
+//]]>
+</script>
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="C2028E45" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="o+wvfuvpQxqAPHw8+kw2WIhOoZDABPj5ETOmSj6lcLZ1tQNuhZSh8Py33tBWKIPPheECR4Q+QR1TFXMTe8Qa+Q/I1Hb0N4Pd/pkE3dtvmiAxrwytAv8cMm7z/Lfj+7A/tOxckxroWV2XhaDYZBbiv91WwZLy8NsGgnMxEYTelyOv20/UWd+7dxV2l4jyYYDpSe+BYclc2vXOfzhf/FwDrJ/DaQOqf8thzclpkx/du/u3F0N/rrWG0Hc4Pm2lPZhL" />
+        <script type="text/javascript">
+            //necessario per traduzioni lato client
+            var lng = 'ITA';
+            var sitekeycaptcha = "0x4AAAAAADjYIt-kYogDUgPK";
+        </script>
+        <script src="js/mltk_translator.js?v=1.0.1"></script>
+        
+
+        <!-- HEADER E MENU TOP -->
+        <div id="fake_masthead" class="site-header"></div>
+        <header id="masthead" class="site-header">
+            <div class="top-header top-header-bg">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="top-left">
+                            <ul>
+                                <li>
+                                    <span class="col-md-9 mobile-menu-visibility">
+                                        <!--<a class="show_mobileMenu">
+                                    <i class="fas fa-bars"></i>
+                                </a>-->
+
+                                        <div class="container-mobile show_mobileMenu" onclick="openMenu(this)">
+                                            <div class="bar1"></div>
+                                            <div class="bar2"></div>
+                                            <div class="bar3"></div>
+                                        </div>
+
+                                        <script>
+                                            function openMenu(x) {
+                                                x.classList.toggle("change");
+                                            };
+                                        </script>
+
+                                    </span>
+                                </li>
+                                <li>
+                                    <h1 class="site-title"><a href="#" title="Mailticket" rel="home">
+                                        <img src="imagesn/mailticket_logo_white.png" alt="logo"></a></h1>
+                                </li>
+                            </ul>
+
+                            <!--   <ul>
+							    <li>
+								    <a href="#">
+									    <i class="fa fa-phone"></i>
+									    02.80.88.80.63
+								    </a>
+							    </li>
+							    <li>
+								    <a href="mailto:info@mailticket.it"> 
+									    <i class="fa fa-envelope"></i>
+									    info@mailticket.it
+								    </a>
+							    </li>
+						    </ul> -->
+                        </div>
+                        <div class="top-language">
+                            
+<ul>
+	<li><a onclick="return false;" id="SceltaLingua_active_language" class="flag it" href="javascript:__doPostBack(&#39;ctl00$SceltaLingua$active_language&#39;,&#39;&#39;)"><i class="fas fa-chevron-down language-arrow"></i></a></li>
+	<ul>
+        <li><a id="SceltaLingua_italia" class="flag it" href="javascript:__doPostBack(&#39;ctl00$SceltaLingua$italia&#39;,&#39;&#39;)"></a></li>
+		<li><a id="SceltaLingua_inglese" class="flag uk" href="javascript:__doPostBack(&#39;ctl00$SceltaLingua$inglese&#39;,&#39;&#39;)"></a></li>
+		
+        
+        
+	</ul>
+</ul>
+                        </div>
+                        <div class="top-right">
+                            <ul>
+                                <!-- Login Status-->
+                                
+    	<li>
+		    <a class="show_login"><i class="far fa-user"></i><!--Accedi--></a>
+	    </li>
+    
+        
+	    <li>
+		    <a href="LoginRegister"></a>
+	    </li>
+    
+
+
+
+<li class="cart"> </li>
+<div  id="mobile-timer"><div class="order-time-left"><i class="fa fa-clock"></i><span></span></div></div>
+
+
+
+
+
+    
+
+
+                                <!-- End Login Status-->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-header main-header-bg">
+                <div class="container">
+                    <div class="row">
+                        <!-- <div class="site-branding col-md-3">
+					    <h1 class="site-title"><a href="#" title="Mailticket" rel="home"><img src="imagesn/mailticket_logo_white.png" alt="logo"></a></h1>
+					    </div> -->
+                        <div class="col-xl-9">
+                            
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        /**
+         * copia il primo tag a nel li.cart (link a al carrello) in div.mobile-cart
+         */
+        $("li.cart a").first().clone().appendTo(".mobile-cart");
+
+    });
+
+
+
+</script>
+<div id="MenuPrinc_ctl00_menu_cat">
+	
+    <nav id="site-navigation" class="navbar">
+        <!-- toggle get grouped for better mobile display -->
+        <div class="navbar-header">
+            <div class="mobile-cart"></div>
+            
+            <button type="button" class="navbar-toggle offcanvas-toggle pull-right" data-toggle="offcanvas" data-target="#js-bootstrap-offcanvas">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+        </div>
+
+        <div class="navbar-offcanvas navbar-offcanvas-touch navbar-offcanvas-right" id="js-bootstrap-offcanvas">
+            <!-- <button type="button" class="offcanvas-toggle closecanvas" data-toggle="offcanvas" data-target="#js-bootstrap-offcanvas">
+									    <i class="fa fa-times fa-2x" aria-hidden="true"></i>
+								    </button>-->
+
+            <ul class="nav  ">
+                <li class="search-header-mobile">
+                    <input class="search_input" id="search_input_mobile_" type="text" placeholder="Cerca">
+                </li>
+
+                <!--<li class="active"><a id="MenuPrinc_ctl00_EarlyBird" href="/early-bird"><i class="fab fa-earlybirds"></i> Early bird</a></li>-->
+
+                <!---->
+                <!-- <li class="nav">
+										    <a href="#">Eventi <i class="fas fa-sort-down"></i></a>-->
+                <li>
+                    <ul class="nav horizontal-menu">
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_concerti" href="/esplora/1/Concerti">Concerti</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_nightlife" href="/esplora/7/Nightlife">Nightlife</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_mostre" href="/esplora/2/Mostre">Mostre</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_fiere" href="/esplora/5/Fiere">Fiere</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_teatro" href="/esplora/4/Teatro">Teatro</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_sport" href="/esplora/6/Sport">Sport</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_cinema" href="/esplora/3/Cinema">Cinema</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_experience" href="/esplora/8/Experience">Experience</a></li>
+
+
+                    </ul>
+                </li>
+                <!-- li class="cart">
+                                            
+									    </li -->
+            </ul>
+        </div>
+    </nav>
+    
+
+<script type="text/javascript">
+    //var searchTextboxElId = 'search';
+
+    function NullCheck(){    
+        var txt1 = document.getElementById(searchTextboxElId);
+        if (txt1.value == '') {
+            mailticketUIHoldOn(false);
+            $(".search_input:focus").addClass("border-red");
+            return false;
+        }
+        else {
+            $(".search_input").removeClass("border-red");
+            return true;
+        }
+    }
+    function submitSearch(text) {
+        //mailticketUIHoldOn(true);
+        /*
+        $("#"+searchTextboxElId).val(text);
+        $('#' + searchButtonid).click();
+        //secondo click per risolvere empiricamente il problema di mancato click su ios
+        setTimeout(function () { $('#' + searchButtonid).click(); }, 10);
+        */
+        var par = trim(text);
+        if (par != "") {
+            self.location = "/SearchEvents?sh=" + encodeURIComponent(par);
+        }
+    }
+    function doSearch(searchID) {
+        var data = matchExpression($("#" + searchID).val());
+        // console.log(data.containsAlphabet);
+
+        if (data.containsAlphabet) {
+            event.stopImmediatePropagation();
+            event.preventDefault();
+            submitSearch($("#" + searchID).val());
+        }
+    }
+    function matchExpression(str) {
+        // var rgularExp = { containsAlphabet: /^[a-zA-ZÀ-ÿ\d\-_+'\s]+$/i }
+        var rgularExp = { containsAlphabet: /^[a-zA-ZÀ-ÿ\d\-_+().;,:!?@&/|'’"\s]+$/i }
+        var expMatch = {};
+        expMatch.containsAlphabet = rgularExp.containsAlphabet.test(str);
+        return expMatch;
+    }
+    $(document).ready(function () {
+        /**
+         * in caso si enter su textbox search .search_input richiama la funzione di ricerca submitSearch
+         */
+        $('i.fa-search').click(function () {
+            doSearch("search_input_mobile");
+
+            /* 
+            var datam = $("#search_input_mobile").val();
+
+            var datin = matchExpression(datam);
+            if (datin.containsAlphabet) {
+                event.stopImmediatePropagation();
+                event.preventDefault();
+                submitSearch($("#search_input_mobile").val());
+            }
+            */
+        });
+        $("#search_input_mobile").keypress(function (event) {
+            if (event.which == 13) {
+                doSearch("search_input_mobile");
+            }
+        });
+        $("#search").keypress(function (event) {
+            if (event.which == 13) {
+                doSearch("search");
+
+                /*
+                var data = matchExpression($(this).val());
+
+                if (data.containsAlphabet) {              
+                    event.stopImmediatePropagation();
+                    event.preventDefault();
+                    submitSearch($(this).val());
+                }                
+                */
+            }
+        });
+    });
+  //
+</script>
+	<div class="search-header">
+		
+    <div class="input-group">
+            <input class="search_input" id="search" type="text" value="" placeholder="Cerca">
+            <div class="input-group-append">
+                    <i class="fas fa-search" style="cursor:pointer;" onclick="doSearch('search');"></i>
+            </div>
+    </div>
+    
+	</div>
+    
+ 
+    
+</div>
+<!-- #site-navigation -->
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Login -->
+            <div id="login-overlay-container">
+                <div class="login-container">
+                    
+<link rel="stylesheet" href="css/externalLogin.css?v=1.4">
+
+<script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js" async defer></script>
+<script src="../jsn/jwt-decodejs.js"></script>
+<script type="text/javascript">
+    /*Login Facebook*/
+
+    var FBLoginSupport = false;
+    var AMAZONLoginSupport = true;
+    var GOOGLELoginSupport = true;
+    var APPLELoginSupport = false;
+
+    var FBAsyncLoaded = false;
+    //$("#FBLoginDiv").hide();
+    $(document).ready(function () {
+        //if (!FBAsyncLoaded) { $("#FBLoginDiv").hide(); }
+        //$("#FBLoginDiv").hide()
+        $("#AMAZONLoginDiv").show();
+
+        document.cookie = "amazon_Login_accessToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+
+        $("#fb-login-button").click(function () {
+            $(".close_login").click();
+            mailticketUIHoldOn(true);
+            MailTicketFBLogin.login();
+
+        });
+
+        $("#AmazonLoginButton").click(function () {
+            $(".close_login").click();
+            mailticketUIHoldOn(false);
+           //MailTicketAMAZONLogin.login();
+
+        });
+
+        $("#btnGotoRecuperaPwd").click(function () {
+            var href = $(this).attr("href");
+            $(this).attr("href", href + "?dest=" + encodeURIComponent(window.location.pathname));
+
+        });
+
+        if (FBLoginSupport) {
+
+        }
+
+        if ($("#loginMsg").html() != "") {
+            setTimeout(function () {
+                visualBoxMsg($("#loginMsg").html(), "", 0, 0);
+            }, 100);
+        }
+
+    });
+
+    function validaDatiLogin(sender, args) {
+        if (trim($("#usernameTB").val()) == "" || trim($("#passwordTB").val()) == "") {
+            args.IsValid = false;
+        } else {
+            args.IsValid = true;
+        }
+    }
+
+    /*Facebook*/
+    var MailTicketFBLogin = (function () {
+        var authToken = null;
+        var userID = null;
+        var fbEmail = null;
+        var fbName = null;
+
+        function getFBUserData() {
+            //console.log('Welcome!  Fetching your information.... ');
+            FB.api('/me', { locale: 'it_IT', fields: 'name, email,birthday, hometown,education,gender,website,work' }, function (response) {
+                //console.log(response);
+                if (!response.email || !response.name) {
+                    mailticketUIHoldOn(false);
+                    setTimeout(function () { t("Invalid Facebook data", "", "", ""); }, 500);
+                } else {
+                    fbEmail = response.email;
+                    fbName = response.name;
+                    serverMTLogin();
+                }
+
+
+                
+
+            });
+        }
+        function fbStatusChangeCallback(response) {
+            console.log('fbStatusChangeCallback');
+            //console.log(response);
+            if (response.status === 'connected') {
+                //TODO: ottenere dati utente, quindi procedere con chiamata ajax WsCms.FacebookLogin
+                userID = response.authResponse.userID;
+                authToken = response.authResponse.accessToken;
+                setTimeout(function () { getFBUserData(); }, 10);
+
+            } else {
+                // The person is not logged into your app or we are unable to tell.                
+                mailticketUIHoldOn(false);
+            }
+        }
+
+
+        function serverMTLogin() {
+            var ajapi = "ws_cms/WsCms.asmx/FacebookLogin";
+            var input = { fbUserId: userID, fbUserEmail: fbEmail, fbName: fbName, fbAccessToken: authToken };
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: ajapi,
+                dataType: "json",
+                processData: false,
+                data: JSON.stringify(input),
+                beforeSend: function () { },
+                complete: function () { },
+                success: function (data) {
+                    //console.log(data);
+                    var resp = data.d;
+                    if (resp.WS_esito == "ok") {
+                        self.location = self.location.href;
+                    } else {
+                        mailticketUIHoldOn(false);
+                        setTimeout(function () { visualBoxMsg(resp.WS_msg, "", "", ""); }, 500);
+
+                    }
+
+                },
+                error: function (msg, error, errorThrown) {
+                    mailticketUIHoldOn(false);
+                    setTimeout(function () { visualBoxMsg(t("LBL_STATUS_UT_4"), "", "", ""); }, 500);
+
+                }
+            });
+        }
+
+        return {
+            login: function () {
+                userID = null;
+                authToken = null;
+                FB.login(function (response) {
+                    fbStatusChangeCallback(response);
+                }, { scope: 'public_profile,email' });
+            }
+        };
+
+    })();
+    /*Facebook End*/
+
+
+    /*Amazon*/
+    var MailTicketAMAZONLogin = (function () {
+
+        var AMstatus = null;
+        var AMuserID = null;
+        var AMEmail = null;
+        var AMName = null;
+        var AMCap = "";
+
+        var AMOrderReferenceID = "";
+        var AMexpires = null;
+        var AMscope = null
+
+        var AMauthToken = "";
+        var AMauthTokenPlus = "";
+
+
+        function getAMUserData() {
+            serverMTLogin();
+        }
+        function amStatusChangeCallback(t, p) {
+
+            if (t.status === 'complete') {
+                //TODO: ottenere dati utente, quindi procedere con chiamata ajax WsCms.AmazonLogin
+                AMuserID = p.profile.CustomerId;
+                AMEmail = p.profile.PrimaryEmail;
+                AMName = p.profile.Name;
+                if (p.profile.PostalCode == undefined) { AMCap = ""; } else { AMCap = p.profile.PostalCode; }
+                
+
+                AMauthToken = t.access_token;
+                AMauthTokenPlus = getCookie("amazon_Login_state_cache");
+
+                setTimeout(function () { serverMTLogin(); }, 10);
+
+            } else {
+                // The person is not logged into your app or we are unable to tell.                
+                mailticketUIHoldOn(false);
+            }
+        }
+
+        function getCookie(cname) {
+            var name = cname + "=";
+            var decodedCookie = decodeURIComponent(document.cookie);
+            var ca = decodedCookie.split(';');
+            for (var i = 0; i < ca.length; i++) {
+                var c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return "";
+        }
+
+        function serverMTLogin() {
+            var ajapi = "ws_cms/WsCms.asmx/AmazonLogin";
+            var input = { amUserId: AMuserID, amUserEmail: AMEmail, amName: AMName, amOrderReferenceID: AMOrderReferenceID, amAccessToken: AMauthToken, amAccessTokenPlus: AMauthTokenPlus, amCap: AMCap };
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: ajapi,
+                dataType: "json",
+                processData: false,
+                data: JSON.stringify(input),
+                beforeSend: function () { },
+                complete: function () { },
+                success: function (data) {
+                    //console.log(data);
+                    var resp = data.d;
+                    if (resp.WS_esito == "ok") {
+                        self.location = self.location.href;
+                    } else {
+                        mailticketUIHoldOn(false);
+                        setTimeout(function () { visualBoxMsg(resp.WS_msg, "", "", ""); }, 500);
+                    }
+                },
+                error: function (msg, error, errorThrown) {
+                    mailticketUIHoldOn(false);
+                    setTimeout(function () { visualBoxMsg(t("LBL_STATUS_UT_4"), "", "", ""); }, 500);
+                }
+            });
+        }
+
+        return {
+            loginAM: function (t, p) {
+                AMCap = null;
+                AMstatus = null;
+                AMuserID = null;
+                AMauthToken = null;
+                AMOrderReferenceID = "";
+                amStatusChangeCallback(t, p);
+            }
+        };
+
+    })();
+    /*Amazon End*/
+
+    /*Google*/
+    var MailTicketGOOGLELogin = (function () {
+
+        var GGstatus = null;
+        var GGuserID = null;
+        var GGEmail = null;
+        var GGName = null;
+        var GGCap = "";
+
+        var GGOrderReferenceID = "";
+        var GGexpires = null;
+        var GGscope = null
+
+        var GGauthToken = "";
+        var GGauthTokenPlus = "";
+
+
+        function getGGUserData() {
+            serverMTLogin();
+        } 
+        function ggStatusChangeCallback(t, p) {
+
+            if (p.email_verified === true) {
+                GGuserID = p.sub;
+                GGEmail = p.email;
+                GGName = p.name;
+                GGLastName = p.given_name;
+                GGCap = "00000";
+                GGauthToken = t.credential;                
+
+                setTimeout(function () { serverMTLogin(); }, 10);
+
+            } else {
+                mailticketUIHoldOn(false);
+            }
+        }
+
+        function serverMTLogin() {
+            var ajapi = "ws_cms/WsCms.asmx/GoogleLogin";
+            var input = { ggUserId: GGuserID, ggUserEmail: GGEmail, ggName: GGName, ggCognome: GGLastName, googleAccessToken: GGauthToken };
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: ajapi,
+                timeout: 7000,
+                dataType: "json",
+                processData: false,
+                data: JSON.stringify(input),
+                beforeSend: function () { },
+                complete: function () { },
+                success: function (data) {
+                    //console.log(data);
+                    var resp = data.d;
+                    if (resp.WS_esito == "ok") {
+                        self.location = self.location.href;
+                    } else {
+                        mailticketUIHoldOn(false);
+                        setTimeout(function () { visualBoxMsg(resp.WS_msg, "", "", ""); }, 500);
+                    }
+                },
+                error: function (msg, error, errorThrown) {
+                    console.log("error" + error);
+                    mailticketUIHoldOn(false);
+                    setTimeout(function () { visualBoxMsg(t("LBL_STATUS_UT_4"), "", "", ""); }, 500);
+                }
+            });
+        }
+
+        return {
+            loginGG: function (t, p) {
+                GGCap = null;
+                GGstatus = null;
+                GGuserID = null;
+                GGauthToken = null;
+                GGOrderReferenceID = "";
+                ggStatusChangeCallback(t, p);
+            }
+        };
+
+    })();
+    /*Google End*/
+
+    /*APPLE*/
+    var MailTicketAPPLELogin = (function () {
+
+        var APPstatus = null;
+        var APPuserID = null;
+        var APPEmail = null;
+        var APPName = null;
+        var APPCap = "";
+
+        var APPexpires = null;
+        var APPscope = null
+
+        var APPauthToken = "";
+
+        function getAPPUserData() {
+            serverMTLogin();
+        }
+        function appStatusChangeCallback(t, p) {
+            if (p.email_verified === "true") {
+                //TODO: ottenere dati utente, quindi procedere con chiamata ajax WsCms.AmazonLogin
+                APPuserID = p.sub;
+                APPEmail = p.email;
+                APPName = p.name;
+                APPLastName = p.given_name;
+                APPCode = p.code;
+
+                APPauthToken = t;
+
+                setTimeout(function () { serverMTLogin(); }, 10);
+
+            } else {
+                mailticketUIHoldOn(false);
+            }
+        }
+
+        function serverMTLogin() {
+            var ajapi = "ws_cms/WsCms.asmx/AppleLogin";
+            //(ggUserId As String, ggUserEmail As String, ggName As String, ggCognome As String, googleAccessToken As String)
+            //var input = { amUserId: AMuserID, amUserEmail: AMEmail, amName: AMName, amOrderReferenceID: AMOrderReferenceID, amAccessToken: AMauthToken, amAccessTokenPlus: AMauthTokenPlus, amCap: AMCap };
+
+            var input = { appUserId: APPuserID, appUserEmail: APPEmail, appName: APPName, appCognome: APPLastName, appleAccessToken: APPauthToken, appleCode: APPCode };
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: ajapi,
+                dataType: "json",
+                processData: false,
+                data: JSON.stringify(input),
+                beforeSend: function () { },
+                complete: function () { },
+                success: function (data) {
+                    var resp = data.d;
+                    if (resp.WS_esito == "ok") {
+                        self.location = self.location.href;
+                    } else {
+                        mailticketUIHoldOn(false);
+                        setTimeout(function () { visualBoxMsg(resp.WS_msg, "", "", ""); }, 500);
+                    }
+                },
+                error: function (msg, error, errorThrown) {
+                    mailticketUIHoldOn(false);
+                    setTimeout(function () { visualBoxMsg(t("LBL_STATUS_UT_4"), "", "", ""); }, 500);
+                }
+            });
+        }
+
+        return {
+            loginAPP: function (t, p) {
+                APPCap = null;
+                APPstatus = null;
+                APPuserID = null;
+                APPauthToken = null;
+                APPOrderReferenceID = "";
+                appStatusChangeCallback(t, p);
+            }
+        };
+
+    })();
+    /*Google End*/
+
+    if (FBLoginSupport) {
+        FBAsyncLoaded = true;
+        window.fbAsyncInit = function () {
+
+            FB.init({
+
+                appId: '246708169583994',
+                cookie: true,  // enable cookies to allow the server to access
+                // the session
+                xfbml: false,  // parse social plugins on this page
+                version: 'v18.0' // The Graph API version to use for the call
+            });
+
+            $("#FBLoginDiv").show();
+
+            var finished_rendering = function () {
+                //console.log("finished rendering plugins");
+                var spinner = document.getElementById("spinner");
+                spinner.removeAttribute("style");
+                spinner.removeChild(spinner.childNodes[0]);
+            }
+            FB.Event.subscribe('xfbml.render');
+        };
+
+        (function (d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s); js.id = id;
+            js.src = "https://connect.facebook.net/it_IT/sdk.js";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+
+
+    }
+
+    if (AMAZONLoginSupport) {
+        function showLoginButton() {
+            var authRequest;
+            var AMaccessToken;
+            document.getElementById('LoginWithAmazon').onclick = function () {
+
+                options = {};
+                options.scope = 'profile';
+                options.pkce = true;
+
+                amazon.Login.authorize(options, function (t) {
+                    
+                    AMstatus = t.status;
+
+                    if (t.error) {
+                        // USER NOT LOGGED IN
+                        mailticketUIHoldOn(false);
+                    } else {
+                        amazon.Login.retrieveToken(t.code, function (tr) {
+
+                            amazon.Login.retrieveProfile(function (p) {
+                                t.access_token = tr.access_token;
+                                // Display profile information.
+                                MailTicketAMAZONLogin.loginAM(t, p);
+                            });
+                        });
+                        // USER IS LOGGED IN
+
+                    }
+                });
+            };
+        };   
+    
+            window.onAmazonLoginReady = function () {
+                amazon.Login.setClientId("amzn1.application-oa2-client.89ccaa77373b467293d75a22ac10c5f8");
+                amazon.Login.setUseCookie(true);
+                $("#AMLoginDiv").show();
+                showLoginButton();
+
+                $("#OffAmazonPaymentsWidgets0").attr("src", 'imagesn/icons/amazon.png');
+
+            };
+
+      
+
+            (function (d, s, id) {
+                var js, ajs = d.getElementsByTagName(s)[0];
+                if (d.getElementById(id)) return;
+                js = d.createElement(s);
+                js.id = id;
+                js.src = "https://assets.loginwithamazon.com/sdk/na/login1.js";
+                ajs.parentNode.insertBefore(js, ajs);
+            }(document, 'script', 'amazon-login-sdk'));
+
+         
+    }
+
+    if (GOOGLELoginSupport) {
+        function handleCredentialResponse(response) {
+            const responsePayload = jwt_decode(response.credential);
+            mailticketUIHoldOn(true);
+            MailTicketGOOGLELogin.loginGG(response, responsePayload );
+            
+        }
+
+        function inizializzaGoogleLogin(){
+            google.accounts.id.initialize({
+                client_id: "264164427816-blut1a93rama7gt7g6rbm4nbuqsapk3h.apps.googleusercontent.com",
+                callback: handleCredentialResponse
+            });
+            google.accounts.id.renderButton(
+                document.getElementById("GoogleLoginButton"),
+                { type: "icon", width: "64"}  // customization attributes
+            );
+        }
+        (function (d, s, id) {
+            var js, ajs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s);
+            js.onload = function(){
+                //console.log('google gsi client loaded');
+                inizializzaGoogleLogin();
+            }
+            js.id = id;
+            js.src = "https://accounts.google.com/gsi/client";
+            ajs.parentNode.insertBefore(js, ajs);
+        }(document, 'script', 'google-sso-client'));
+    }
+    if (APPLELoginSupport) {
+
+        let appleConnectLoaded = (AppleID) => {
+            AppleID.auth.init({
+                clientId: "mailticket",
+                scope: "openid email name",
+                response_type: "code id_token",
+                redirectURI: "https://www.mailticket.it/LoginApple.aspx",
+                usePopup: true
+            });
+            
+        };
+
+        //Listen for authorization success
+        document.addEventListener('AppleIDSignInOnSuccess', (data) => {
+           
+            const responsePayloadApp = jwt_decode(data.detail.authorization.id_token);
+            //console.log(responsePayloadApp);
+            var tt = data.detail.authorization.id_token;
+            var pp = { "code": data.detail.authorization.code, "sub": "000355.5d92ac14d7924cb09bc0e59098af53eb.1724", "email": "nome@tiscali.it", "email_verified": "true", "name": "antonio", "given_name": "00nome" };
+
+
+
+            MailTicketAPPLELogin.loginAPP(tt, pp)
+            
+
+        });
+
+        MailTicketAPPLELogin.loginAPP(tt, pp)
+
+        //Listen for authorization failures
+        document.addEventListener('AppleIDSignInOnFailure', (error) => {
+            console.log("AppleIDSignInOnFailure", error);
+            mailticketUIHoldOn(false);
+
+        });
+
+        (function (d, s, cb) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            js = d.createElement(s);
+            js.src = "//appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/it_IT/appleid.auth.js";
+            fjs.parentNode.insertBefore(js, fjs);
+            js.addEventListener("load", () => cb(AppleID));
+        }(document, 'script', appleConnectLoaded));
+
+    }
+</script>
+<span class="close_login"><i class="fas fa-times"></i></span>
+<span class="title">Accedi con:</span>
+<div class="rowsectionloginssocial">
+    <div id="FBLoginDiv" style="display: none;>
+        <img style="cursor:pointer;" alt="Facebook" id="fb-login-button" src="/imagesn/icons/facebook.png?v=1.0" tabindex="0">
+    </div>
+    <div id="AMAZONLoginDiv">
+        <a id="LoginWithAmazon">
+    <img border="1" alt="Login with Amazon" id="OffAmazonPaymentsWidgets0"
+        src="https://images-na.ssl-images-amazon.com/images/G/01/lwa/btnLWA_gold_156x32.png"
+        width="40" height="40" />
+ </a>
+        <div id="AmazonLoginButton"></div></div>
+    <div id="GoogleLoginButton"></div>
+</div>
+<!--div>    
+    <div class="login-btn--apple" id="appleid-signin" data-color="black" data-border="true" data-type="sign in"></div>
+</div-->
+<div class="rowsectionlogin">oppure</div>
+<span class="title">Accedi con username e password</span>
+<span class="input-icon"><i class="fas fa-sign-in-alt"></i></span><input name="ctl00$Login$usernameTB" type="text" id="usernameTB" placeholder="username (nome utente)" />
+<div class="psw-container logn"><span class="input-icon"><i class="fas fa-key"></i></span><input name="ctl00$Login$passwordTB" type="password" id="passwordTB" placeholder="password" reveal-password="never" /><div class="toggle-password" data-target="passwordTB"><i class="toggle-icon fas fa-eye-slash"></i></div></div>
+<input type="submit" name="ctl00$Login$accediBTN" value="Accedi" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$Login$accediBTN&quot;, &quot;&quot;, true, &quot;login&quot;, &quot;&quot;, false, false))" id="accediBTN" class="std-button bg-orange square" style="margin: 0 0 8px;" />
+&nbsp;<br>
+<div id="loginMsg" style="display:none"></div>
+<div class="rowsectionlogin"><a href="RecuperaPassword" id="btnGotoRecuperaPwd" class="global-links">Password dimenticata?</a></div>
+<div class="rowsectionlogin"">
+<a href="LoginRegister" id="btnGotoRegistrazione" class="global-links">Non hai ancora un account? <span style="color: #ff6600;"><strong>Registrati</strong></span></a>
+</div>
+
+                </div>
+            </div>
+            <!-- End Login -->
+
+            <!-- Menu mobile -->
+            <div id="Mmobile-overlay-container">
+
+                
+<!--  -->
+
+<script type="text/javascript">
+    //var searchTextboxElId = 'search';
+
+    function NullCheck(){    
+        var txt1 = document.getElementById(searchTextboxElId);
+        if (txt1.value == '') {
+            mailticketUIHoldOn(false);
+            $(".search_input:focus").addClass("border-red");
+            return false;
+        }
+        else {
+            $(".search_input").removeClass("border-red");
+            return true;
+        }
+    }
+    function submitSearch(text) {
+        //mailticketUIHoldOn(true);
+        /*
+        $("#"+searchTextboxElId).val(text);
+        $('#' + searchButtonid).click();
+        //secondo click per risolvere empiricamente il problema di mancato click su ios
+        setTimeout(function () { $('#' + searchButtonid).click(); }, 10);
+        */
+        var par = trim(text);
+        if (par != "") {
+            self.location = "/SearchEvents?sh=" + encodeURIComponent(par);
+        }
+    }
+    function doSearch(searchID) {
+        var data = matchExpression($("#" + searchID).val());
+        // console.log(data.containsAlphabet);
+
+        if (data.containsAlphabet) {
+            event.stopImmediatePropagation();
+            event.preventDefault();
+            submitSearch($("#" + searchID).val());
+        }
+    }
+    function matchExpression(str) {
+        // var rgularExp = { containsAlphabet: /^[a-zA-ZÀ-ÿ\d\-_+'\s]+$/i }
+        var rgularExp = { containsAlphabet: /^[a-zA-ZÀ-ÿ\d\-_+().;,:!?@&/|'’"\s]+$/i }
+        var expMatch = {};
+        expMatch.containsAlphabet = rgularExp.containsAlphabet.test(str);
+        return expMatch;
+    }
+    $(document).ready(function () {
+        /**
+         * in caso si enter su textbox search .search_input richiama la funzione di ricerca submitSearch
+         */
+        $('i.fa-search').click(function () {
+            doSearch("search_input_mobile");
+
+            /* 
+            var datam = $("#search_input_mobile").val();
+
+            var datin = matchExpression(datam);
+            if (datin.containsAlphabet) {
+                event.stopImmediatePropagation();
+                event.preventDefault();
+                submitSearch($("#search_input_mobile").val());
+            }
+            */
+        });
+        $("#search_input_mobile").keypress(function (event) {
+            if (event.which == 13) {
+                doSearch("search_input_mobile");
+            }
+        });
+        $("#search").keypress(function (event) {
+            if (event.which == 13) {
+                doSearch("search");
+
+                /*
+                var data = matchExpression($(this).val());
+
+                if (data.containsAlphabet) {              
+                    event.stopImmediatePropagation();
+                    event.preventDefault();
+                    submitSearch($(this).val());
+                }                
+                */
+            }
+        });
+    });
+  //
+</script>
+	<div class="search-header">
+	
+    <div class="input-group">
+            <input class="search_input" id="search" type="text" value="" placeholder="Cerca">
+            <div class="input-group-append">
+                    <i class="fas fa-search" style="cursor:pointer;" onclick="doSearch('search');"></i>
+            </div>
+    </div>
+    
+</div>
+    
+ 
+<div class="mobileLang"></div>
+<i class="fas fa-search" id="mobileIconSearch"></i>
+<input class="search_input" id="search_input_mobile" type="text" placeholder="Cerca">
+
+<ul class="mobile-menu" role="mMobile" aria-labelledby="menuMobile">
+    <li class="search-header-mobile"></li>
+
+
+
+    <li>
+        
+        <ul>
+            <li>
+                <a id="MenuMob_ctl00_ID_concerti" href="/esplora/1/Concerti">Concerti</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_nightlife" href="/esplora/7/Concerti">Nightlife</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_mostre" href="/esplora/2/Mostre">Mostre</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_teatro" href="/esplora/4/Teatro">Teatro</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_fiere" href="/esplora/5/Fiere">Fiere</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_sport" href="/esplora/6/Sport">Sport</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_cinema" href="/esplora/3/Cinema">Cinema</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_experience" href="/esplora/8/Experience">Experience</a></li>
+
+        </ul>
+    </li>
+</ul>
+
+
+
+
+
+            </div>
+            <!-- End Menu Mobile -->
+                        <!-- Menu utente -->
+            <div id="Mutente-overlay-container">
+                
+
+            </div>
+            <!-- End Menu utente -->
+
+        </header>
+        
+
+    
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var parentUrl = '';
+            var contesto = 'manifestazione';
+            var mainUrl = '/manifestazione/0F46/wanted-clan-2026';
+            var manLunga = true;
+            var multiSpett = true;
+            var eventoMonoReplica = false;
+            if (parentUrl != '') {
+                if (contesto == 'evento' && manLunga) {
+                    $('#eventi_button').show().click(function (ev) {
+                        ev.preventDefault();
+                        mailticketUIHoldOn(true);
+                        if (eventoMonoReplica) {
+                            location.href = mainUrl;
+                        } else {
+                            location.href = parentUrl;
+                        }
+                        
+                    });
+                } else if (contesto == 'spettacolo' && multiSpett) {
+                    $('#spettacoli_button').show().click(function (ev) {
+                        ev.preventDefault();
+                        mailticketUIHoldOn(true);
+                        location.href = parentUrl;
+                    });
+                }
+            } else {
+               if ((manLunga||multiSpett) && (mainUrl!=self.location.pathname)) {
+                    $('#main_page_button').show().click(function (ev) {
+                        ev.preventDefault();
+                        mailticketUIHoldOn(true);
+                        location.href = mainUrl;
+                    });
+               }
+            } 
+
+            origstandByBoxText = $(".standByBoxDef p").html();
+            if (!origstandByBoxText) {
+                origstandByBoxText = "";
+            }
+            standByBoxShowMore();
+
+
+            $('#titolo-man').longClick(function () {
+                visualBoxMsg("manifestazione 0F46", "Info manifestazione");              
+            }, null, 3000);
+        });
+
+
+
+        var origstandByBoxText = "";
+        function standByBoxShowMore() {
+            $(".lesstext-toggle-more").hide();
+
+            if (origstandByBoxText.length > 300) {
+                $(".standByBoxDef p").html(removeTags(origstandByBoxText.substring(0, 299)));
+                $(".moretext-toggle-more").show();
+            }
+            else {
+                $(".moretext-toggle-more").hide();
+            }
+        }
+
+        function standByBoxShowLess() {
+            $(".moretext-toggle-more").hide();
+            $(".lesstext-toggle-more").show();
+            $(".standByBoxDef p").html(origstandByBoxText);
+        }
+
+        function removeTags(str) {
+            if ((str === null) || (str === ''))
+                return false;
+            else
+                str = str.toString();
+
+            // Regular expression to identify HTML tags in
+            // the input string. Replacing the identified
+            // HTML tag with a null string.
+            return str.replace(/(<([^>]+)>)/ig, '');
+        }
+    </script>
+
+	<section class="section-artist-featured-header" style="background-image: url(//boxfiles.mailticket.it//files/manifestazioni/2026/7/wanted-clan-2026-2026-milano.jpg?h=250&w=250&mode=max);">
+        <div class="container">
+            <div class="section-content">
+                <h1 data-idman="0F46" id="titolo-man">
+                    WANTED CLAN 2026</h1>
+                <h2 id="h2mansottot">
+                    </h2>
+                <h1 id="h2mansottot_spett">
+                    </h1>
+                <p>
+                    Dal 22/07/2026 Al 31/12/2026</p>
+                <p></p>
+                <p>
+                    <br />
+                    
+                </p>
+                <div id="ContentPlaceHolder1_IntroMan_PMAN_LBL_PRZ_DA">
+	
+                    <p>
+                    Da
+                    € 6,50
+                    </p>
+
+                
+</div>
+            </div>
+        </div>
+	</section>
+
+    <section class="section-event-single-header">
+	    <div class="container">
+            <div class="nw_cntr"><a href='/location/0131450661311/spazio-tertulliano'>Spazio Tertulliano</a><br><a class='location-address'><span id='indirizzoEvento'>Via Tertulliano, 68, 20137, Milano (MI)</span></a></div>
+		    <div data-target="page_more_info" class="anchor_more_information scrollToId"><i class="fas fa-info-circle"></i> INFO</div>
+		    <div class="section-header" style="text-align: center; margin-top: 20px;">
+                
+                <button data-target="rimessa_in_vendita_container" class="button-round-orange anchor_more_information scrollToId">Biglietti Rimessa in Vendita</button>
+			    <button data-target="biglietti_container" class="button-round-orange anchor_more_information scrollToId">Biglietti</button>
+                <button data-target="pianta_container" class="button-round-orange anchor_more_information scrollToId">Scegli il tuo posto</button>
+			    <button data-target="abbonamenti_container" class="button-round-orange anchor_more_information scrollToId">Abbonamenti</button>
+			    <button data-target="carnet_container" class="button-round-orange anchor_more_information scrollToId">Pacchetti</button>
+                <button data-target="eventi_container" class="button-round-orange anchor_more_information scrollToId">DATE</button>
+                <button data-target="spettacoli_container" class="button-round-orange anchor_more_information scrollToId">Spettacoli</button>
+                <button data-target="torna_container" class="button-round-orange anchor_more_information scrollToId">MAN_LBL_TORNA_MAN_TARGET</button>
+			    <button id="spettacoli_button" style="display: none;" class="button-round-orange anchor_more_information">Altri spettacoli</button>
+			    <button id="eventi_button" style="display: none;" class="button-round-orange anchor_more_information">Cambia data</button>
+			    <button id="main_page_button" style="display: none;" class="button-round-orange anchor_more_information">Pagina principale</button>
+		    </div>
+            <div id="ContentPlaceHolder1_IntroMan_standByBox" class="nw_cntr standByBoxDef standByBox">
+	
+                <span id="ContentPlaceHolder1_IntroMan_lbl_man_stato_ds"><br /><p>Per poter assistere alle proiezioni al Wanted Clan occorre essere tesserati e dunque soci. <span style="color: #0000ff;"><a href="http://www.wantedcinema.eu/it/wanted-clan" target="_blank"><span style="color: #0000ff;">RICHIEDI QUI LA TUA TESSERA</span></a></span></p></span>
+                <button type="button" class="btn btn-link moretext-toggle-more" style="margin-top:20px;padding:0;" onclick="standByBoxShowLess()">
+                    <span class="link-variant">leggi tutto</span>
+                </button>
+                <button type="button" class="btn btn-link lesstext-toggle-more" style="margin-top:20px;padding:0;display:none!important;" onclick="standByBoxShowMore()">
+                    <span class="link-variant">mostra di meno</span>
+                </button>
+            
+</div>
+	    </div>
+    </section>
+
+
+
+    
+    
+        
+    
+    
+
+
+    
+
+    <section class="section-page-content" id="event-status-message"></section>
+    
+<section id="spettacoli_container" class="section-calendar-events">
+	<div class="container">
+		<div class="row">
+			<div class="section-header">
+				<h2 class="box-title border-orange mb-20">Spettacoli</h2>
+				<ul class="nav nav-tabs eventi-tabs" role="tablist">
+
+							<!--li role="presentation" class="active">
+								<a href="#tab1" role="tab" data-toggle="tab">Mag <span>2018</span></a>
+							</li-->
+				</ul>
+			</div>
+			<div class="section-content">
+				<div class="tab-content">
+                    
+                    <div class="artist-event-item single-ticket" data-group="dic-2026" data-resource="ItemSpettManRicorsiva">
+	<div class="row">
+		<div class="big-date col-sm-3" data-resource="ItemEveBigBox"><div><span class="date-big"></span><span>Dal 03/12/2026</span><span>Al 06/12/2026</span></div></div>
+		<div class="artist-event-item-info col-sm-6">
+			<h3>PALESTINA 36</h3>
+			<p class="descrizione_plus"><span></span><br><i>di Annemarie Jacir </i></p>
+			<ul class="row">
+				<li class="col-sm-6">
+					<span class="title"></span>
+					<span class="location"></span>
+				</li>
+			</ul>
+		</div>
+		<div class="artist-event-item-price col-sm-3">
+			<span>Da <strong>€ 6,50</strong></span>
+			<a id='lnkeveacq_42607' href='/spettacolo/42607/palestina-36'>Acquista</a>
+		</div>
+	</div>
+</div><div class="artist-event-item single-ticket" data-group="dic-2026" data-resource="ItemSpettManRicorsiva">
+	<div class="row">
+		<div class="big-date col-sm-3" data-resource="ItemEveBigBox"><div><span class="date-big"></span><span>Dal 03/12/2026</span><span>Al 06/12/2026</span></div></div>
+		<div class="artist-event-item-info col-sm-6">
+			<h3>IL CANTO DELLA FORESTA</h3>
+			<p class="descrizione_plus"><span></span><br><i>di Vincent Munier</i></p>
+			<ul class="row">
+				<li class="col-sm-6">
+					<span class="title"></span>
+					<span class="location"></span>
+				</li>
+			</ul>
+		</div>
+		<div class="artist-event-item-price col-sm-3">
+			<span>Da <strong>€ 6,50</strong></span>
+			<a id='lnkeveacq_42826' href='/spettacolo/42826/il-canto-della-foresta'>Acquista</a>
+		</div>
+	</div>
+</div><div class="artist-event-item single-ticket" data-group="dic-2026" data-resource="ItemSpettManRicorsiva">
+	<div class="row">
+		<div class="big-date col-sm-3" data-resource="ItemEveBigBox"><div><span class="date-big"></span><span>Dal 03/12/2026</span><span>Al 06/12/2026</span></div></div>
+		<div class="artist-event-item-info col-sm-6">
+			<h3>URCHIN</h3>
+			<p class="descrizione_plus"><span></span><br><i>di Harris Dickinson</i></p>
+			<ul class="row">
+				<li class="col-sm-6">
+					<span class="title"></span>
+					<span class="location"></span>
+				</li>
+			</ul>
+		</div>
+		<div class="artist-event-item-price col-sm-3">
+			<span>Da <strong>€ 6,50</strong></span>
+			<a id='lnkeveacq_42923' href='/spettacolo/42923/urchin'>Acquista</a>
+		</div>
+	</div>
+</div><div class="artist-event-item single-ticket" data-group="dic-2026" data-resource="ItemSpettManRicorsiva">
+	<div class="row">
+		<div class="big-date col-sm-3" data-resource="ItemEveBigBox"><div><span class="date-big">05</span><span>dic</span><span></span></div></div>
+		<div class="artist-event-item-info col-sm-6">
+			<h3>ETERNAL - ODISSEA NEGLI ABISSI</h3>
+			<p class="descrizione_plus"><span></span><br><i>di Ulaa Salim</i></p>
+			<ul class="row">
+				<li class="col-sm-6">
+					<span class="title"></span>
+					<span class="location"></span>
+				</li>
+			</ul>
+		</div>
+		<div class="artist-event-item-price col-sm-3">
+			<span></span>
+			<a id='lnkeveacq_41770' href='/spettacolo/41770/eternal-odissea-negli-abissi'>Acquista</a>
+		</div>
+	</div>
+</div><div class="artist-event-item single-ticket" data-group="dic-2026" data-resource="ItemSpettManRicorsiva">
+	<div class="row">
+		<div class="big-date col-sm-3" data-resource="ItemEveBigBox"><div><span class="date-big">05</span><span>dic</span><span></span></div></div>
+		<div class="artist-event-item-info col-sm-6">
+			<h3>MARY ANNING, CACCIATRICE DI FOSSILI</h3>
+			<p class="descrizione_plus"><span></span><br><i>di Marcel Barelli</i></p>
+			<ul class="row">
+				<li class="col-sm-6">
+					<span class="title"></span>
+					<span class="location"></span>
+				</li>
+			</ul>
+		</div>
+		<div class="artist-event-item-price col-sm-3">
+			<span>Da <strong>€ 6,50</strong></span>
+			<a id='lnkeveacq_43036' href='/spettacolo/43036/mary-anning%2c-cacciatrice-di-fossili'>Acquista</a>
+		</div>
+	</div>
+</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+    
+    <!-- section info-->
+    <section class="section-event-single-content" id="page_more_info">
+        <div class="container">
+            <div class="row">
+                <div id="primary" class="col-sm-12 col-md-12">
+                    <div class="event-info">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="event-info-about">
+                                    <h2 class="box-title border-orange mb-20">Info Evento</h2>
+                                    <div class="box-title-link" style="padding-top: 0px; padding-bottom: 15px;">
+                                        
+                                    </div>
+                                    
+                                    <p><span><strong>WANTED CLAN 2026</strong><br /></span><br /><span>Unisciti a noi per un&rsquo;esperienza cinematografica unica allo Spazio Tertulliano di Milano: ogni weekend troverai una selezione curata di film indipendenti, documentari d&rsquo;autore e opere prime, provenienti dal catalogo di Wanted Cinema.</span><br /><br /><span>Situato a Milano, lo Spazio Tertuliano &egrave; una location intima e accogliente, attrezzata con le migliori tecnologie audio e video per offrirti un&rsquo;esperienza cinematografica immersiva e d'essai!</span><br /><br /><span>Per maggiori informazioni sullo Spazio, visita il sito: </span><a href="https://www.spaziotertulliano.it/%20" target="_blank"><span style="color: #0000ff;">www.spaziotertulliano.it</span><br /><br /></a><span>Per poter assistere alle proiezioni al Wanted Clan occorre essere tesserati e dunque soci.</span><span> Se non hai la tessera richiedila sul sito</span><span style="color: #0000ff;"> <a href="https://www.wantedcinema.eu/it/wanted-clan" target="_blank"><span style="color: #0000ff;">https://www.wantedcinema.eu/it/wanted-clan</span></a></span></p>
+
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h2 class="box-title border-orange mb-20">INFO LOCATION</h2>
+
+                                
+<div class="col-md-12">            <div  style=" padding-top: 0px;  padding-bottom: 15px;">
+                <a id="ContentPlaceHolder1_ctl00_LinkEventiLocation" class="linkEventsAndDate fasiconlink" title="Spazio Tertulliano - Tutti gli eventi " href="/location/0131450661311/spazio-tertulliano">TUTTI GLI EVENTI @Spazio Tertulliano - Milano</a>
+            </div>
+    <div class="event-info-img">
+        <div id="slider" class="flexslider">
+            <ul class="slides">
+                <li>
+                    <img id="ContentPlaceHolder1_ctl00_imgLocation" class="infoLocation" src="//boxfiles.mailticket.it//files/location/2024/11/spazio-tertulliano-milano.jpg" />
+                </li>
+            </ul>
+
+        </div>
+        <div class="artist-details-info">            
+
+            <div class="infoLocationTitle">
+                <span id="ContentPlaceHolder1_ctl00_Name_Location">Spazio Tertulliano</span>
+            </div>
+            <div class="infoLocation">
+                <a id="ContentPlaceHolder1_ctl00_Link_Location" class="fasiconlinkMaps" target="blank" href="https://www.spaziotertulliano.it/">www.spaziotertulliano.it</a>
+            </div>
+            <div class="infoLocation">
+                <a id="ContentPlaceHolder1_ctl00_UrlMaps_Location" class="location-address"><span id='indirizzoEvento'>Via Tertulliano, 68, 20137, Milano (MI)</span></a>
+            </div>
+
+            <div class="infoLocation">
+                <iframe class="_iub_cs_activate" width="100%" height="400" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="//cdn.iubenda.com/cookie_solution/empty.html" suppressedsrc="https://maps.google.com/maps?width=100%25&amp;height=400&amp;hl=en&amp;q=Via+Tertulliano%2c+68%2c+20137%2c+Milano+(MI)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed" style="border: solid 1px #797575;"></iframe>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" name="ctl00$ContentPlaceHolder1$codprg" id="codprg" />
+    </section>
+
+    <div class="mt50 hidden-xs"></div>
+    
+    <link href="css/mltk_stili_plus.css" rel="stylesheet" />
+
+    <script src="js/mltk_eve.js?v=3.0"></script>
+    <script src="https://cdn.seats.io/chart.js"></script>
+    <input type="hidden" name="verjx" id="verjx" value="false" />
+
+
+    <link href="css/mltk_stili_dett.css?v=2.6" rel="stylesheet" />
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('button.lnkcdpromoinfolbl').css('display', 'none');
+
+            if (window.location.hash.length > 0) {
+                id = window.location.hash + "container";
+                if ($(id).length > 0) {
+
+                    var targetOffset = $(id).offset().top - 130;
+                    if (id != undefined && id != '') {
+                        $('html, body').animate({
+                            scrollTop: targetOffset
+                        }, 500, 'linear');
+                    }
+                }
+            }
+        });
+    </script>
+
+
+
+        <!-- Begin Footer -->
+        
+<!-- INIZIO FOOTER -->
+<footer id="colophon" class="site-footer">
+    <div class="top-footer">
+        <div class="container mobile-padding">
+            <div class="row">
+                <div class="col-sm-8 col-md-8">
+                    <a href="#">
+                        <img src="imagesn/mailticket_logo_white.png" alt="logo"></a>
+                    <div class="footer_payoff">
+                        La vera alternativa alle solite prevendite online
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <p>&copy; Copyright © 2025 Mailticket srl </p>
+                    <p style="margin:0px;font-size:11px;">P.iva IT12609310961 • Capitale sociale 100.000€ • REA: MI - 2672356</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="main-footer">
+        <div class="container mobile-padding">
+            <div class="row">
+                <div class="footer-1 col-sm-9 col-md-9">
+                    <div class="about clearfix">
+                        <h3>
+                            AZIENDA</h3>
+                        <ul>
+                            <li>
+                                <a id="Footer_ID_def_chi_siamo" href="/info/chi-siamo">CHI SIAMO</a></li>
+                            <li>
+                                <a id="Footer_ID_def_condizioni_di_acquisto" href="/info/condizioni-di-acquisto">CONDIZIONI GENERALI D'ACQUISTO</a></li>
+                            <li>
+                                <a id="Footer_ID_def_privacy" href="/info/privacy">PRIVACY</a>
+                            </li>
+                            <li>
+                                <a href="https://www.iubenda.com/privacy-policy/33091255/cookie-policy" id="Footer_ID_link_cookie_policy" class="iubenda-nostyle no-brand iubenda-noiframe iubenda-embed iubenda-noiframe " title="Cookie Policy ">COOKIE POLICY</a><script type="text/javascript">(function (w, d) { var loader = function () { var s = d.createElement("script"), tag = d.getElementsByTagName("script")[0]; s.src = "https://cdn.iubenda.com/iubenda.js"; tag.parentNode.insertBefore(s, tag); }; if (w.addEventListener) { w.addEventListener("load", loader, false); } else if (w.attachEvent) { w.attachEvent("onload", loader); } else { w.onload = loader; } })(window, document);</script>
+                            </li>
+                            <li>
+                                <a id="Footer_ID_def_contatti" href="/info/contatti">CONTATTI</a></li>
+                        </ul>
+                        <ul class="ulsecondary-fotter">
+                            <li><a href='#' class='iubenda-cs-preferences-link'>  <img style='width: 2rem' src="data:image/svg+xml;charset=UTF-8,%3csvg version='1.1' id='Layer_1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' viewBox='0 0 30 14' style='enable-background:new 0 0 30 14;' xml:space='preserve'%3e%3cstyle type='text/css'%3e .st0%7bfill-rule:evenodd;clip-rule:evenodd;fill:%23FFFFFF;%7d .st1%7bfill-rule:evenodd;clip-rule:evenodd;fill:%230066FF;%7d .st2%7bfill:%23FFFFFF;%7d .st3%7bfill:%230066FF;%7d %3c/style%3e%3cg%3e%3cg id='final---dec.11-2020_1_'%3e%3cg id='_x30_208-our-toggle_2_' transform='translate(-1275.000000, -200.000000)'%3e%3cg id='Final-Copy-2_2_' transform='translate(1275.000000, 200.000000)'%3e%3cpath class='st0' d='M7.4,12.8h6.8l3.1-11.6H7.4C4.2,1.2,1.6,3.8,1.6,7S4.2,12.8,7.4,12.8z'/%3e%3c/g%3e%3c/g%3e%3c/g%3e%3cg id='final---dec.11-2020'%3e%3cg id='_x30_208-our-toggle' transform='translate(-1275.000000, -200.000000)'%3e%3cg id='Final-Copy-2' transform='translate(1275.000000, 200.000000)'%3e%3cpath class='st1' d='M22.6,0H7.4c-3.9,0-7,3.1-7,7s3.1,7,7,7h15.2c3.9,0,7-3.1,7-7S26.4,0,22.6,0z M1.6,7c0-3.2,2.6-5.8,5.8-5.8 h9.9l-3.1,11.6H7.4C4.2,12.8,1.6,10.2,1.6,7z'/%3e%3cpath id='x' class='st2' d='M24.6,4c0.2,0.2,0.2,0.6,0,0.8l0,0L22.5,7l2.2,2.2c0.2,0.2,0.2,0.6,0,0.8c-0.2,0.2-0.6,0.2-0.8,0 l0,0l-2.2-2.2L19.5,10c-0.2,0.2-0.6,0.2-0.8,0c-0.2-0.2-0.2-0.6,0-0.8l0,0L20.8,7l-2.2-2.2c-0.2-0.2-0.2-0.6,0-0.8 c0.2-0.2,0.6-0.2,0.8,0l0,0l2.2,2.2L23.8,4C24,3.8,24.4,3.8,24.6,4z'/%3e%3cpath id='y' class='st3' d='M12.7,4.1c0.2,0.2,0.3,0.6,0.1,0.8l0,0L8.6,9.8C8.5,9.9,8.4,10,8.3,10c-0.2,0.1-0.5,0.1-0.7-0.1l0,0 L5.4,7.7c-0.2-0.2-0.2-0.6,0-0.8c0.2-0.2,0.6-0.2,0.8,0l0,0L8,8.6l3.8-4.5C12,3.9,12.4,3.9,12.7,4.1z'/%3e%3c/g%3e%3c/g%3e%3c/g%3e%3c/g%3e%3c/svg%3e" alt="California Consumer Privacy Act (CCPA) Opt-Out Icon"/>IMPOSTA COOKIES</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="support clearfix">
+                        <h3>
+                            ASSISTENZA</h3>
+                        <ul>
+                            <li>
+                                <a id="Footer_ID_def_come_funziona" href="/info/come-funziona">COME FUNZIONA MAILTICKET</a></li>
+                            <li>
+                                <a id="Footer_ID_def_faq" href="/info/faq">FAQ</a></li>
+                            <li>
+                                <a id="Footer_ID_def_recupero_biglietti_acquistati" href="/info/recupero-biglietti-acquistati">RECUPERO BIGLIETTI ACQUISTATI</a></li>
+                            <li>
+                                <a id="Footer_ID_def_assistenza_e_info" href="/info/assistenza-e-info">ASSISTENZA E INFO</a></li>
+                            </ul>
+                        <ul class="ulsecondary-fotter">
+                            <li>
+                                <a id="Footer_ID_def_rimetti_in_vendita" href="/area_riservata/rimetti_in_vendita">RIMETTI IN VENDITA</a></li>
+                            <li>
+                                <a id="Footer_ID_def_cambio_nominativo" href="/area_riservata/cambio_nominativo">CAMBIO NOMINATIVO</a></li>
+                            <li>
+                                <a id="Footer_ID_def_voucher" href="/area_riservata/voucher">VOUCHER</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="support clearfix">
+                        <h3>
+                            PAGAMENTI ACCETTATI</h3>
+                        <ul>
+                            <li>
+                                <img src="imagesn/paymode.png" class="paymode"></li>
+                        </ul>
+                    </div>
+
+                    <div class="social clearfix">
+                        <h3>Social</h3>
+                        <ul>
+                            <li class="facebook">
+                                <a href="https://www.facebook.com/mailticket">
+                                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                                    Facebook
+                                </a>
+                            </li>
+                            <!--li class="twitter">
+                                <a href="https://twitter.com/MailTicketIT">
+                                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                                    Twitter
+                                </a>
+                            </li-->
+                            <li class="twitter">
+                                <a href="https://www.instagram.com/mailticket_official">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                    Instagram
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+
+                <div class="footer-2 col-sm-3 col-md-3">
+                    <div class="footer-dashboard">
+                        <h3>
+                            ORGANIZZATORI</h3>
+                        <ul>
+                            <li>
+                                <a id="Footer_ID_def_organizzatori" href="/info/organizzatori">SCOPRI LE NOSTRE SOLUZIONI INTEGRATE DI BIGLIETTERIA, PREVENDITE ONLINE E CONTROLLO ACCESSI</a></li>
+                            <!--<li><a id="Footer_ID_def_rl" href="/info/rl">AFFILIAZIONE</a></li>-->
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</footer>
+
+        <!-- End Footer -->
+    
+
+<script type="text/javascript">
+//<![CDATA[
+const GTM_UserLoginState='logged-out';const GTM_ItemId='0F46_00000_00000';const GTM_ItemName='WANTED CLAN 2026';const GTM_ItemBrand='683';const GTM_ItemCategory='3';const GTM_LocationId='0131450661311';//]]>
+</script>
+</form>
+
+    <a id="back-to-top" class="btn btn-primary btn-lg back-to-top" role="button" title="" data-toggle="tooltip" data-placement="left"><span class="glyphicon glyphicon-chevron-up"></span></a>
+
+
+    <script src="jsn/bootstrap-slider.min.js"></script>
+    <script src="jsn/bootstrap-select.min.js"></script>
+    <script src="jsn/jquery.scrolling-tabs.min.js"></script>
+    <script src="jsn/jquery.countdown.min.js"></script>
+    <script src="jsn/jquery.flexslider-min.js"></script>
+
+    <script src="jsn/owl.carousel.min.js"></script>
+
+    <!-- non serve
+	<script src="jsn/jquery.imagemapster.min.js"></script>
+	<script src="jsn/tooltip.js"></script>
+    -->
+    <script src="jsn/bootstrap.min.js"></script>
+    <script src="jsn/featherlight.min.js"></script>
+    <script src="jsn/featherlight.gallery.min.js"></script>
+    <script src="jsn/bootstrap.offcanvas.min.js"></script>
+    <script src="jsn/main.js?v=1.0.1"></script>
+
+    <script src="jsn/custom.js?v=3.1"></script>
+
+    <!--script per providers ajax  di contenuti da cms esterno-->
+    <script src="js/contentProviders.js?v2.0"></script>
+
+    
+
+        <script src="https://challenges.cloudflare.com:443/turnstile/v0/api.js?onload=recaptchaOnLoad&render=explicit" async defer></script>
+
+    
+
+</body>
+</html>

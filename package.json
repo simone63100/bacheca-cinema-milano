@@ -23,6 +23,7 @@
     "directors": "tsx --env-file=.env.local scripts/backfill-directors.mts",
     "titles": "tsx --env-file=.env.local scripts/backfill-titles.mts",
     "screens:compose": "python scripts/compose.py",
+    "godard:refs": "tsx scripts/godard-from-refs.mts",
     "eval:bogota": "tsx --env-file-if-exists=.env.local scripts/eval-match.ts eval/match-set-bogota.json"
   },
   "dependencies": {

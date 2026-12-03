@@ -87,3 +87,34 @@ export async function pdfToText(bytes: Uint8Array): Promise<string> {
   const { text } = await extractText(pdf, { mergePages: false });
   return (text as string[]).join("\n");
 }
+
+export interface ManualProgramme {
+  source: string;
+  updated: string;
+  url: string;
+  screenings: { date: string; time: string; title: string; section: string; vo: boolean; special: boolean; guest?: string; director?: string; year?: number }[];
+}
+
+/**
+ * Since December 2026 the programme exists only as images on Fondazione Prada's ticketing page,
+ * behind a Cloudflare challenge for bots. Simone sends screenshots, they are transcribed into
+ * scrapers/__data__/godard.json (from refs/godard-programma-*.md) and read here like any source.
+ * When the file runs out of future dates, upcomingOrThrow fails the cinema: that is the reminder.
+ */
+export function parseManual(json: string): Screening[] {
+  const p = JSON.parse(json) as ManualProgramme;
+  return p.screenings.map((s) => {
+    const [y, m, d] = s.date.split("-").map(Number);
+    const [h, min] = s.time.split(":").map(Number);
+    return {
+      cinemaId: "godard",
+      title: s.title,
+      startsAt: romeToIso(y, m, d, h, min),
+      vo: s.vo,
+      special: s.special,
+      url: p.url,
+      ...(s.director ? { director: s.director } : {}),
+      ...(s.year ? { year: s.year } : {}),
+    };
+  });
+}

@@ -3,14 +3,14 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CINEMAS } from "@/lib/cinemas";
 import { SCRAPERS, sanitize, upcomingOrThrow } from "@/scrapers";
-import { pdfToText } from "@/scrapers/godard";
+import { parseProgrammeText, pdfToText } from "@/scrapers/godard";
 import { cleanTitle } from "@/scrapers/_text";
 
 /** Fixtures were saved on 2026-11-20 (Milan) — parsers that depend on "today" use that date. */
 const FIXTURE_NOW = new Date("2026-11-20T09:00:00Z");
 const dir = path.join(__dirname, "..", "scrapers", "__fixtures__");
 
-async function load(fixture: string, format: "text" | "pdf" | "cine-colombia" | "cinemateca" | "mailticket") {
+async function load(fixture: string, format: "text" | "pdf" | "cine-colombia" | "cinemateca" | "mailticket" | "manual") {
   const buf = readFileSync(path.join(dir, fixture));
   if (format === "cinemateca") {
     // the agenda plus one film page (Pulse), as fetchBundle would return them
@@ -54,11 +54,22 @@ describe("scraper delle sale su fixture", () => {
     });
   }
 
-  it("godard: legge Fjord il 20/11 alle 20:30 (ora di Milano)", async () => {
-    const rows = SCRAPERS.godard.parse(await load("godard.pdf", "pdf"), FIXTURE_NOW);
+  it("godard, vecchio PDF: legge Fjord il 20/11 alle 20:30 (ora di Milano)", async () => {
+    const rows = parseProgrammeText(await load("godard.pdf", "pdf"), "https://www.fondazioneprada.org/cinema-godard/").map((r) => ({ ...r, cinemaId: "godard" as const }));
     const fjord = rows.find((r) => r.title === "Fjord" && r.startsAt === "2026-11-20T19:30:00.000Z");
     expect(fjord?.director).toBe("Cristian Mungiu");
     expect(rows.some((r) => r.title.startsWith("D.O.A."))).toBe(true);
+  });
+
+  it("godard, fonte manuale: 54 proiezioni dal 3/12, v.o. e incontri dalla trascrizione", async () => {
+    const rows = sanitize(SCRAPERS.godard.parse(await load("../__data__/godard.json", "manual"), FIXTURE_NOW));
+    expect(rows).toHaveLength(54);
+    // gio 3 dic 18:30 a Milano = 17:30 UTC
+    expect(rows.find((r) => r.title === "Bellissima")?.startsAt).toBe("2026-12-03T17:30:00.000Z");
+    const corsetto = rows.filter((r) => r.title === "Il corsetto");
+    expect(corsetto.some((r) => r.vo) && corsetto.some((r) => !r.vo)).toBe(true);
+    expect(rows.find((r) => r.title === "Girlfriends")?.special).toBe(true);
+    expect(rows.find((r) => r.title.startsWith("Minotaur"))).toMatchObject({ vo: true, director: "Andrey Zvyagintsev" });
   });
 
   it("palestrina: Fjord doppiato ven 20 alle 18:00, in v.o. lun 23 alle 21:00", async () => {
@@ -211,5 +222,17 @@ describe("gate: programma solo nel passato", () => {
   });
   it("basta una proiezione futura", () => {
     expect(upcomingOrThrow([row("2026-11-30T20:00:00Z"), row("2026-12-03T17:30:00Z")], now, "Cinema Godard")).toHaveLength(2);
+  });
+});
+
+describe("wanted clan: proiezione singola", () => {
+  it("legge data e ora dalla pagina /evento/ (Mary Anning, sab 5/12 alle 16)", async () => {
+    const { parseBundle } = await import("@/scrapers/wanted");
+    const season = readFileSync(path.join(dir, "wanted-season-1203.html"), "utf8");
+    const evento = readFileSync(path.join(dir, "wanted-evento.html"), "utf8");
+    const rows = parseBundle({ season, films: { "https://www.mailticket.it/spettacolo/43036/mary-anning%2c-cacciatrice-di-fossili": evento } }, new Date("2026-12-03T09:00:00Z"));
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ startsAt: "2026-12-05T15:00:00.000Z", director: "Marcel Barelli" });
+    expect(rows[0].title.toLowerCase()).toContain("mary anning");
   });
 });

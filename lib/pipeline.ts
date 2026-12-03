@@ -163,11 +163,11 @@ export async function runFomo(now: Date, city: City, send: (userId: string, hits
   );
   if (!users.length) return { users: 0, mails: 0 };
   const films = (
-    await q<{ id: number; tmdb_id: number | null; title: string; year: number | null; tags: string[] }>(
-      "SELECT f.id, f.tmdb_id, f.title, f.year, f.tags FROM films f WHERE EXISTS (SELECT 1 FROM screenings s JOIN cinemas c ON c.id = s.cinema_id WHERE s.film_id = f.id AND s.starts_at > $1 AND c.city = $2)",
+    await q<{ id: number; tmdb_id: number | null; title: string; year: number | null; tags: string[]; poster: string | null; poster_es: string | null }>(
+      "SELECT f.id, f.tmdb_id, f.title, f.year, f.tags, f.poster, f.poster_es FROM films f WHERE EXISTS (SELECT 1 FROM screenings s JOIN cinemas c ON c.id = s.cinema_id WHERE s.film_id = f.id AND s.starts_at > $1 AND c.city = $2)",
       [now.toISOString(), city.id],
     )
-  ).map<FomoFilm>((f) => ({ filmId: f.id, tmdbId: f.tmdb_id, title: f.title, rerun: (f.year ?? now.getUTCFullYear()) < now.getUTCFullYear() - 1 || f.tags.includes("restauro") }));
+  ).map<FomoFilm>((f) => ({ filmId: f.id, tmdbId: f.tmdb_id, title: f.title, rerun: (f.year ?? now.getUTCFullYear()) < now.getUTCFullYear() - 1 || f.tags.includes("restauro"), poster: (city.tmdbLang === "es-CO" && f.poster_es) || f.poster }));
   const screenings = (
     await q<{ film_id: number; cinema_id: string; starts_at: string; special: boolean }>(
       "SELECT s.film_id, s.cinema_id, s.starts_at, s.special FROM screenings s JOIN cinemas c ON c.id = s.cinema_id WHERE s.starts_at > $1 AND c.city = $2",

@@ -6,7 +6,7 @@ import type { Board, BoardFilm, BoardScreening } from "@/lib/board";
 import { distanceKm } from "@/lib/geo";
 import { CITIES, type CityId } from "@/lib/cities";
 import { savedId } from "@/lib/saved";
-import { calendarUrl, cinemasInRadius, clock, defaultPlace, fmtKm, letterboxdUrl, rankForYou, ribbon, trailerUrl } from "@/lib/view";
+import { calendarUrl, cinemasInRadius, clock, defaultPlace, fmtKm, forYou, letterboxdUrl, ribbon, trailerUrl } from "@/lib/view";
 import { isFilter, type Filter } from "@/lib/vetrina";
 import { categories } from "@/lib/categories";
 import { Logo } from "./Logo";
@@ -150,10 +150,10 @@ export function BoardView({ board }: { board: Board }) {
         .sort((a, b) => a.rows[0].startsAt.localeCompare(b.rows[0].startsAt));
     }
     if (tab === "stasera") return []; // Stasera is the shop window list, not the carousel
-    const ranked = rankForYou(board.films, near, now).slice(0, 24);
+    const ranked = forYou(board.films, board.cinemas, place, now); // every film: near ones first (TODO di Simone, 3 dic)
     // symmetric composition: the best film in the middle, the runners-up on both sides
     return ranked.length >= 3 ? [ranked[2], ranked[1], ranked[0], ...ranked.slice(3)] : ranked;
-  }, [tab, board.films, near, now, selHall, selDay, dayKey]);
+  }, [tab, board.films, board.cinemas, place, now, selHall, selDay, dayKey]);
 
   const startIdx = tab !== "sala" && list.length >= 3 ? 2 : 0;
   useEffect(() => setIdx(startIdx), [startIdx, tab, place.lat, place.lng, place.radiusKm, selHall, selDay]);

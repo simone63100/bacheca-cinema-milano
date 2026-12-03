@@ -1,0 +1,3433 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        // Default consent mode is "denied" for both ads and analytics, but delay for 2 seconds until the Cookie Solution is loaded
+        gtag("consent", "default", {
+            ad_storage: "denied",
+            analytics_storage: "denied",
+            functionality_storage: "granted", // optional
+            personalization_storage: "denied", // optional
+            security_storage: "granted", // optional
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            wait_for_update: 2000 // milliseconds
+        });
+        // Improve ad click measurement quality (optional)
+        gtag('set', 'url_passthrough', false);
+        // Further redact your ads data (optional)
+        gtag("set", "ads_data_redaction", true);
+    </script>
+
+    
+        <script type="text/javascript">
+            var lg = 'it';
+            var policyId = 33091255;
+            var customizeButtonText = 'Imposta cookies';
+
+            var _iub = _iub || [];
+            _iub.csConfiguration = {
+                "askConsentAtCookiePolicyUpdate": true,
+                "countryDetection": true,
+                "enableLgpd": true,
+                "enableUspr": true,
+                "lgpdAppliesGlobally": false,
+                "logLevel": "debug",
+                "perPurposeConsent": true,
+                "siteId": 2858941,
+                "whitelabel": true,
+                "cookiePolicyId": policyId,
+                "privacyPolicyUrl": "/info/privacy",
+                "privacyPolicyNoticeAtCollectionUrl": "/info/privacy",
+                "lang": lg,
+                
+                "callback": {
+                    onPreferenceExpressedOrNotNeeded: function (preference) {
+                        dataLayer.push({
+                            iubenda_ccpa_opted_out: _iub.cs.api.isCcpaOptedOut()
+                        });
+                        if (!preference) {
+                            dataLayer.push({
+                                event: "iubenda_preference_not_needed"
+                            });
+                        } else {
+                            if (preference.consent === true) {
+                                dataLayer.push({
+                                    event: "iubenda_consent_given"
+                                });
+                            } else if (preference.consent === false) {
+                                dataLayer.push({
+                                    event: "iubenda_consent_rejected"
+                                });
+                            } else if (preference.purposes) {
+                                for (var purposeId in preference.purposes) {
+                                    if (preference.purposes[purposeId]) {
+                                        dataLayer.push({
+                                            event: "iubenda_consent_given_purpose_" + purposeId
+                                        });
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                
+                "banner": {
+                    "acceptButtonCaptionColor": "#FFFFFF",
+                    "acceptButtonColor": "#0073CE",
+                    "acceptButtonDisplay": true,
+                    "backgroundColor": "#FFFFFF",
+                    "backgroundOverlay": true,
+                    "brandBackgroundColor": "#FFFFFF",
+                    "brandTextColor": "#000000",
+                    "closeButtonDisplay": false,
+                    "continueWithoutAcceptingButtonCaptionColor": "#4D4D4D",
+                    "continueWithoutAcceptingButtonColor": "#00000000",
+                    "continueWithoutAcceptingButtonDisplay": true,
+                    "customizeButtonCaptionColor": "#4D4D4D",
+                    "customizeButtonColor": "#DADADA",
+                    "customizeButtonDisplay": true,
+                    "rejectButtonDisplay": false,
+                    "explicitWithdrawal": true,
+                    "listPurposes": true,
+                    "logo": "/imagesn/mailticket_logo.png",
+                    "position": "bottom",
+                    "prependOnBody": true,
+                    "showPurposesToggles": false,
+                    "textColor": "#000000",
+                    "customizeButtonCaption": customizeButtonText,
+                }
+            };
+        </script>
+        <script type="text/javascript" src="//cdn.iubenda.com/cs/gpp/stub.js"></script>
+        <script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
+    <meta charset="utf-8" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <base href="/" />    
+    
+    <meta name="viewport" content="width=device-width" /><meta name="author" /><meta property="og:description" content="Solo su Mailticket, a partire da € 6,50, le prevendite per WANTED CLAN 2026 - Spazio Tertulliano - sabato 05/12/2026 - 16:00" /><meta property="og:title" content="Vendita Biglietti WANTED CLAN 2026 Milano 12 2026" /><meta property="og:site_name" content="Mailticket: biglietti low cost per concerti, spettacoli ed eventi in tutta Italia" /><title>
+	Vendita Biglietti WANTED CLAN 2026 Milano 12 2026
+</title><meta name="description" content="Solo su Mailticket, a partire da € 6,50, le prevendite per WANTED CLAN 2026 - Spazio Tertulliano - sabato 05/12/2026 - 16:00" /><meta property="og:image" content="//boxfiles.mailticket.it//files/manifestazioni/2026/7/wanted-clan-2026-2026-milano.jpg?h=250&amp;w=250&amp;mode=max" /><meta property="og:url" content="https://www.mailticket.it/evento/56070/mary-anning,-cacciatrice-di-fossili" /><meta property="og:type" content="website" /><meta property="og:locale" content="it_IT" /><link rel="shortcut icon" href="../../imagesn/favicon.png" type="image/png" />
+
+    <!-- ELEMENTI DA CARICARE IN PRELOAD -->
+    <link rel="preload" class="image" href="../../imagesn/mailticket_logo_white.png" as="image" /><link href="../../js/jquery-ui-1.12.1.custom/jquery-ui.css" rel="stylesheet" />
+
+    <!-- FILE CSS NECESSARI PER GRAFICA E TRANSIZIONI -->
+    <link rel="stylesheet" href="../../cssn/bootstrap.min.css" /><link rel="stylesheet" href="../../cssn/bootstrap-select.min.css" /><link rel="stylesheet" href="../../cssn/bootstrap-slider.min.css" /><link rel="stylesheet" href="../../cssn/jquery.scrolling-tabs.min.css" /><link rel="stylesheet" href="../../cssn/bootstrap-checkbox.css" /><link rel="stylesheet" href="../../cssn/flexslider.css" /><link rel="stylesheet" href="../../cssn/owl.carousel.min.css" /><link rel="stylesheet" href="../../cssn/owl.theme.default.css" /><link rel="stylesheet" href="../../cssn/featherlight.min.css" /><link href="../../fa-webfont/css/all.min.css" rel="stylesheet" /><link rel="stylesheet" href="../../cssn/bootstrap.offcanvas.min.css" /><link rel="stylesheet" href="../../cssn/core.css?v=4.1.1" /><link rel="stylesheet" href="../../cssn/style.css?v=4.5.2" /><link rel="stylesheet" href="../../cssn/responsive.css?v=3.7" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" />
+
+    <!-- HoldOn -->
+    <link href="../../css/HoldOn.min.css" rel="stylesheet" />
+
+    <!-- stili custom non compresi nella grafica originale -->
+    <link rel="stylesheet" href="../../cssn/mods.css?v=3.7.3" /><link rel="stylesheet" href="../../cssn/styleN.css?v=1.3" /><link rel="stylesheet" href="../../cssn/intTelnput/intlTelInput.css?v=12.1.5" /><script type="text/plain" class="_iub_cs_activate" async src="https://www.googletagmanager.com/gtag/js?id=G-5HPWBVHYS4"></script>
+<script type="text/plain" class="_iub_cs_activate">
+gtag('js', new Date());
+gtag('config', "G-5HPWBVHYS4");
+</script>
+
+    <script src="jsn/jquery-3.2.0.min.js"></script>
+    <script src="js/jquery-ui-1.12.1.custom/jquery-ui.js"></script>
+    <script src="js/yukLib.js?v=3.5"></script>
+    <script src="js/HoldOn.min.js?v=3.5"></script>
+    <script src="js/mltk_util.js?v=3.7.4"></script>
+    <script src="js/mltk_profile.js?v=3.8"></script>
+    <script src="js/mltk_gtm.js?v=1.0"></script>
+    <script src="plugin/js/custom-bam.js?v=5.5"></script>
+    <script src="jsn/intTelinput/intlTelInput.min.js?v=12.1.5" type="text/javascript"></script>
+    <script src="jsn/intTelinput/utils.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            /**
+             * aggiunta LM: evita che l'offcanvas contenente il textbox di ricerca in modalità mobile venga chiuso quando si clicca 
+             *      sul textbox di ricerca (blocca la propagazione dell'evento resize che si verifica perchè su mobile appare la tastiera)
+             */
+            $(window).on('resize', function (ev) {
+                if ($(document.activeElement).attr('id') == 'search_input_mobile') {
+                    ev.stopImmediatePropagation();
+                }
+
+            });
+            /**
+             * aggiunta LM evita auto submit del form aspnet sul keypress
+             */
+            $("#aspnetForm").keypress(function (event) {
+                if (event.which == 13) {
+                    //event.stopImmediatePropagation();
+                    event.preventDefault();
+                }
+            });
+        });
+
+    </script>
+
+    <!--cookie consent 3.1 cookieconsent.insites.com-->
+    <!--<link rel="stylesheet" type="text/css" href="../../js/cookieconsent/cookieconsent.min.css" />-->
+    <!--<script src="js/cookieconsent/cookieconsent.min.js"></script>-->
+    <!--end cookie consent-->
+<title>
+
+</title></head>
+<body>
+
+        <noscript><iframe class="_iub_cs_activate" src="https://www.googletagmanager.com/ns.html?id=G-5HPWBVHYS4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <noscript><iframe class="_iub_cs_activate" src="https://www.googletagmanager.com/ns.html?id=" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+    <!-- <script>
+
+        //cookie consent config
+        window.addEventListener("load", function () {
+            window.cookieconsent.initialise({
+                "palette": {
+                    "popup": {
+                        "background": "#eb6c44",
+                        "text": "#ffffff"
+                    },
+                    "button": {
+                        "background": "#f5d948"
+                    }
+                },
+                "theme": "classic",
+                "content": {
+                    "message": "Questo sito utilizza cookie tecnici di prima parte e cookie analitici e di profilazione di terze parti per offrire agli utenti una migliore esperienza di navigazione e per raccogliere informazioni sull’utilizzo del sito stesso. Per maggiori dettagli, consulta la nostra <a href='/info/privacy'>Informativa Privacy</a> e <a href='/info/cookies'>Cookie Policy</a> alla pagina dedicata",
+                  "dismiss": "OK",
+                  "link": "More Info...",
+                    "href": "/info/cookies"
+                }
+            })
+        });
+    </script> -->
+
+   <form method="post" action="/evento/56070/mary-anning,-cacciatrice-di-fossili" id="ctl01">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="qDFNzBXzrqKVlgn/agPFkASf+CfuYgeD908uA2Tw3aO0IoYfEwySEbzCwvmAoqdsA1Uu+TeubKLORDoYsHSgWvRBmUIKWFa7xU/WxuGRhDQem41zTltg8PH/7s1ruNuptwYnWuM7NLY+4PPjMk/Buf4AieG+wA3ZGKpy3EnUC5LYJvcJ+pe0Y/Z1BMYDPcwzrDwdVe2iRMZWXQVueB1Sj7CHhPXQh6GHO/V7fFN7DBYLe4RtSwrc/yhTPdH3Pjfu0O+Nf5Sf62YPRlAkjnjtd8ShxiKYUblwJDAA9e9r2QmL+/1Kk9YU07bDDTVEwwT3QrydZiOTpIyZyXODxTKDDzFrUqATQFLFoLZgMxBGOttJAzTh5IGidWCISr21exoZc5okpAyTYfzVu4vbWPyIFjOp18wxNhFyoqAy5WyR1bSn3iux/wOq3bwta0NTqTIUySfhdgq8o1sDdJ6NcWLXLIsam2GvNP7LmxfOB5NvFwbmPEWwaAn7Xvkm2efuBY7s/5WRPmnrXaHtquPsZ+vewA59Q4UCS9Sa5m6j2gi1ng3SXegRThRAbRzdZOhTvyoYV6lQLxiZEzQGWlxQavPDUjr0u8KzKQetvkJXvBhCY040McW+ROdDyu0+RC4gG9jDOT1Uguehz9QbVRLU5DTF531RoIe768dkqdwRH1zYGIG1MGpO3hzIW3yFsAUaofwoavuI9S/e3XHEoIdHlMVsV00iUXphWFmB0x4U33pGKFM00gwKSAt+dj+hFjH7EuiVkM5FkULoh8dF1JFHVnmfNOOpLaCZlio37buCzco+CO9OiZ9jS7VuEhpnayEWnLuXKOMDP1MiDRcya5JRKUnElrCgw6BaER1inVCKVOrPrX+7AwbSuMsIXVlD0myiiCDB+cplbhlQLboyzcMy4134U2c5j3QB/jkXdlph8b6XqLCIpCRAfYyaxgGJxlt8lia9R90b46490SMo4SjHVrFMUWHTC9WboJhYJeyozMsKmZXjsYoy+GBAZnmPR8NThqVH8FIBxURQzyBGJdgnLUZflnSVuQD51ng3sbaNDIikfAUGj3QNVHOJHa3k1l0zG2Bx1M6c41hyt1uIlzj71JftEaXzmosY+IMq/TUaaFHwi8+m0Tgpze4p8T3VXfjU0FCsALb0gXO77s1ll+6elk0w4v4dduvyVKreVtoAKJiN7gCB6U/uXSC/EB5Fj1vkd1lL4UC+09pRwMJ+GjuJ5iXa1+3NHvRcHU3eitr3/ralfOacG1Nc05h7QeDbS+I/ha3MGJVjKh3caUpL/d1klqTXomAUG5CxXgOUmQYD82WK9n+opGnzJaiEJEYShiPY/Rj7M3ATmEx/hTJ9ggS4o4l7DHwI9SCLkcfYv5lUczqTY+C4x5GPi/DXvtaYwDl4+wm5uqXFyfO9gTj3kvkGShP1UbHmk4cZPmxMyMHX43ieru2O/6YWo6llGe6L6+8qRcDfxxcnL0HimttFSPA1fUN0qVcIs0xWZ3kwUa0LpDiJzbBdsgkpJrFZLd0VlI4veq20UTFrXeP9wRMki5kE3JZnD10gW1A6G4TAOF3NFpinmK8jeFPSDXu8lAG7+2be/akErQlCKGJiofnMjm2iN+H0SQTtYei/Ls9z/lzks/QywTdM375FNb2Ip+TzQNSxTL3CLLNvDYflPzKtEivGuMK79GqVGXzwauMZi4FwBxedqM2o1Il3EmJaqgB8ED/fzItRbDUtFXwdFGUcfCECOUnkyC28igG4mTWnZpXFetYRezf6By/FjkUDNHJP64mYYleQ/U/OFSzkL+HlihSCoWVi19DiL0cH36JBL9Z9bgx5jVJ7AU3hVSTJzxHu+iiJxdwEfvB2WLTjsC6OgawtzY78IgZOyy6XhVdbyFQK61rv1DvOqAOjMWP+bQZ15G0cHDe7LIh29IGqO+Y+7baT8z0Ky1gIE6TK3I5si6TEoJL4nM2J2VJ1OLWuY0KNwfRAfqyNd4WJhdqaFUPD20ukheK96QMlLtxFZOXd6c8IuLeVNweZyH44TYlTxTYqt8x5gzVyAbI0x6tIo2OZFZVt1rXVPrvAPVDsNAns0b8P11cSOPXbVDPPoxCgdHjYtUj3lkTKRk3sLBstM2sia0BDqAncQ7ACwzpB9p6LZnX/v6uKIeDZWnhFP7wgEWnIEG0kCRMgweZnxcO85jcdOKcf+NvzqWmh5M9/6l2sTuOZsqYcRpovOUdrSS7Rvcr+o46R/bi1I1It2h91L1Bo+dF5jnvJHOSdsOWqzTr8hXvbZ2PHo3O7MNJeirWHAiT2tnuhf1YstW8sPFg32pKdr0896iMFsiw4ZYyS7AB7janLDCNZy+TKOKFOEDwuRS/DK1d6w//bP4E4JKkMFWiC0iorHiRJjXbj/EJcLUWBCR44aLjkT4GFDMENYv3BWbUT3oRxSqlyaO9Qni7JVGu/0I0/eTnmETJWBxO36ghWW3TlY5Cq2rJjnOBagu3pXILqlF7hA7mTXlr/SLjrkmWx9SpBhdmkrbgdP9/EL6StTfUfYl18pCK5cBbFRG5+LIDb8cD+Ub2fNoJnAfOBbQ4k2uYv29+rfxPVHA1lAgEytKTkvNmjfaalIJDVEl4NpcDsCP5YmdzWVaCYUNVaG+KwmYpUYHeubi9qWXvg0TmBWtlLTKOSGC/MzB7dPJ/3WOIYEaRUPDz7IIk7QUbsGwOnW3JPEE2ZS+3ZDkaKLVPWJh8nNB5uKT75MR9Cp022c8VDKPcHPYoZwkCejY2EGMmW18XUZZ/qyQnjP4wNKbQbNbc3lS8+YcJ0hdIDmrwIocEaBv9HniOR78/lIN7cnmrfIIDCWsiGn2DP7/FMosSL5gLxt2j+zscxYr64PoKAa15G+70+GTdtKLY9FEiqEOVg2BGT1+XrfbG5o9/lDaqJH3UFIRX7SztU/uAjV2R6nNH6BoSoga8KMQAjl9EPSENyOu35bsJFatifopMlzyLWJ8yKzGC5DlTr84bbyUp5GkSREQYXOjhdiEUWl+WV4CDrb7ZZAKHve2izp0a1K++AIAVuw2lGuY6oJrd9FSSlDzF9MXPAIOEeFSUJZw750XjkdOIPeLzzJrwwJivV9NCUQCcY8d/XsqZeYtipyUhr6j97BzL/VlDMTu4Zlvm43jHXWLbc7UnRF/lWjhOsSLU6hkgmqT/tduHQEVx7cpvuhpbZWzYUdgX9saxdCEnmezH15cLKt1ivkH0v/ZRIBTtx7ZGMTDRSnLU07shyPajY8NDlFSZCifBPSngoqX1RDjYm5unCpeh0GdYkoMyYvsdtOjJk7V7WPtJkygTOTqo9YMwu1NCNi/F9HcOiR+5VndyBzlft4j6Ot7RlcJA0yr8YX79BEUgEmgjJE14mYoXpdKBLlg81k93zKc5OK6S943vSplf8obPtvpqCdfWvetcc5oc3+I4G4IV/DDVAncJ9ptDxVeifo2KcGRmO3cce1OR4KztcVk1lxHW8R/I83nhQEyFaWBpM+RhTAfKtZcW2nrcbNxLe0tjjHWFvAkxf+dNvC1fw8T1j+seUKEzpmJ6v4AFpEFs+WYZUsvUyMlp7IO5R1x8mcExtwptUyIIMvMYgkNUDqZ/77WkulRGJRxpXDSf8iiZBgs7zoFKJ+VenfdGOJg7RZRE93tUIDwznYzjwSXaEu8wmhza3Q8Uihs9+S2/SJwu4svtI6jK/Bc+6aIedj2qn/R0NilRhUME4psCnbwQXiIiJ5LgmhtnETiWrXJzuBWr+nXJSwDALe+CR0zmFZSKor+yHfqV1Jqm4EVQxW7ceRxD2G4yLyY1PLIngoM4VXMkxT0DI1M6HjdkQBWh1LzO59Zmci8kbsZQPB4EsWl8BwNLyDyOUqyNqDVxM1GYP/aTRzotS3XHUm1LxQCdAc0HMOAa+JJlkarkzo4CNHvglLEwevAoYbZ015atvJJIeLQ9q7xqJBptSF11JISxbytKYpzYoU8ZhtamMWCfRDlmpOjdlruDM9l/3XWk0LA27eS0wsJ/UXzJq4/8x3JjwAfU1MCi5k8X4k+Yuo/dSbhkN+Jxac3R1sdaE9PdxyDmylT+OCAOVGQerRXFKJ4c6QN5x0zkqrEWkZCy9HRZp8DdOqurcSFGXABOTFGffoENkRq/rlZ2iv0ShwDLEfU3bOP49NcwkJZy6oNU2gqge4nJWiG1rqHGQvtXes6Yl8aTFtWqcXUk3jBAePUsmRj5ylrFOjV7yok8J4jcHXmPw1M2+PQa1BgBokZt2aSaZGUUm2a/JYVcqYGG0nR5WSXTpna2ahSuw+O2+PCGdqfBMqZ2rAt8daWub7s+JbJ9SePCJ9uRP4ZVrj3hPJAH84x4ZvRwecbIuV4QSVYtOy58iRgyeFAXoNbdSsygK0j7dHOND+SRFeP2dCmnsZPqVYcVE2WzG6fuErNuUCyjjTAJm+x4DeoDmovgnFqALFizyhEbNFmUZtFHTyBFv7lepD84o033vuFy2nIxKRo2vt5YbGtPklXBaDAwBHWaanDtvwxc7mMazs2iNU4VY7pABXZBW6iApXyJwoJSPtLgttfMlLxi/vZT8DEd6T6UEVwHJQTSx/pk+2E8VgD4K/H7t6TNwrYZNiu+tZHUd9TE6heD+jmG6Kq+4fRn5ZCuPVG2RmACuDcZO438dyEKL7fyLB9GcF7TzgFcn3q1p/tlTUacqjqrhwhFVHoL8PWH07NxkstWOj+9YjPzhVmHEdq5svHgTgs+I671NCDUnGG10He5mrWWRXfDmNkj8Q5Suu4fcGjkVRU2tPMBpnLNe26PzZeprtoRubZJvsemyNMOQ8C2ZxmNSLsPYZDXekw7d4xvaymom7vM2JCTb0vcZOLfaeCMp8+j+RIEUQmTwTaVzLWQDcMpodFMzF6RhLU2NXoJ16/ezSOiNBh2iBEDj7b6/3gHlwRCYWwuAj6GpIoub6byClloLDPKDu7DfcF1L/wm12etRyf0c7eEZnTRR7uzekpq9/NXr9efhLi7pdQihS8E9lDsgFF0b44P95r+oefv+2GOB82y12SMDp7h/CJ4VMoskRxe++oFRDykYES1yYg6P4TKhgn8zZgFkJyzkBU+E6QNPG/itVd2+N4Lse/h5gGZQXp8gt1PPInjY2aa7bgjSY038gy9WVcDh7RqTSWos8Dm6odi4dtuH0C2sL5Q2M9nZwqoUzIf5yNGUMkw0MIdulc/YVbKEfq/trnLB8idOhdXKSDJyI0km/iq9R4xrkNdgQLw1Z1HddqdF6U7/YinxXI4ws+M8G0ZnMurEJHlzGSoXIwxBcUfkWrtXWOzpz/H7dVUw19dXCprBV3dHM0ODCSHPF0PARwelZn9SoiRmlJzzIT60ID8Dnvg+JDayWIN/C7Ncnp+QBvQWWhd8x9Mzda+tojdhqoTIot2sLWIIA/2BEC3DMz6Rp9e7njE2pmU0GfxWwTqK4AmsBRIo6fB5UFDX73bnSrqxSLfiK5hiSoNFJ2netO1ywRO+dqukxXr9asM57zFtxq/qF6ZQEj/YYysfoB6CRoxyysjrjvfquO4x0dz3FrI9KIDO5xLDy4SQTQ3ERhRZeWBrT3w9fnfVKIv7pGZo0eMhzx13NRl2rRnwzs5c6u8bL9S9hJ8NXxjVxfqZxTTy9XdiVM9JAKTPW/9SNvkwmc5og2zp0KclZ9Enp/osJZjDpWXEVmD0bcmXbVtlI0H84kKo91mxOSMjl13U1A3Nh0GkedPLwGzXgKxRLse9guTX6CXtDJJktXrSdIBwWEA0aqtkc4/7JzOeTrlHtod+NH89cRnIaRezWIM189PvKsRpyJd4ZyC0CRP6DFxVi33CSR7AKzIiJc2qBQzjAM6znKf468ameOEI0mXKH9IZ2rbgHj50p3UANOca53nd/UFRgri2mZGH43jziVk0lQ87MRuY7yKdOsuXvN/iNp/2ReRAtTIcecfiKSGS3oJBB+4/eY6e9LqTIoFpb7sGvn3kCY9sJhTAIpYNQN65gxtEJpVptL85xoClssPR29IAUkc0U8GakF/T7IU+utPa+ygtWDEoM2UwavO6FP62gK3jrW33oaALGpecHZho03SRyhBP5Y+s2WlySQrSi8kZx+BWg5f6oW63M+3c+KT0EomVxl8Q9KQ0mMnuBLDy3HLgkQFRN6TsW72MphMS70oKfeebMuJ5tiX5s1uskIeb8vxInaWvBkwDnuHl36Es5yt3g3ShUQoPkMvAvRLpLAS9/k4XuT1FIhOlwW5wLa7++kYIh1E=" />
+
+
+<script src="js/svg.js?v=1.2" type="text/javascript"></script>
+<script src="js/svg.panzoom.js?v=1.1" type="text/javascript"></script>
+<script src="js/mltk_mapmanager.js?v=3.1" type="text/javascript"></script>
+<script src="js/mltk_fasce.js?v=1.0" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=uHIkleVeDJf4xS50Krz-yEeCzlkZ9CVQCMxK-SJD0oVE01VGXkrfmo6XeKwqiynXKL80b_iz-2MUWLVGp2X2vblAy9NBqVPxcQALR_U-GoKNr0JaKhvMscIoajm-5opUlYi6mawvjI1pJ_ryULFTpQYfUcCMHMiV7rgYaLKXUAk1&amp;t=ffffffffbec1863d" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+var PageMethods = function() {
+PageMethods.initializeBase(this);
+this._timeout = 0;
+this._userContext = null;
+this._succeeded = null;
+this._failed = null;
+}
+PageMethods.prototype = {
+_get_path:function() {
+ var p = this.get_path();
+ if (p) return p;
+ else return PageMethods._staticInstance.get_path();},
+getAllTranslations:function(lng,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'getAllTranslations',false,{lng:lng},succeededCallback,failedCallback,userContext); },
+getCartCaptcha:function(succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'getCartCaptcha',false,{},succeededCallback,failedCallback,userContext); },
+getPostiEvento:function(idMan,idEv,requiredIdDett,requiredLivDett,ordinePosto,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'getPostiEvento',false,{idMan:idMan,idEv:idEv,requiredIdDett:requiredIdDett,requiredLivDett:requiredLivDett,ordinePosto:ordinePosto},succeededCallback,failedCallback,userContext); },
+getPianta:function(idMan,idMacroarea,idDettaglio,tipoDettaglio,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'getPianta',false,{idMan:idMan,idMacroarea:idMacroarea,idDettaglio:idDettaglio,tipoDettaglio:tipoDettaglio},succeededCallback,failedCallback,userContext); },
+bloccoPosto:function(idMan,idPosto,idEvento,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'bloccoPosto',false,{idMan:idMan,idPosto:idPosto,idEvento:idEvento},succeededCallback,failedCallback,userContext); },
+postiAutoBlocco:function(idMan,idEvento,ordinePosto,idSettore,numeroPosti,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'postiAutoBlocco',false,{idMan:idMan,idEvento:idEvento,ordinePosto:ordinePosto,idSettore:idSettore,numeroPosti:numeroPosti},succeededCallback,failedCallback,userContext); },
+rilascioPosto:function(idMan,idPosto,idEvento,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'rilascioPosto',false,{idMan:idMan,idPosto:idPosto,idEvento:idEvento},succeededCallback,failedCallback,userContext); },
+verifyCdPromo:function(idEveMailtick,id_tit,type_cd_ass,cd_tt_verify,id_posto,bsid,autoa,ds_tit,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'verifyCdPromo',false,{idEveMailtick:idEveMailtick,id_tit:id_tit,type_cd_ass:type_cd_ass,cd_tt_verify:cd_tt_verify,id_posto:id_posto,bsid:bsid,autoa:autoa,ds_tit:ds_tit},succeededCallback,failedCallback,userContext); }}
+PageMethods.registerClass('PageMethods',Sys.Net.WebServiceProxy);
+PageMethods._staticInstance = new PageMethods();
+PageMethods.set_path = function(value) { PageMethods._staticInstance.set_path(value); }
+PageMethods.get_path = function() { return PageMethods._staticInstance.get_path(); }
+PageMethods.set_timeout = function(value) { PageMethods._staticInstance.set_timeout(value); }
+PageMethods.get_timeout = function() { return PageMethods._staticInstance.get_timeout(); }
+PageMethods.set_defaultUserContext = function(value) { PageMethods._staticInstance.set_defaultUserContext(value); }
+PageMethods.get_defaultUserContext = function() { return PageMethods._staticInstance.get_defaultUserContext(); }
+PageMethods.set_defaultSucceededCallback = function(value) { PageMethods._staticInstance.set_defaultSucceededCallback(value); }
+PageMethods.get_defaultSucceededCallback = function() { return PageMethods._staticInstance.get_defaultSucceededCallback(); }
+PageMethods.set_defaultFailedCallback = function(value) { PageMethods._staticInstance.set_defaultFailedCallback(value); }
+PageMethods.get_defaultFailedCallback = function() { return PageMethods._staticInstance.get_defaultFailedCallback(); }
+PageMethods.set_enableJsonp = function(value) { PageMethods._staticInstance.set_enableJsonp(value); }
+PageMethods.get_enableJsonp = function() { return PageMethods._staticInstance.get_enableJsonp(); }
+PageMethods.set_jsonpCallbackParameter = function(value) { PageMethods._staticInstance.set_jsonpCallbackParameter(value); }
+PageMethods.get_jsonpCallbackParameter = function() { return PageMethods._staticInstance.get_jsonpCallbackParameter(); }
+PageMethods.set_path("evento.aspx");
+PageMethods.getAllTranslations= function(lng,onSuccess,onFailed,userContext) {PageMethods._staticInstance.getAllTranslations(lng,onSuccess,onFailed,userContext); }
+PageMethods.getCartCaptcha= function(onSuccess,onFailed,userContext) {PageMethods._staticInstance.getCartCaptcha(onSuccess,onFailed,userContext); }
+PageMethods.getPostiEvento= function(idMan,idEv,requiredIdDett,requiredLivDett,ordinePosto,onSuccess,onFailed,userContext) {PageMethods._staticInstance.getPostiEvento(idMan,idEv,requiredIdDett,requiredLivDett,ordinePosto,onSuccess,onFailed,userContext); }
+PageMethods.getPianta= function(idMan,idMacroarea,idDettaglio,tipoDettaglio,onSuccess,onFailed,userContext) {PageMethods._staticInstance.getPianta(idMan,idMacroarea,idDettaglio,tipoDettaglio,onSuccess,onFailed,userContext); }
+PageMethods.bloccoPosto= function(idMan,idPosto,idEvento,onSuccess,onFailed,userContext) {PageMethods._staticInstance.bloccoPosto(idMan,idPosto,idEvento,onSuccess,onFailed,userContext); }
+PageMethods.postiAutoBlocco= function(idMan,idEvento,ordinePosto,idSettore,numeroPosti,onSuccess,onFailed,userContext) {PageMethods._staticInstance.postiAutoBlocco(idMan,idEvento,ordinePosto,idSettore,numeroPosti,onSuccess,onFailed,userContext); }
+PageMethods.rilascioPosto= function(idMan,idPosto,idEvento,onSuccess,onFailed,userContext) {PageMethods._staticInstance.rilascioPosto(idMan,idPosto,idEvento,onSuccess,onFailed,userContext); }
+PageMethods.verifyCdPromo= function(idEveMailtick,id_tit,type_cd_ass,cd_tt_verify,id_posto,bsid,autoa,ds_tit,onSuccess,onFailed,userContext) {PageMethods._staticInstance.verifyCdPromo(idEveMailtick,id_tit,type_cd_ass,cd_tt_verify,id_posto,bsid,autoa,ds_tit,onSuccess,onFailed,userContext); }
+//]]>
+</script>
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="C2028E45" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="tL9gyD8FwDo3tVtfs3Y1sQHjpagl4tfNguPF5nSyhC63unsxQM3k3UTKRazm4P8kiEIajWc5NrNUbaxEG60qDXPiLVKvBHVLoW5wEtgJv5QWRO5le5x6dTRZR7XBP8B1DQ9c4Yx0qveY8tjhLVEDaNhiMz+DGwZRwAQ6Es7DwTqRK7f3iDo3qEMpA0O/eOxmS0YJmA/VDRBNZRpRWxb3kcOakiwbbBpXd3poPNt6IvrplbVWdXoEEYTb7JGULF0ztzmA3BxhqUm98IQDrUtgaKGxFkOt9wGJ3jdQUwacFwymoXqJTvKu+MfSuyFYbSxkL1gVyMi0qQNLSGSqGGe6oZ6Mkn4ip9DDyReDZQ47AMa/xe9uKqjo0jvt6pKPerAYqQRZqp8yfjl5d2VEXtPeKrENLQadqMtfQi7ytVcQ2xg7R9/aPgXbcJ9/zxlekxYszDvyLHiUXYdSRq9fwVj+TG32Rvjh+qXoRBH1O+SZaXH+9MBtJv1lX4kbxIPe90R8ZJ4ROu1kZlXNb+AEvFEp6hj8NLd9MI/RoL4h6aGxZe2TwBZS60ieasFiU+ffkqLxPowN6L1CelSDvTwpL8tovSLqPNe8CCDHJGBviOdLc2NENpzDo5NUvi6nwTfOCpNe" />
+        <script type="text/javascript">
+            //necessario per traduzioni lato client
+            var lng = 'ITA';
+            var sitekeycaptcha = "0x4AAAAAADjYIt-kYogDUgPK";
+        </script>
+        <script src="js/mltk_translator.js?v=1.0.1"></script>
+        
+
+        <!-- HEADER E MENU TOP -->
+        <div id="fake_masthead" class="site-header"></div>
+        <header id="masthead" class="site-header">
+            <div class="top-header top-header-bg">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="top-left">
+                            <ul>
+                                <li>
+                                    <span class="col-md-9 mobile-menu-visibility">
+                                        <!--<a class="show_mobileMenu">
+                                    <i class="fas fa-bars"></i>
+                                </a>-->
+
+                                        <div class="container-mobile show_mobileMenu" onclick="openMenu(this)">
+                                            <div class="bar1"></div>
+                                            <div class="bar2"></div>
+                                            <div class="bar3"></div>
+                                        </div>
+
+                                        <script>
+                                            function openMenu(x) {
+                                                x.classList.toggle("change");
+                                            };
+                                        </script>
+
+                                    </span>
+                                </li>
+                                <li>
+                                    <h1 class="site-title"><a href="#" title="Mailticket" rel="home">
+                                        <img src="imagesn/mailticket_logo_white.png" alt="logo"></a></h1>
+                                </li>
+                            </ul>
+
+                            <!--   <ul>
+							    <li>
+								    <a href="#">
+									    <i class="fa fa-phone"></i>
+									    02.80.88.80.63
+								    </a>
+							    </li>
+							    <li>
+								    <a href="mailto:info@mailticket.it"> 
+									    <i class="fa fa-envelope"></i>
+									    info@mailticket.it
+								    </a>
+							    </li>
+						    </ul> -->
+                        </div>
+                        <div class="top-language">
+                            
+<ul>
+	<li><a onclick="return false;" id="SceltaLingua_active_language" class="flag it" href="javascript:__doPostBack(&#39;ctl00$SceltaLingua$active_language&#39;,&#39;&#39;)"><i class="fas fa-chevron-down language-arrow"></i></a></li>
+	<ul>
+        <li><a id="SceltaLingua_italia" class="flag it" href="javascript:__doPostBack(&#39;ctl00$SceltaLingua$italia&#39;,&#39;&#39;)"></a></li>
+		<li><a id="SceltaLingua_inglese" class="flag uk" href="javascript:__doPostBack(&#39;ctl00$SceltaLingua$inglese&#39;,&#39;&#39;)"></a></li>
+		
+        
+        
+	</ul>
+</ul>
+                        </div>
+                        <div class="top-right">
+                            <ul>
+                                <!-- Login Status-->
+                                
+    	<li>
+		    <a class="show_login"><i class="far fa-user"></i><!--Accedi--></a>
+	    </li>
+    
+        
+	    <li>
+		    <a href="LoginRegister"></a>
+	    </li>
+    
+
+
+
+<li class="cart"> </li>
+<div  id="mobile-timer"><div class="order-time-left"><i class="fa fa-clock"></i><span></span></div></div>
+
+
+
+
+
+    
+
+
+                                <!-- End Login Status-->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-header main-header-bg">
+                <div class="container">
+                    <div class="row">
+                        <!-- <div class="site-branding col-md-3">
+					    <h1 class="site-title"><a href="#" title="Mailticket" rel="home"><img src="imagesn/mailticket_logo_white.png" alt="logo"></a></h1>
+					    </div> -->
+                        <div class="col-xl-9">
+                            
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        /**
+         * copia il primo tag a nel li.cart (link a al carrello) in div.mobile-cart
+         */
+        $("li.cart a").first().clone().appendTo(".mobile-cart");
+
+    });
+
+
+
+</script>
+<div id="MenuPrinc_ctl00_menu_cat">
+	
+    <nav id="site-navigation" class="navbar">
+        <!-- toggle get grouped for better mobile display -->
+        <div class="navbar-header">
+            <div class="mobile-cart"></div>
+            
+            <button type="button" class="navbar-toggle offcanvas-toggle pull-right" data-toggle="offcanvas" data-target="#js-bootstrap-offcanvas">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+        </div>
+
+        <div class="navbar-offcanvas navbar-offcanvas-touch navbar-offcanvas-right" id="js-bootstrap-offcanvas">
+            <!-- <button type="button" class="offcanvas-toggle closecanvas" data-toggle="offcanvas" data-target="#js-bootstrap-offcanvas">
+									    <i class="fa fa-times fa-2x" aria-hidden="true"></i>
+								    </button>-->
+
+            <ul class="nav  ">
+                <li class="search-header-mobile">
+                    <input class="search_input" id="search_input_mobile_" type="text" placeholder="Cerca">
+                </li>
+
+                <!--<li class="active"><a id="MenuPrinc_ctl00_EarlyBird" href="/early-bird"><i class="fab fa-earlybirds"></i> Early bird</a></li>-->
+
+                <!---->
+                <!-- <li class="nav">
+										    <a href="#">Eventi <i class="fas fa-sort-down"></i></a>-->
+                <li>
+                    <ul class="nav horizontal-menu">
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_concerti" href="/esplora/1/Concerti">Concerti</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_nightlife" href="/esplora/7/Nightlife">Nightlife</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_mostre" href="/esplora/2/Mostre">Mostre</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_fiere" href="/esplora/5/Fiere">Fiere</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_teatro" href="/esplora/4/Teatro">Teatro</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_sport" href="/esplora/6/Sport">Sport</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_cinema" href="/esplora/3/Cinema">Cinema</a></li>
+                        <li class="item-nav">
+                            <a id="MenuPrinc_ctl00_ID_experience" href="/esplora/8/Experience">Experience</a></li>
+
+
+                    </ul>
+                </li>
+                <!-- li class="cart">
+                                            
+									    </li -->
+            </ul>
+        </div>
+    </nav>
+    
+
+<script type="text/javascript">
+    //var searchTextboxElId = 'search';
+
+    function NullCheck(){    
+        var txt1 = document.getElementById(searchTextboxElId);
+        if (txt1.value == '') {
+            mailticketUIHoldOn(false);
+            $(".search_input:focus").addClass("border-red");
+            return false;
+        }
+        else {
+            $(".search_input").removeClass("border-red");
+            return true;
+        }
+    }
+    function submitSearch(text) {
+        //mailticketUIHoldOn(true);
+        /*
+        $("#"+searchTextboxElId).val(text);
+        $('#' + searchButtonid).click();
+        //secondo click per risolvere empiricamente il problema di mancato click su ios
+        setTimeout(function () { $('#' + searchButtonid).click(); }, 10);
+        */
+        var par = trim(text);
+        if (par != "") {
+            self.location = "/SearchEvents?sh=" + encodeURIComponent(par);
+        }
+    }
+    function doSearch(searchID) {
+        var data = matchExpression($("#" + searchID).val());
+        // console.log(data.containsAlphabet);
+
+        if (data.containsAlphabet) {
+            event.stopImmediatePropagation();
+            event.preventDefault();
+            submitSearch($("#" + searchID).val());
+        }
+    }
+    function matchExpression(str) {
+        // var rgularExp = { containsAlphabet: /^[a-zA-ZÀ-ÿ\d\-_+'\s]+$/i }
+        var rgularExp = { containsAlphabet: /^[a-zA-ZÀ-ÿ\d\-_+().;,:!?@&/|'’"\s]+$/i }
+        var expMatch = {};
+        expMatch.containsAlphabet = rgularExp.containsAlphabet.test(str);
+        return expMatch;
+    }
+    $(document).ready(function () {
+        /**
+         * in caso si enter su textbox search .search_input richiama la funzione di ricerca submitSearch
+         */
+        $('i.fa-search').click(function () {
+            doSearch("search_input_mobile");
+
+            /* 
+            var datam = $("#search_input_mobile").val();
+
+            var datin = matchExpression(datam);
+            if (datin.containsAlphabet) {
+                event.stopImmediatePropagation();
+                event.preventDefault();
+                submitSearch($("#search_input_mobile").val());
+            }
+            */
+        });
+        $("#search_input_mobile").keypress(function (event) {
+            if (event.which == 13) {
+                doSearch("search_input_mobile");
+            }
+        });
+        $("#search").keypress(function (event) {
+            if (event.which == 13) {
+                doSearch("search");
+
+                /*
+                var data = matchExpression($(this).val());
+
+                if (data.containsAlphabet) {              
+                    event.stopImmediatePropagation();
+                    event.preventDefault();
+                    submitSearch($(this).val());
+                }                
+                */
+            }
+        });
+    });
+  //
+</script>
+	<div class="search-header">
+		
+    <div class="input-group">
+            <input class="search_input" id="search" type="text" value="" placeholder="Cerca">
+            <div class="input-group-append">
+                    <i class="fas fa-search" style="cursor:pointer;" onclick="doSearch('search');"></i>
+            </div>
+    </div>
+    
+	</div>
+    
+ 
+    
+</div>
+<!-- #site-navigation -->
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Login -->
+            <div id="login-overlay-container">
+                <div class="login-container">
+                    
+<link rel="stylesheet" href="css/externalLogin.css?v=1.4">
+
+<script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js" async defer></script>
+<script src="../jsn/jwt-decodejs.js"></script>
+<script type="text/javascript">
+    /*Login Facebook*/
+
+    var FBLoginSupport = false;
+    var AMAZONLoginSupport = true;
+    var GOOGLELoginSupport = true;
+    var APPLELoginSupport = false;
+
+    var FBAsyncLoaded = false;
+    //$("#FBLoginDiv").hide();
+    $(document).ready(function () {
+        //if (!FBAsyncLoaded) { $("#FBLoginDiv").hide(); }
+        //$("#FBLoginDiv").hide()
+        $("#AMAZONLoginDiv").show();
+
+        document.cookie = "amazon_Login_accessToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+
+        $("#fb-login-button").click(function () {
+            $(".close_login").click();
+            mailticketUIHoldOn(true);
+            MailTicketFBLogin.login();
+
+        });
+
+        $("#AmazonLoginButton").click(function () {
+            $(".close_login").click();
+            mailticketUIHoldOn(false);
+           //MailTicketAMAZONLogin.login();
+
+        });
+
+        $("#btnGotoRecuperaPwd").click(function () {
+            var href = $(this).attr("href");
+            $(this).attr("href", href + "?dest=" + encodeURIComponent(window.location.pathname));
+
+        });
+
+        if (FBLoginSupport) {
+
+        }
+
+        if ($("#loginMsg").html() != "") {
+            setTimeout(function () {
+                visualBoxMsg($("#loginMsg").html(), "", 0, 0);
+            }, 100);
+        }
+
+    });
+
+    function validaDatiLogin(sender, args) {
+        if (trim($("#usernameTB").val()) == "" || trim($("#passwordTB").val()) == "") {
+            args.IsValid = false;
+        } else {
+            args.IsValid = true;
+        }
+    }
+
+    /*Facebook*/
+    var MailTicketFBLogin = (function () {
+        var authToken = null;
+        var userID = null;
+        var fbEmail = null;
+        var fbName = null;
+
+        function getFBUserData() {
+            //console.log('Welcome!  Fetching your information.... ');
+            FB.api('/me', { locale: 'it_IT', fields: 'name, email,birthday, hometown,education,gender,website,work' }, function (response) {
+                //console.log(response);
+                if (!response.email || !response.name) {
+                    mailticketUIHoldOn(false);
+                    setTimeout(function () { t("Invalid Facebook data", "", "", ""); }, 500);
+                } else {
+                    fbEmail = response.email;
+                    fbName = response.name;
+                    serverMTLogin();
+                }
+
+
+                
+
+            });
+        }
+        function fbStatusChangeCallback(response) {
+            console.log('fbStatusChangeCallback');
+            //console.log(response);
+            if (response.status === 'connected') {
+                //TODO: ottenere dati utente, quindi procedere con chiamata ajax WsCms.FacebookLogin
+                userID = response.authResponse.userID;
+                authToken = response.authResponse.accessToken;
+                setTimeout(function () { getFBUserData(); }, 10);
+
+            } else {
+                // The person is not logged into your app or we are unable to tell.                
+                mailticketUIHoldOn(false);
+            }
+        }
+
+
+        function serverMTLogin() {
+            var ajapi = "ws_cms/WsCms.asmx/FacebookLogin";
+            var input = { fbUserId: userID, fbUserEmail: fbEmail, fbName: fbName, fbAccessToken: authToken };
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: ajapi,
+                dataType: "json",
+                processData: false,
+                data: JSON.stringify(input),
+                beforeSend: function () { },
+                complete: function () { },
+                success: function (data) {
+                    //console.log(data);
+                    var resp = data.d;
+                    if (resp.WS_esito == "ok") {
+                        self.location = self.location.href;
+                    } else {
+                        mailticketUIHoldOn(false);
+                        setTimeout(function () { visualBoxMsg(resp.WS_msg, "", "", ""); }, 500);
+
+                    }
+
+                },
+                error: function (msg, error, errorThrown) {
+                    mailticketUIHoldOn(false);
+                    setTimeout(function () { visualBoxMsg(t("LBL_STATUS_UT_4"), "", "", ""); }, 500);
+
+                }
+            });
+        }
+
+        return {
+            login: function () {
+                userID = null;
+                authToken = null;
+                FB.login(function (response) {
+                    fbStatusChangeCallback(response);
+                }, { scope: 'public_profile,email' });
+            }
+        };
+
+    })();
+    /*Facebook End*/
+
+
+    /*Amazon*/
+    var MailTicketAMAZONLogin = (function () {
+
+        var AMstatus = null;
+        var AMuserID = null;
+        var AMEmail = null;
+        var AMName = null;
+        var AMCap = "";
+
+        var AMOrderReferenceID = "";
+        var AMexpires = null;
+        var AMscope = null
+
+        var AMauthToken = "";
+        var AMauthTokenPlus = "";
+
+
+        function getAMUserData() {
+            serverMTLogin();
+        }
+        function amStatusChangeCallback(t, p) {
+
+            if (t.status === 'complete') {
+                //TODO: ottenere dati utente, quindi procedere con chiamata ajax WsCms.AmazonLogin
+                AMuserID = p.profile.CustomerId;
+                AMEmail = p.profile.PrimaryEmail;
+                AMName = p.profile.Name;
+                if (p.profile.PostalCode == undefined) { AMCap = ""; } else { AMCap = p.profile.PostalCode; }
+                
+
+                AMauthToken = t.access_token;
+                AMauthTokenPlus = getCookie("amazon_Login_state_cache");
+
+                setTimeout(function () { serverMTLogin(); }, 10);
+
+            } else {
+                // The person is not logged into your app or we are unable to tell.                
+                mailticketUIHoldOn(false);
+            }
+        }
+
+        function getCookie(cname) {
+            var name = cname + "=";
+            var decodedCookie = decodeURIComponent(document.cookie);
+            var ca = decodedCookie.split(';');
+            for (var i = 0; i < ca.length; i++) {
+                var c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return "";
+        }
+
+        function serverMTLogin() {
+            var ajapi = "ws_cms/WsCms.asmx/AmazonLogin";
+            var input = { amUserId: AMuserID, amUserEmail: AMEmail, amName: AMName, amOrderReferenceID: AMOrderReferenceID, amAccessToken: AMauthToken, amAccessTokenPlus: AMauthTokenPlus, amCap: AMCap };
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: ajapi,
+                dataType: "json",
+                processData: false,
+                data: JSON.stringify(input),
+                beforeSend: function () { },
+                complete: function () { },
+                success: function (data) {
+                    //console.log(data);
+                    var resp = data.d;
+                    if (resp.WS_esito == "ok") {
+                        self.location = self.location.href;
+                    } else {
+                        mailticketUIHoldOn(false);
+                        setTimeout(function () { visualBoxMsg(resp.WS_msg, "", "", ""); }, 500);
+                    }
+                },
+                error: function (msg, error, errorThrown) {
+                    mailticketUIHoldOn(false);
+                    setTimeout(function () { visualBoxMsg(t("LBL_STATUS_UT_4"), "", "", ""); }, 500);
+                }
+            });
+        }
+
+        return {
+            loginAM: function (t, p) {
+                AMCap = null;
+                AMstatus = null;
+                AMuserID = null;
+                AMauthToken = null;
+                AMOrderReferenceID = "";
+                amStatusChangeCallback(t, p);
+            }
+        };
+
+    })();
+    /*Amazon End*/
+
+    /*Google*/
+    var MailTicketGOOGLELogin = (function () {
+
+        var GGstatus = null;
+        var GGuserID = null;
+        var GGEmail = null;
+        var GGName = null;
+        var GGCap = "";
+
+        var GGOrderReferenceID = "";
+        var GGexpires = null;
+        var GGscope = null
+
+        var GGauthToken = "";
+        var GGauthTokenPlus = "";
+
+
+        function getGGUserData() {
+            serverMTLogin();
+        } 
+        function ggStatusChangeCallback(t, p) {
+
+            if (p.email_verified === true) {
+                GGuserID = p.sub;
+                GGEmail = p.email;
+                GGName = p.name;
+                GGLastName = p.given_name;
+                GGCap = "00000";
+                GGauthToken = t.credential;                
+
+                setTimeout(function () { serverMTLogin(); }, 10);
+
+            } else {
+                mailticketUIHoldOn(false);
+            }
+        }
+
+        function serverMTLogin() {
+            var ajapi = "ws_cms/WsCms.asmx/GoogleLogin";
+            var input = { ggUserId: GGuserID, ggUserEmail: GGEmail, ggName: GGName, ggCognome: GGLastName, googleAccessToken: GGauthToken };
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: ajapi,
+                timeout: 7000,
+                dataType: "json",
+                processData: false,
+                data: JSON.stringify(input),
+                beforeSend: function () { },
+                complete: function () { },
+                success: function (data) {
+                    //console.log(data);
+                    var resp = data.d;
+                    if (resp.WS_esito == "ok") {
+                        self.location = self.location.href;
+                    } else {
+                        mailticketUIHoldOn(false);
+                        setTimeout(function () { visualBoxMsg(resp.WS_msg, "", "", ""); }, 500);
+                    }
+                },
+                error: function (msg, error, errorThrown) {
+                    console.log("error" + error);
+                    mailticketUIHoldOn(false);
+                    setTimeout(function () { visualBoxMsg(t("LBL_STATUS_UT_4"), "", "", ""); }, 500);
+                }
+            });
+        }
+
+        return {
+            loginGG: function (t, p) {
+                GGCap = null;
+                GGstatus = null;
+                GGuserID = null;
+                GGauthToken = null;
+                GGOrderReferenceID = "";
+                ggStatusChangeCallback(t, p);
+            }
+        };
+
+    })();
+    /*Google End*/
+
+    /*APPLE*/
+    var MailTicketAPPLELogin = (function () {
+
+        var APPstatus = null;
+        var APPuserID = null;
+        var APPEmail = null;
+        var APPName = null;
+        var APPCap = "";
+
+        var APPexpires = null;
+        var APPscope = null
+
+        var APPauthToken = "";
+
+        function getAPPUserData() {
+            serverMTLogin();
+        }
+        function appStatusChangeCallback(t, p) {
+            if (p.email_verified === "true") {
+                //TODO: ottenere dati utente, quindi procedere con chiamata ajax WsCms.AmazonLogin
+                APPuserID = p.sub;
+                APPEmail = p.email;
+                APPName = p.name;
+                APPLastName = p.given_name;
+                APPCode = p.code;
+
+                APPauthToken = t;
+
+                setTimeout(function () { serverMTLogin(); }, 10);
+
+            } else {
+                mailticketUIHoldOn(false);
+            }
+        }
+
+        function serverMTLogin() {
+            var ajapi = "ws_cms/WsCms.asmx/AppleLogin";
+            //(ggUserId As String, ggUserEmail As String, ggName As String, ggCognome As String, googleAccessToken As String)
+            //var input = { amUserId: AMuserID, amUserEmail: AMEmail, amName: AMName, amOrderReferenceID: AMOrderReferenceID, amAccessToken: AMauthToken, amAccessTokenPlus: AMauthTokenPlus, amCap: AMCap };
+
+            var input = { appUserId: APPuserID, appUserEmail: APPEmail, appName: APPName, appCognome: APPLastName, appleAccessToken: APPauthToken, appleCode: APPCode };
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: ajapi,
+                dataType: "json",
+                processData: false,
+                data: JSON.stringify(input),
+                beforeSend: function () { },
+                complete: function () { },
+                success: function (data) {
+                    var resp = data.d;
+                    if (resp.WS_esito == "ok") {
+                        self.location = self.location.href;
+                    } else {
+                        mailticketUIHoldOn(false);
+                        setTimeout(function () { visualBoxMsg(resp.WS_msg, "", "", ""); }, 500);
+                    }
+                },
+                error: function (msg, error, errorThrown) {
+                    mailticketUIHoldOn(false);
+                    setTimeout(function () { visualBoxMsg(t("LBL_STATUS_UT_4"), "", "", ""); }, 500);
+                }
+            });
+        }
+
+        return {
+            loginAPP: function (t, p) {
+                APPCap = null;
+                APPstatus = null;
+                APPuserID = null;
+                APPauthToken = null;
+                APPOrderReferenceID = "";
+                appStatusChangeCallback(t, p);
+            }
+        };
+
+    })();
+    /*Google End*/
+
+    if (FBLoginSupport) {
+        FBAsyncLoaded = true;
+        window.fbAsyncInit = function () {
+
+            FB.init({
+
+                appId: '246708169583994',
+                cookie: true,  // enable cookies to allow the server to access
+                // the session
+                xfbml: false,  // parse social plugins on this page
+                version: 'v18.0' // The Graph API version to use for the call
+            });
+
+            $("#FBLoginDiv").show();
+
+            var finished_rendering = function () {
+                //console.log("finished rendering plugins");
+                var spinner = document.getElementById("spinner");
+                spinner.removeAttribute("style");
+                spinner.removeChild(spinner.childNodes[0]);
+            }
+            FB.Event.subscribe('xfbml.render');
+        };
+
+        (function (d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s); js.id = id;
+            js.src = "https://connect.facebook.net/it_IT/sdk.js";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+
+
+    }
+
+    if (AMAZONLoginSupport) {
+        function showLoginButton() {
+            var authRequest;
+            var AMaccessToken;
+            document.getElementById('LoginWithAmazon').onclick = function () {
+
+                options = {};
+                options.scope = 'profile';
+                options.pkce = true;
+
+                amazon.Login.authorize(options, function (t) {
+                    
+                    AMstatus = t.status;
+
+                    if (t.error) {
+                        // USER NOT LOGGED IN
+                        mailticketUIHoldOn(false);
+                    } else {
+                        amazon.Login.retrieveToken(t.code, function (tr) {
+
+                            amazon.Login.retrieveProfile(function (p) {
+                                t.access_token = tr.access_token;
+                                // Display profile information.
+                                MailTicketAMAZONLogin.loginAM(t, p);
+                            });
+                        });
+                        // USER IS LOGGED IN
+
+                    }
+                });
+            };
+        };   
+    
+            window.onAmazonLoginReady = function () {
+                amazon.Login.setClientId("amzn1.application-oa2-client.89ccaa77373b467293d75a22ac10c5f8");
+                amazon.Login.setUseCookie(true);
+                $("#AMLoginDiv").show();
+                showLoginButton();
+
+                $("#OffAmazonPaymentsWidgets0").attr("src", 'imagesn/icons/amazon.png');
+
+            };
+
+      
+
+            (function (d, s, id) {
+                var js, ajs = d.getElementsByTagName(s)[0];
+                if (d.getElementById(id)) return;
+                js = d.createElement(s);
+                js.id = id;
+                js.src = "https://assets.loginwithamazon.com/sdk/na/login1.js";
+                ajs.parentNode.insertBefore(js, ajs);
+            }(document, 'script', 'amazon-login-sdk'));
+
+         
+    }
+
+    if (GOOGLELoginSupport) {
+        function handleCredentialResponse(response) {
+            const responsePayload = jwt_decode(response.credential);
+            mailticketUIHoldOn(true);
+            MailTicketGOOGLELogin.loginGG(response, responsePayload );
+            
+        }
+
+        function inizializzaGoogleLogin(){
+            google.accounts.id.initialize({
+                client_id: "264164427816-blut1a93rama7gt7g6rbm4nbuqsapk3h.apps.googleusercontent.com",
+                callback: handleCredentialResponse
+            });
+            google.accounts.id.renderButton(
+                document.getElementById("GoogleLoginButton"),
+                { type: "icon", width: "64"}  // customization attributes
+            );
+        }
+        (function (d, s, id) {
+            var js, ajs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s);
+            js.onload = function(){
+                //console.log('google gsi client loaded');
+                inizializzaGoogleLogin();
+            }
+            js.id = id;
+            js.src = "https://accounts.google.com/gsi/client";
+            ajs.parentNode.insertBefore(js, ajs);
+        }(document, 'script', 'google-sso-client'));
+    }
+    if (APPLELoginSupport) {
+
+        let appleConnectLoaded = (AppleID) => {
+            AppleID.auth.init({
+                clientId: "mailticket",
+                scope: "openid email name",
+                response_type: "code id_token",
+                redirectURI: "https://www.mailticket.it/LoginApple.aspx",
+                usePopup: true
+            });
+            
+        };
+
+        //Listen for authorization success
+        document.addEventListener('AppleIDSignInOnSuccess', (data) => {
+           
+            const responsePayloadApp = jwt_decode(data.detail.authorization.id_token);
+            //console.log(responsePayloadApp);
+            var tt = data.detail.authorization.id_token;
+            var pp = { "code": data.detail.authorization.code, "sub": "000355.5d92ac14d7924cb09bc0e59098af53eb.1724", "email": "nome@tiscali.it", "email_verified": "true", "name": "antonio", "given_name": "00nome" };
+
+
+
+            MailTicketAPPLELogin.loginAPP(tt, pp)
+            
+
+        });
+
+        MailTicketAPPLELogin.loginAPP(tt, pp)
+
+        //Listen for authorization failures
+        document.addEventListener('AppleIDSignInOnFailure', (error) => {
+            console.log("AppleIDSignInOnFailure", error);
+            mailticketUIHoldOn(false);
+
+        });
+
+        (function (d, s, cb) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            js = d.createElement(s);
+            js.src = "//appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/it_IT/appleid.auth.js";
+            fjs.parentNode.insertBefore(js, fjs);
+            js.addEventListener("load", () => cb(AppleID));
+        }(document, 'script', appleConnectLoaded));
+
+    }
+</script>
+<span class="close_login"><i class="fas fa-times"></i></span>
+<span class="title">Accedi con:</span>
+<div class="rowsectionloginssocial">
+    <div id="FBLoginDiv" style="display: none;>
+        <img style="cursor:pointer;" alt="Facebook" id="fb-login-button" src="/imagesn/icons/facebook.png?v=1.0" tabindex="0">
+    </div>
+    <div id="AMAZONLoginDiv">
+        <a id="LoginWithAmazon">
+    <img border="1" alt="Login with Amazon" id="OffAmazonPaymentsWidgets0"
+        src="https://images-na.ssl-images-amazon.com/images/G/01/lwa/btnLWA_gold_156x32.png"
+        width="40" height="40" />
+ </a>
+        <div id="AmazonLoginButton"></div></div>
+    <div id="GoogleLoginButton"></div>
+</div>
+<!--div>    
+    <div class="login-btn--apple" id="appleid-signin" data-color="black" data-border="true" data-type="sign in"></div>
+</div-->
+<div class="rowsectionlogin">oppure</div>
+<span class="title">Accedi con username e password</span>
+<span class="input-icon"><i class="fas fa-sign-in-alt"></i></span><input name="ctl00$Login$usernameTB" type="text" id="usernameTB" placeholder="username (nome utente)" />
+<div class="psw-container logn"><span class="input-icon"><i class="fas fa-key"></i></span><input name="ctl00$Login$passwordTB" type="password" id="passwordTB" placeholder="password" reveal-password="never" /><div class="toggle-password" data-target="passwordTB"><i class="toggle-icon fas fa-eye-slash"></i></div></div>
+<input type="submit" name="ctl00$Login$accediBTN" value="Accedi" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$Login$accediBTN&quot;, &quot;&quot;, true, &quot;login&quot;, &quot;&quot;, false, false))" id="accediBTN" class="std-button bg-orange square" style="margin: 0 0 8px;" />
+&nbsp;<br>
+<div id="loginMsg" style="display:none"></div>
+<div class="rowsectionlogin"><a href="RecuperaPassword" id="btnGotoRecuperaPwd" class="global-links">Password dimenticata?</a></div>
+<div class="rowsectionlogin"">
+<a href="LoginRegister" id="btnGotoRegistrazione" class="global-links">Non hai ancora un account? <span style="color: #ff6600;"><strong>Registrati</strong></span></a>
+</div>
+
+                </div>
+            </div>
+            <!-- End Login -->
+
+            <!-- Menu mobile -->
+            <div id="Mmobile-overlay-container">
+
+                
+<!--  -->
+
+<script type="text/javascript">
+    //var searchTextboxElId = 'search';
+
+    function NullCheck(){    
+        var txt1 = document.getElementById(searchTextboxElId);
+        if (txt1.value == '') {
+            mailticketUIHoldOn(false);
+            $(".search_input:focus").addClass("border-red");
+            return false;
+        }
+        else {
+            $(".search_input").removeClass("border-red");
+            return true;
+        }
+    }
+    function submitSearch(text) {
+        //mailticketUIHoldOn(true);
+        /*
+        $("#"+searchTextboxElId).val(text);
+        $('#' + searchButtonid).click();
+        //secondo click per risolvere empiricamente il problema di mancato click su ios
+        setTimeout(function () { $('#' + searchButtonid).click(); }, 10);
+        */
+        var par = trim(text);
+        if (par != "") {
+            self.location = "/SearchEvents?sh=" + encodeURIComponent(par);
+        }
+    }
+    function doSearch(searchID) {
+        var data = matchExpression($("#" + searchID).val());
+        // console.log(data.containsAlphabet);
+
+        if (data.containsAlphabet) {
+            event.stopImmediatePropagation();
+            event.preventDefault();
+            submitSearch($("#" + searchID).val());
+        }
+    }
+    function matchExpression(str) {
+        // var rgularExp = { containsAlphabet: /^[a-zA-ZÀ-ÿ\d\-_+'\s]+$/i }
+        var rgularExp = { containsAlphabet: /^[a-zA-ZÀ-ÿ\d\-_+().;,:!?@&/|'’"\s]+$/i }
+        var expMatch = {};
+        expMatch.containsAlphabet = rgularExp.containsAlphabet.test(str);
+        return expMatch;
+    }
+    $(document).ready(function () {
+        /**
+         * in caso si enter su textbox search .search_input richiama la funzione di ricerca submitSearch
+         */
+        $('i.fa-search').click(function () {
+            doSearch("search_input_mobile");
+
+            /* 
+            var datam = $("#search_input_mobile").val();
+
+            var datin = matchExpression(datam);
+            if (datin.containsAlphabet) {
+                event.stopImmediatePropagation();
+                event.preventDefault();
+                submitSearch($("#search_input_mobile").val());
+            }
+            */
+        });
+        $("#search_input_mobile").keypress(function (event) {
+            if (event.which == 13) {
+                doSearch("search_input_mobile");
+            }
+        });
+        $("#search").keypress(function (event) {
+            if (event.which == 13) {
+                doSearch("search");
+
+                /*
+                var data = matchExpression($(this).val());
+
+                if (data.containsAlphabet) {              
+                    event.stopImmediatePropagation();
+                    event.preventDefault();
+                    submitSearch($(this).val());
+                }                
+                */
+            }
+        });
+    });
+  //
+</script>
+	<div class="search-header">
+	
+    <div class="input-group">
+            <input class="search_input" id="search" type="text" value="" placeholder="Cerca">
+            <div class="input-group-append">
+                    <i class="fas fa-search" style="cursor:pointer;" onclick="doSearch('search');"></i>
+            </div>
+    </div>
+    
+</div>
+    
+ 
+<div class="mobileLang"></div>
+<i class="fas fa-search" id="mobileIconSearch"></i>
+<input class="search_input" id="search_input_mobile" type="text" placeholder="Cerca">
+
+<ul class="mobile-menu" role="mMobile" aria-labelledby="menuMobile">
+    <li class="search-header-mobile"></li>
+
+
+
+    <li>
+        
+        <ul>
+            <li>
+                <a id="MenuMob_ctl00_ID_concerti" href="/esplora/1/Concerti">Concerti</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_nightlife" href="/esplora/7/Concerti">Nightlife</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_mostre" href="/esplora/2/Mostre">Mostre</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_teatro" href="/esplora/4/Teatro">Teatro</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_fiere" href="/esplora/5/Fiere">Fiere</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_sport" href="/esplora/6/Sport">Sport</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_cinema" href="/esplora/3/Cinema">Cinema</a></li>
+            <li>
+                <a id="MenuMob_ctl00_ID_experience" href="/esplora/8/Experience">Experience</a></li>
+
+        </ul>
+    </li>
+</ul>
+
+
+
+
+
+            </div>
+            <!-- End Menu Mobile -->
+                        <!-- Menu utente -->
+            <div id="Mutente-overlay-container">
+                
+
+            </div>
+            <!-- End Menu utente -->
+
+        </header>
+        
+
+    
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var parentUrl = '/spettacolo/43036/mary-anning%2c-cacciatrice-di-fossili';
+            var contesto = 'evento';
+            var mainUrl = '/manifestazione/0F46/wanted-clan-2026';
+            var manLunga = true;
+            var multiSpett = true;
+            var eventoMonoReplica = true;
+            if (parentUrl != '') {
+                if (contesto == 'evento' && manLunga) {
+                    $('#eventi_button').show().click(function (ev) {
+                        ev.preventDefault();
+                        mailticketUIHoldOn(true);
+                        if (eventoMonoReplica) {
+                            location.href = mainUrl;
+                        } else {
+                            location.href = parentUrl;
+                        }
+                        
+                    });
+                } else if (contesto == 'spettacolo' && multiSpett) {
+                    $('#spettacoli_button').show().click(function (ev) {
+                        ev.preventDefault();
+                        mailticketUIHoldOn(true);
+                        location.href = parentUrl;
+                    });
+                }
+            } else {
+               if ((manLunga||multiSpett) && (mainUrl!=self.location.pathname)) {
+                    $('#main_page_button').show().click(function (ev) {
+                        ev.preventDefault();
+                        mailticketUIHoldOn(true);
+                        location.href = mainUrl;
+                    });
+               }
+            } 
+
+            origstandByBoxText = $(".standByBoxDef p").html();
+            if (!origstandByBoxText) {
+                origstandByBoxText = "";
+            }
+            standByBoxShowMore();
+
+
+            $('#titolo-man').longClick(function () {
+                visualBoxMsg("manifestazione 0F46", "Info manifestazione");              
+            }, null, 3000);
+        });
+
+
+
+        var origstandByBoxText = "";
+        function standByBoxShowMore() {
+            $(".lesstext-toggle-more").hide();
+
+            if (origstandByBoxText.length > 300) {
+                $(".standByBoxDef p").html(removeTags(origstandByBoxText.substring(0, 299)));
+                $(".moretext-toggle-more").show();
+            }
+            else {
+                $(".moretext-toggle-more").hide();
+            }
+        }
+
+        function standByBoxShowLess() {
+            $(".moretext-toggle-more").hide();
+            $(".lesstext-toggle-more").show();
+            $(".standByBoxDef p").html(origstandByBoxText);
+        }
+
+        function removeTags(str) {
+            if ((str === null) || (str === ''))
+                return false;
+            else
+                str = str.toString();
+
+            // Regular expression to identify HTML tags in
+            // the input string. Replacing the identified
+            // HTML tag with a null string.
+            return str.replace(/(<([^>]+)>)/ig, '');
+        }
+    </script>
+
+	<section class="section-artist-featured-header" style="background-image: url(//boxfiles.mailticket.it//files/manifestazioni/2026/7/wanted-clan-2026-2026-milano.jpg?h=250&w=250&mode=max);">
+        <div class="container">
+            <div class="section-content">
+                <h1 data-idman="0F46" id="titolo-man">
+                    WANTED CLAN 2026</h1>
+                <h2 id="h2mansottot">
+                    </h2>
+                <h1 id="h2mansottot_spett">
+                    MARY ANNING, CACCIATRICE DI FOSSILI</h1>
+                <p>
+                    sabato 05/12/2026</p>
+                <p></p>
+                <p>
+                    <br />
+                    Inizio: 16:00
+                </p>
+                <div id="ContentPlaceHolder1_IntroMan_PMAN_LBL_PRZ_DA">
+	
+                    <p>
+                    Da
+                    € 6,50
+                    </p>
+
+                
+</div>
+            </div>
+        </div>
+	</section>
+
+    <section class="section-event-single-header">
+	    <div class="container">
+            <div class="nw_cntr"><a href='/location/0131450661311/spazio-tertulliano'>Spazio Tertulliano</a><br><a class='location-address'><span id='indirizzoEvento'>Via Tertulliano, 68, 20137, Milano (MI)</span></a></div>
+		    <div data-target="page_more_info" class="anchor_more_information scrollToId"><i class="fas fa-info-circle"></i> INFO</div>
+		    <div class="section-header" style="text-align: center; margin-top: 20px;">
+                
+                <button data-target="rimessa_in_vendita_container" class="button-round-orange anchor_more_information scrollToId">Biglietti Rimessa in Vendita</button>
+			    <button data-target="biglietti_container" class="button-round-orange anchor_more_information scrollToId">Biglietti</button>
+                <button data-target="pianta_container" class="button-round-orange anchor_more_information scrollToId">Scegli il tuo posto</button>
+			    <button data-target="abbonamenti_container" class="button-round-orange anchor_more_information scrollToId">Abbonamenti</button>
+			    <button data-target="carnet_container" class="button-round-orange anchor_more_information scrollToId">Pacchetti</button>
+                <button data-target="eventi_container" class="button-round-orange anchor_more_information scrollToId">DATE</button>
+                <button data-target="spettacoli_container" class="button-round-orange anchor_more_information scrollToId">Spettacoli</button>
+                <button data-target="torna_container" class="button-round-orange anchor_more_information scrollToId">MAN_LBL_TORNA_MAN_TARGET</button>
+			    <button id="spettacoli_button" style="display: none;" class="button-round-orange anchor_more_information">Altri spettacoli</button>
+			    <button id="eventi_button" style="display: none;" class="button-round-orange anchor_more_information">Cambia data</button>
+			    <button id="main_page_button" style="display: none;" class="button-round-orange anchor_more_information">Pagina principale</button>
+		    </div>
+            <div id="ContentPlaceHolder1_IntroMan_standByBox" class="nw_cntr standByBoxDef standByBox">
+	
+                <span id="ContentPlaceHolder1_IntroMan_lbl_man_stato_ds"><br /><p>Per poter assistere alle proiezioni al Wanted Clan occorre essere tesserati e dunque soci. <span style="color: #0000ff;"><a href="http://www.wantedcinema.eu/it/wanted-clan" target="_blank"><span style="color: #0000ff;">RICHIEDI QUI LA TUA TESSERA</span></a></span></p></span>
+                <button type="button" class="btn btn-link moretext-toggle-more" style="margin-top:20px;padding:0;" onclick="standByBoxShowLess()">
+                    <span class="link-variant">leggi tutto</span>
+                </button>
+                <button type="button" class="btn btn-link lesstext-toggle-more" style="margin-top:20px;padding:0;display:none!important;" onclick="standByBoxShowMore()">
+                    <span class="link-variant">mostra di meno</span>
+                </button>
+            
+</div>
+	    </div>
+    </section>
+
+
+
+    
+<script src="js/underscore-min.js"></script>
+<script src="js/mp.js?v=8.2"></script>
+<script src="js/mp2.js?v=8.2"></script>
+<script src="js/mp3.js?v=8.2"></script>
+<script src="js/mp4.js?v=8.6"></script>
+<script type="text/javascript">
+
+
+    function scrollToId(id) {
+        var id = $(id).attr("data-target");
+            var targetOffset = $("#" + id).offset().top - 130;
+            if (id != undefined && id != '') {
+                $('html, body').animate({
+                    scrollTop: targetOffset
+                }, 500, 'linear');
+            }
+    }
+
+    var BigliettiPianta = (function () {
+        return new function () {
+
+            var _this = this;
+
+
+            //settings per il templating di underscore
+            _.templateSettings = {
+                interpolate: /\{\{(.+?)\}\}/g,
+                variable:'item'
+            };
+   
+            var mapManager = null;
+            var piantaProvider = null;
+            /**
+                * tipologie titolo disponibili per l'evento
+            */
+            var tipologieTitolo = null;
+            //dictionary con chiavi id tit e valori oggetto TIT_SET
+            var tipologieAbbonamento = null;
+
+            var tipologieTitoloByOp = {};
+
+            var tipologieAbbonamentoByOp = {};
+
+            var prezzoMinByOp = {};
+            var tipiTitById = {}
+            var idMan = null;
+            var idEv = null;
+            var idEveMailtick = null;
+            var settoriMacroarea = null;
+            var infoPosto = null;
+            /**
+                * oggetto contenente tutti i posti-biglietti scelti, da usare per la visualizzazione del cart in pagina e l'aggiunta al carrello su conferma utente
+                * l'oggetto è usato come un array associativo con chiave id_posto e contiene oggetti con proprietà:
+                TT_evemltk_id  (id evento mailticket)
+                TT_id          (id titolo)
+                TT_ds          (ds titolo)
+                TT_qnt         (quantità)
+                TT_cd_promopr  (codice promo usato)
+                TT_cd_cat      (cat promo usato??)
+                TT_posto_id    (id posto)
+                TT_op          (ordine posto)
+                TT_posto_bsid  (business session id)
+                TT_posto_ds    (ds posto)
+                TT_prz         (prezzo - Google Tag Manager)
+                */
+            var AR_art = {};
+            var AR_pfix_incart = null;
+            var exist_tt_with_cdpromopr = false;
+            //
+            var man_gst_distanziam = 0; 
+            var man_gst_distanziamType = 1; 
+            var is_abil_posti_contigui = false; //utilizzato per gestione congiunti
+            //
+            var man_gst_param_custom = ""
+
+            //{ 'plugin': 'plugin_js_modalconviventi.js', 'pos': '1', 'pagehost': 'CX_biglietti_pianta' };
+            //
+            $(document).ready(function () {
+                idMan = $("#" + 'ContentPlaceHolder1_ctl01_sisEventiMan').val();
+                idEv = $("#" + 'ContentPlaceHolder1_ctl01_sisEventiEv').val();
+                man_gst_distanziam = $("#" + 'ContentPlaceHolder1_ctl01_sisEventiManGstDistanziam').val();
+                man_gst_distanziamType = $("#" + 'ContentPlaceHolder1_ctl01_sisEventiManGstDistanziamType').val();
+                man_gst_param_custom = $("#" + 'ContentPlaceHolder1_ctl01_sisEventimManCustomOption').val();
+
+                var tmp = $("#" + 'ContentPlaceHolder1_ctl01_sisEventiIdMacroarea').val();
+                var idMacroarea = parseInt(tmp);
+
+                settoriMacroarea = JSON.parse($("#" + 'ContentPlaceHolder1_ctl01_sisEventiSettoriMacroarea').val());
+
+                var esisteSettoreReale = false;
+                for (var k in settoriMacroarea) {
+                    if (k.indexOf("s_") == 0) {
+                        var settore = settoriMacroarea[k];
+                        if (settore.autoa == '0' && settore.ordine_posto) {
+                            esisteSettoreReale = true;
+                            break;
+                        }
+                    }
+                }
+
+                //Forzatura temporanea delle fasce orarie per la manifestazione LQ38
+                let esisteSelezioneFasciaOraria = '0';
+                
+                if (esisteSelezioneFasciaOraria==1) {
+                    $('#pianta_container').hide();
+                    $('#biglietti_container').hide();
+                    $('#fasce_container').show();
+                }
+                else if (!esisteSettoreReale) {
+                    $('#pianta_container').hide();
+                    $('#fasce_container').hide();
+                    $('#biglietti_container').show();
+                } else {
+                    //nascondo i biglietti... vengono mostrati in base ad azione su pianta
+                    $('#biglietti_container').hide();
+                    $('#fasce_container').hide();
+                    $('#pianta_container').show();
+                }
+
+                try {
+                    processScrollToIds();
+                } catch (ex){ }
+
+                //genero i bottoni per le fasce orarie
+                if (esisteSelezioneFasciaOraria==1) {
+                    const panelFasce = $("#panel-fasce-inner").get();
+
+                    const traduzioni = {
+                        "MAN_LBL_NESSUN_POSTO": $("#" + 'ContentPlaceHolder1_ctl01_MAN_LBL_NESSUN_POSTO').val(),
+                        "MAN_LBL_POSTI_DISPONIBILI": $("#" + 'ContentPlaceHolder1_ctl01_MAN_LBL_POSTI_DISPONIBILI').val()
+                    };
+                    
+                    const gestioneFasce = new GestioneFasceOrarie(panelFasce, traduzioni);
+                    gestioneFasce.init(settoriMacroarea, mapSectorAutoAClick);
+
+                    //Recupero le informazioni sulla disponibilità dei posti
+                    const fascePianta = new SisPiantaProvider(idMan, idEv, idMacroarea);
+                    gestioneFasce.aggiornaDisponibilita(fascePianta);
+                }
+
+                tipologieTitolo = JSON.parse($("#" + 'ContentPlaceHolder1_ctl01_sisEventiTipologieTitolo').val());
+                tipologieAbbonamento = JSON.parse($("#" + 'ContentPlaceHolder1_ctl01_sisEventiTipologieAbbonamento').val());
+
+                for (var i in tipologieTitolo) {
+                    tipologieTitolo[i].TIT_prz = parseFloat(tipologieTitolo[i].TIT_prz.replace(",", "."));
+                    tipologieTitolo[i].TIT_prv = parseFloat(tipologieTitolo[i].TIT_prv.replace(",", "."));
+                    tipologieTitolo[i].TIT_nome = (tipologieTitolo[i].TIT_nome.replaceAll("-", " "));
+                }
+                prezzoMinByOp = {};
+                for (var i in tipologieTitolo) {
+                    var op = tipologieTitolo[i].TIT_op;
+
+                    tipiTitById[tipologieTitolo[i].TIT_id] = tipologieTitolo[i];
+                    if (typeof prezzoMinByOp[op] == 'undefined') {
+                        prezzoMinByOp[op] = null;
+                    }
+                    //nel calcolo del prezzo min per op non si considera titolo promo prezzo nascosto
+                    if (tipologieTitolo[i].TIT_cd_promopr < 2) {
+                        if (prezzoMinByOp[op] == null || prezzoMinByOp[op] > tipologieTitolo[i].TIT_prz) {
+                            prezzoMinByOp[op] = tipologieTitolo[i].TIT_prz;
+                        }
+                    }
+                    if (!tipologieTitoloByOp.hasOwnProperty(op)) tipologieTitoloByOp[op] = [];
+                    tipologieTitoloByOp[op].push(tipologieTitolo[i]);
+                }
+                for (var i in tipologieAbbonamento) {
+                    var op = tipologieAbbonamento[i].TIT_op;
+
+                    if (!tipologieAbbonamentoByOp.hasOwnProperty(op)) tipologieAbbonamentoByOp[op] = [];
+                    tipologieAbbonamentoByOp[op].push(tipologieAbbonamento[i]);
+                }
+
+                idEveMailtick = JSON.parse($("#" + 'ContentPlaceHolder1_ctl01_sisEventiIdEveMailtick').val());
+                AR_tktpfix_incart = JSON.parse($("#" + 'ContentPlaceHolder1_ctl01_sisEventiTktPostiInCart').val());
+                ///
+                piantaProvider = new SisPiantaProvider(idMan, idEv, idMacroarea);
+                var callbacks = {
+                    mapSeatClick: mapSeatClick,
+                    mapSectorClick: mapSectorClick,
+                    mapSectorAutoAClick: mapSectorAutoAClick,
+                    mapGroupClick: mapGroupClick,
+                    mapStatusUpdatedPosti: mapStatusUpdatedPosti
+                }
+                mapManager = new MapManager(piantaProvider, "pianta_drawing", callbacks);
+                //
+                infoPosto = $("#" + 'ContentPlaceHolder1_ctl01_sisEventiInfoPosto').val();
+                var g = (infoPosto.split(",")[0] == "true");
+                var s = (infoPosto.split(",")[1] == "true");
+                var f = (infoPosto.split(",")[2] == "true");
+            mapManager.setInformazioniInfoPosto(g, s, f);
+
+                if (man_gst_distanziamType == "2") {
+                    var overrideScript = "js/js_pianta_overrides/bloccoMinTrePosti.js";
+                    $.getScript(overrideScript)
+                        .done(function (script, textStatus) {
+                            //console.log(textStatus);
+                            register_overrides(script);
+                        })
+                        .fail(function (jqxhr, settings, exception) {
+                            console.log(overrideScript + ": " + exception);
+                        });
+                }
+
+
+                if (man_gst_param_custom!="") {                
+                    console.log(man_gst_param_custom);
+                    man_gst_param_custom = JSON.parse(man_gst_param_custom);
+                    console.log(typeof man_gst_param_custom);
+
+                    if (typeof man_gst_param_custom == 'object') {
+                        if (man_gst_param_custom.pagehost == 'CX_biglietti_pianta') {
+                            $.each(man_gst_param_custom.param, function (i, item) {
+
+                                if (item.pos=="1") {
+                                    var libup = item.plugin.replaceAll("_", "/");
+                                    var overrideScript = libup;
+                                    $.getScript(overrideScript)
+                                        .done(function (script, textStatus) {
+                                            console.log(textStatus);
+                                            register_overrides(script);
+                                        })
+                                        .fail(function (jqxhr, settings, exception) {
+                                            console.log(overrideScript + ": " + exception);
+                                        })
+                                }
+                            });                 
+
+                        }
+                    }                
+                }
+
+
+                setTimeout(askIfCongiunto, 1 * 1000);
+
+
+            });
+
+            this.aggiungiBigliettoAssegnazioneAutomatica = function (idtit, idSettore) {
+                this.assegnazioneAutomatica(idtit, idSettore);
+            }
+
+            this.rimuoviBigliettoAssegnazioneAutomatica = function (idtit, idSettore) {
+                var art_key=null;
+                for (var i in AR_art) {
+                    if (AR_art[i].TT_id == idtit) {
+                        art_key = i;
+                        break;
+                    }
+                }
+                if (art_key != null) {
+                    this.jsCallSeatRelease(AR_art[art_key].TT_posto_id);
+                }
+            }
+
+            //Aggiunge il biglietto recuperando id titolo e settore dai dati del bottone
+            this.aggiungiBigliettoAssegnazioneAutomaticaBtn = function (button) {
+                const idTitolo = button.dataset.titolo;
+                const idSettore = button.dataset.settore;
+
+                this.aggiungiBigliettoAssegnazioneAutomatica(idTitolo, idSettore);
+            }
+
+            //Rimuove il biglietto recuperando id titolo e settore dai dati del bottone
+            this.rimuoviBigliettoAssegnazioneAutomaticaBtn = function (button) {
+                const idTitolo = button.dataset.titolo;
+                const idSettore = button.dataset.settore;
+
+                this.rimuoviBigliettoAssegnazioneAutomatica(idTitolo, idSettore);
+            }
+
+            /**
+             * 
+             * @param {int} idtit: id del titolo
+             * @param {object} objSettore: settore per l'autoa; contiene id, dsCompleta
+             * il titolo è già noto, il settore anche (a monte è stata fatta la verifica su ordine posto)
+             * 
+             * variante di jsCallSeatAutoBlock in cui il titolo è già noto
+             */
+            this.assegnazioneAutomatica = function (idtit, idSettore) {
+                var singleTitObj = tipiTitById[idtit];
+                var objSettore = settoriMacroarea["s_" + idSettore];
+
+                function OnAutoBlockSuccess(jsonString) {
+                    mailticketUIHoldOn(false);
+                    var OBJESITO = JSON.parse(jsonString);
+                    if (OBJESITO) {
+                        var posti = OBJESITO.posti;
+
+                        var obj_posto = null;
+                        for (var i in posti) {
+                            obj_posto = posti[i];
+                            //mapManager.notifyStatusChange(obj_posto.id_p, "10"); //questa non serve?!?!....
+                            //var ds_p_autoa = mapManager.getDsPostoAutoA(obj_posto.id_settore);
+                            const ds_posto_o_settore =
+                                Number.isInteger(obj_posto.ds_p) ? obj_posto.ds_p :
+                                Number.isInteger(objSettore.ds) ? objSettore.ds : undefined;
+                            //
+                            var art = {};
+                            art.TT_evemltk_id = idEveMailtick;
+                            art.TT_id = singleTitObj.TIT_id;
+                            art.TT_ds = singleTitObj.TIT_nome + " | € " + + singleTitObj.TIT_prz.toFixed(2) + " + " + singleTitObj.TIT_prv.toFixed(2) + " d.p.";
+                            art.TT_qnt = 1;
+                            art.TT_cd_promopr = "";
+                            art.TT_cd_cat = "";
+                            art.TT_posto_id = obj_posto.id_p;
+                            art.TT_op = OBJESITO.op;
+                            art.TT_posto_bsid = OBJESITO.bsid;
+                            art.TT_posto_ds = ds_posto_o_settore;
+                            art.TT_cart_max = singleTitObj.TIT_cart_max;
+                            art.TT_cart_min = singleTitObj.TIT_cart_min;
+                            art.TT_prz = parseFloat(singleTitObj.TIT_prz) + parseFloat(singleTitObj.TIT_prv);
+
+                            AR_art[obj_posto.id_p] = art;
+
+                            mapManager.notifyStatusChange(obj_posto.id_p, 12)
+
+                        }
+                        if (obj_posto) {
+                            setTimeout(function () {
+                                //richiamo refresh stato posti
+                                mapManager.refreshStatus();
+
+                                refreshLocalCart();
+                            }, 5);
+                        } else {
+                            alert(t("LBL_STATUS_TIT_0"));
+                        }
+
+
+                
+                    }
+                }
+                function OnAutoBlockFailure(error) {
+                    mailticketUIHoldOn(false);
+                    alert("OnAutoBlockFailure: " + error);
+                }
+
+                mailticketUIHoldOn(true);
+
+
+                if (singleTitObj) {
+                    PageMethods.postiAutoBlocco(singleTitObj.TIT_id_man, idEv, singleTitObj.TIT_op, objSettore.id, 1, OnAutoBlockSuccess, OnAutoBlockFailure);
+                } else {
+                    alert(t('MSG_ERR_SCELTA_POSTO_TITCRNT'));
+                }
+            }
+
+
+            function askIfCongiunto() {
+                if (man_gst_distanziam > 0) {
+                    var titl = "Dichiarazione Conviventi";
+                                        var tx = "<div align='center'><img id='explain-congiunti' src='//boxfiles.mailticket.it//files/manifestazioni/2020/6/selezione_posti_gif.gif'><br><br></div><div><br></div><div>In caso di selezione della voce conviventi :<br><br>Io sottoscritto  consapevole delle conseguenze penali previste in caso di dichiarazioni mendaci (art. 495 c.p.)<br><br>DICHIARA SOTTO LA PROPRIA RESPONSABILITÀ<br><br>1) di non essere sottoposto alla misura della quarantena ovvero di non essere risultato positivo al COVID-19(fatti salvi gli spostamenti disposti dalle Autorità sanitarie);<br><br>2) che l’acquisto del titolo di ingresso è per i componenti il nuclei familiari e/o i conviventi;<br><br>3) che l’acquisto del titolo di ingresso è relativo all’accesso di persone che in base alle disposizioni vigenti non sono soggette al distanziamento interpersonale.<br><br>Seleziona la voce Conviventi qui:</div>";
+                                        var htm_pers = "<div style='margin-top:0px;'>" + tx + "</div>";
+                                        htm_pers += "<div style='margin-top:10px;'><select class='form-control' name='is_abil_cong' id='is_abil_cong' ><!-- option value=''>Seleziona</option --><option value='1'>" + t('BIGL_LABEL_MODAL_CONG') + "</option><option value='0'>" + t('BIGL_LABEL_MODAL_NO_CONG') + "</option></select></div>";
+                                        var htm_btn = "<div style='margin-top:0px;'><button type='button' class='btn btn-orange' id='cnfr_congnt' onClick='BigliettiPianta.selisabildistanzm();'>" + t('BIGL_LABEL_CONFERMA') + "</button></div>";
+                                        visualBoxMsg(htm_pers, titl, null, null, null, htm_btn, true);
+                }
+            }
+            
+
+            function register_overrides(script) {
+                eval(script);
+            }                    
+
+
+            this.seltktcdx = function (key, type_cd) {
+                seltktcdx(key, type_cd)
+            }
+            
+            //
+            function seltktcdx(key, type_cd) {
+                $('.dvpfxttcd').css("display", "none");
+                $('#dvpfx_cd'+type_cd+"_"+key).css("display","block");
+            }
+            /**
+                * verifica codice promo
+                * @param titObj
+                * @param id_posto
+                * @param bsid
+                * @param type_cd_ass
+                * @param cd_tt_verify
+                * @param autoa
+                * @param ds_tit
+                */
+            function pfxvercdtt(titObj, id_posto, bsid, type_cd_ass, cd_tt_verify, autoa, ds_tit) {
+                function OnVercdttSuccess(jsonString) {
+                    mailticketUIHoldOn(false);
+                    var OBJESITO = JSON.parse(jsonString);
+                    if (OBJESITO) {
+                        var esito = OBJESITO.WS_esito;
+                        var msg = OBJESITO.WS_msg;
+                        if (trim(esito) == "ok") {
+                            //
+                            procexTktLocalOk(OBJESITO.id_tit, OBJESITO.ds_tit, OBJESITO.type_cd_ass, OBJESITO.cd_tt_verify, OBJESITO.id_posto, OBJESITO.bsid, OBJESITO.autoa, titObj);
+                            //
+                        } else {
+                            if (trim(msg) != "") {
+                                visualBoxMsg(msg, ds_tit, null, null, null, null, false);
+                                //alert(msg);
+                            } else {
+                                //alert("Si sono verificati dei problemi durante la verifica del codice inserito...");
+                                visualBoxMsg(t('MSG_ERR_CDPROMO_VERIFY'), ds_tit, null, null, null, null, false);
+                            }
+                        }
+                    } else {
+                        //alert("Non è stato possibile verifcare il codice inserito...");
+                        alert(t('MSG_ERR_CDPROMO_NO_VERIFY'));
+                    }
+                }
+                function OnVercdttFailure(error) {
+                    mailticketUIHoldOn(false);
+                    //alert("OnVercdttFailure: " + error);
+                    alert(t('MSG_ERR_CDPROMO_VERIFY_KO') + " "+error);
+                }
+
+                var bok = false;
+                if (trim(cd_tt_verify) != "") {
+                    //
+                    mailticketUIHoldOn(true);
+                    PageMethods.verifyCdPromo(idEveMailtick, titObj.TIT_id, type_cd_ass, cd_tt_verify, id_posto, bsid, autoa, ds_tit, OnVercdttSuccess, OnVercdttFailure);
+                    //
+                }
+            }
+            this.selqntseat = function(idSettore, op){
+                selqntseat(idSettore, op);
+            }
+            this.selisabildistanzm = function () {
+                selisabildistanzm();
+            }
+            /**
+                * funzione richiamata dal dialog di scelta qtà in auto assegnazione
+                * @param idSettore
+                * @param op
+                */
+            function selqntseat(idSettore, op) {
+                var qntsel = $('#qntautoasel').val();
+                //
+                doneBoxMsg();
+                jsCallSeatAutoBlock(op, idSettore, qntsel);
+                //
+            }
+            function selisabildistanzm() {
+                if ($('#is_abil_cong').val() > 0) {
+                    is_abil_posti_contigui = true;
+                    mapManager.setColoreStato(22, 'stroke');
+                } else {
+                    is_abil_posti_contigui = false;
+                    mapManager.setColoreStato(22, 'darkgrey');
+                }
+                //
+                doneBoxMsg();
+                //
+            }
+            /**
+                * aggiorna visualizzazione cart locale in base a contenuto di AR_art
+                TT_evemltk_id  (id evento mailticket)
+                TT_id          (id titolo)
+                TT_ds          (ds titolo)
+                TT_qnt         (quantità)
+                TT_cd_promopr  (codice promo usato)
+                TT_cd_cat      (cat promo usato??)
+                TT_posto_id    (id posto)
+                TT_op          (ordine posto)
+                TT_posto_bsid  (business session id)
+                TT_posto_ds    (ds posto)
+                */
+            function refreshLocalCart() {
+                //NB: gestisce nel local cart la richiesta dei codici promo (con prezzo nascosto eventuale e dsPlus)
+
+                $("#dv_bx_pfixtit_now .tkpfxsel").each(function () {
+                    var id = $(this).attr('id');
+                    var id_posto = id.split("_")[1];
+                    if (!AR_art[id_posto]) {
+                        $(this).remove();
+                    }
+                });
+                var qtaTot = 0;
+                var prezzoTot = 0;
+                var cartRowTpl = _.template($('script#pfix_ticketcart_template').html());
+                var numSelectedByOP = {}
+
+                for (var i in AR_art) {
+
+                    
+
+                    var art = AR_art[i];
+                    if ((AR_art[i].TT_id) > 0) {
+                        var tipoTit = tipiTitById[AR_art[i].TT_id];
+
+                        var type_codix_tt = "";
+
+                        if (tipoTit.TIT_cd_promopr > 0) { type_codix_tt = "p"; } else if (tipoTit.TIT_cd_cat > 0) { type_codix_tt = "c"; } else { type_codix_tt = ""; }
+
+                        var azioneInsCodice = "";
+                        if (type_codix_tt != "" && AR_art[i].TT_cd_promopr == "" && AR_art[i].TT_cd_cat == "") {
+                            azioneInsCodice = "<p><a class='btn btn-rw btn btn-rw btn-primary action-ins-codice-promo'>" + t('LBL_INS_CDPLUS_TT') + "</a>";
+                        }
+
+                
+                        qtaTot += art.TT_qnt;
+                        var prz = tipoTit.TIT_prz;
+                        var przPrev = tipoTit.TIT_prv;
+                        if (!tipoTit.isWithPrezzoNascosto) {
+                            prezzoTot += art.TT_qnt * (prz + przPrev);
+                        }
+                        
+                        var item = {};
+                        item.boxid = "tkpfxsel_" + art.TT_posto_id;
+                        item.posto_id = art.TT_posto_id
+                        if (!tipoTit.isWithPrezzoNascosto) {
+                            item.prezzo = prz.toFixed(2);
+                            item.prevendita = przPrev.toFixed(2);
+                        } else {
+                            item.prezzo = " ?";
+                            item.prevendita = " ?";
+                        }
+
+                        //item.titolo = art.TT_ds;
+                        item.titolo = tipoTit.TIT_nome;
+                        if (art.TT_posto_ds) {
+                            item.titolo += " - " + art.TT_posto_ds;
+                        }
+                        item.descrizione_aggiuntiva = "<p>" + tipoTit.TIT_ds_plus + "</p>" + azioneInsCodice;
+
+
+
+                        var $cartRow = $(trim(cartRowTpl(item)));
+
+                        //gestione eventuale codice promo
+                        (function (posto_id, tipo_codice) {
+                            $('.action-ins-codice-promo', $cartRow).click(function (ev) {
+                                //alert(tipo_codice + " " + JSON.stringify(AR_art[posto_id]));
+                                var dialogAction = $("<button type='button' class='btn btn-default' id='cnfr_qntsel'>" + t('BIGL_LABEL_CONFERMA') + "</button>").click(
+                                    function (e) {
+                                        var code = $('#input_ins_codice_promo').val();
+
+                                        //doneBoxMsg();
+
+                                        if (trim(code) != "") {
+                                            var art = AR_art[posto_id];
+                                            var titObj = tipiTitById[art.TT_id];
+
+                                            if (art.TT_posto_ds) {
+                                                titObj.TIT_nome += " - " + art.TT_posto_ds;
+                                            }
+
+                                            pfxvercdtt(titObj, posto_id, art.TT_posto_bsid, tipo_codice, code, false, titObj.TIT_nome);
+                                        }
+                                    }
+                                );
+                                var codepr = "";
+                                if ($('#codprg').val() != "") {
+                                    codepr = $('#codprg').val();
+                                }
+
+                                visualBoxMsg('<div><input type="text" size="50" id="input_ins_codice_promo" value="' + codepr +'"></div>', t('LBL_INS_CDPLUS_TT'), null, null, function () { }, dialogAction, true);
+
+                            });
+
+                        })(art.TT_posto_id, type_codix_tt);
+                    
+                        //alert(cartRowTpl(item));
+                        if ($("#" + item.boxid).length == 0) {
+                            $('#dv_bx_pfixtit_now').append($cartRow);
+                        } else {
+                            $("#" + item.boxid).replaceWith($cartRow);
+                        }
+                    } else {
+                        if (typeof numSelectedByOP[art.TT_op] == 'undefined') { numSelectedByOP[art.TT_op] = 0; }
+
+                        numSelectedByOP[art.TT_op] += 1;
+                    }
+
+
+                }
+                $("#dv_bx_pfix_selection").html("");
+                for (var op in numSelectedByOP) {
+                    $("#dv_bx_pfix_selection").append(numSelectedByOP[op] + " " + t('BIGL_LABEL_BIGLIETTI_DA') + " € "+ prezzoMinByOp[op].toFixed(2)+"<br>");
+                }
+                if (Object.keys(numSelectedByOP).length > 0) {
+                    $("#dv_bx_pfix_selection").append("<button type='button' class='btn btn-default' onclick='BigliettiPianta.selTktTypeAutoA()'>"+t('BIGL_LABEL_PROCEDI')+"</button>");
+                }
+
+                $("#bigl_lbl_qnt_tot").html(qtaTot);
+                $("#bigl_lbl_prz_tot").html(prezzoTot.toFixed(2));
+                if (qtaTot > 0) {
+                    $('#pfix_cart_container').show().trigger('showed');
+                } else {
+                    $('#pfix_cart_container').hide();
+                }
+
+                //aggiorno le quantità totali nel carrello per ogni titolo
+                var qtaByTitId = {};
+                for (var i in tipologieTitolo) {
+                    qtaByTitId[tipologieTitolo[i].TIT_id] = 0;
+                }
+                for (var a in AR_art) {
+                    qtaByTitId[AR_art[a].TT_id]++;
+                }
+                for (var i in qtaByTitId) {
+                    $('#qta_lbl_' + i).html(qtaByTitId[i]);
+                }
+
+                /**
+                 * disabilitato lo scroll al minicart locale
+                setTimeout(function () {
+                    var id = "dv_bx_pfix_selection";
+                    if (qtaTot > 0) {
+                        id = "pfix_cart_container";
+                    }
+                    var targetOffset = $("#" + id).offset().top - 130;
+                    $('html, body').animate({
+                        scrollTop: targetOffset
+                    }, 500, 'linear');
+                }, 500);
+                */
+
+            }
+            /**
+                * aggiunta del posto-titolo a AR_art, refresh visualizzazione cart locale
+                * @param id_tit
+                * @param ds_tit
+                * @param type_cd_ass
+                * @param cd_tt_verify
+                * @param id_posto
+                * @param bsid
+                * @param autoa
+                */
+            function procexTktLocalOk(id_tit, ds_tit, type_cd_ass, cd_tt_verify, id_posto, bsid, autoa, titObj) {
+                var map = mapManager.getSeatsMap();
+                var bok = true;
+                var cd_promo_ass = ""; var cd_cat_ass = "";
+                
+                //
+                if (trim(type_cd_ass) == "p") {
+                    cd_promo_ass = cd_tt_verify;
+                } else if (trim(type_cd_ass) == "c") {
+                    cd_cat_ass = cd_tt_verify;
+                } 
+                //
+                if(bok){
+                    
+                    //var visual_tkt_type = titObj.TIT_nome + " | " + titObj.TIT_prz + " + " + titObj.TIT_prv + " d.p.";
+                    //
+                    art = AR_art[id_posto];
+                    //aggiorno art con le nuove info raccolte
+                    art.TT_evemltk_id = idEveMailtick;
+                    art.TT_id = id_tit;
+                    art.TT_ds = ds_tit;
+                    art.TT_qnt = 1;
+                    art.TT_cd_promopr = cd_promo_ass;
+                    art.TT_cd_cat = cd_cat_ass;
+                    art.TT_cart_max = titObj.TIT_cart_max;
+                    art.TT_cart_min = titObj.TIT_cart_min;
+                    art.TT_prz = parseFloat(titObj.TIT_prz) + parseFloat(titObj.TIT_prv);
+
+                    
+                    //AAAA
+                    //if (trim(autoa) == "0") { map["p_" + id_posto].svg.fill({ color: 'orange' }); }
+                    mapManager.notifyStatusChange(id_posto, 12)
+                    //
+                    doneBoxMsg();
+            
+                    //
+                    refreshLocalCart();
+                    //
+                    setTimeout(function () {
+                        selTktTypeAutoA();
+                    }, 1000);
+                }else{
+                    if(trim(msgout)!=""){ alert(msgout); }
+                }
+            }
+            this.procediDopoSelezioneTitolo = function (id_tit, id_posto, bsid, type_cd_ass, autoa) {
+                
+                procediDopoSelezioneTitolo(id_tit, id_posto, bsid, type_cd_ass, autoa)
+            }
+
+            /**
+                * richiamata dopo scelta del posto del titolo da associare al posto
+                * @param titObj
+                * @param id_posto
+                * @param bsid
+                * @param type_cd_ass
+                * @param autoa
+                */
+            function procediDopoSelezioneTitolo(id_tit, id_posto, bsid, type_cd_ass, autoa) {
+                var titObj = null;
+                for (var i in tipologieTitolo) {
+                    if (tipologieTitolo[i].TIT_id == id_tit) {
+                        titObj = tipologieTitolo[i];
+                        break;
+                    }                    
+                }
+                if (titObj == null) return;
+
+
+                var bok = true; var msgout = ""; 
+                var cd_tt_verify = "";
+                //var cd_promo_ass = ""; var cd_cat_ass = "";
+                //
+                var ds_tit = titObj.TIT_nome + " | " + titObj.TIT_prz + " + " + titObj.TIT_prv + " d.p.";
+                if(id_posto>0){
+                    if(trim(bsid)==""){ bok = false; msgout="Identificativo sessione posto non valido..."; }
+                }else{ bok = false; msgout="Identificativo del posto non valido..."; }
+                //
+                if (trim(type_cd_ass) != "") {
+                    if (titObj.TIT_cd_promopr > 0 || titObj.TIT_cd_cat > 0) {
+                        cd_tt_verify = trim($("#pfx_cd" + type_cd_ass + "_" + id_posto + "_" + titObj.TIT_id).val());
+                        pfxvercdtt(titObj, id_posto, bsid, type_cd_ass, cd_tt_verify, autoa, ds_tit);
+                    }
+                } else {
+                    if (bok) {
+                        //
+                        procexTktLocalOk(id_tit, ds_tit, type_cd_ass, cd_tt_verify, id_posto, bsid, autoa, titObj);
+                        //
+                    } else {
+                        if (trim(msgout) != "") { alert(msgout); }
+                    }
+                }
+            }
+
+            this.selTktTypeAutoA = function () {
+                selTktTypeAutoA();
+            }
+
+            function selTktTypeAutoA() {
+                var autoa = "1";
+
+                    
+                    if (Object.keys(AR_art).length > 0) {
+                        var ctr = 1;
+                        var ctr_tkt_ok = 0;
+                        for (var key in AR_art) {
+                            if (AR_art[key].TT_id <= 0) {
+                                var infoPostiObj = {}
+                                infoPostiObj.bsid = AR_art[key].TT_posto_bsid;
+                                infoPostiObj.op = AR_art[key].TT_op;
+                                infoPostiObj.ds = AR_art[key].TT_posto_ds;
+                                //
+                                var id_posto = AR_art[key].TT_posto_id;
+                                infoPostiObj.posti = new Array();
+                                infoPostiObj.posti[0] = id_posto;
+                                //
+                                selTktType(infoPostiObj,autoa,ctr);
+                                break;
+                            } else {
+                                ctr_tkt_ok += 1;
+                            }
+                            ctr += 1;
+                        }
+                        //
+                        if (Object.keys(AR_art).length == ctr_tkt_ok) {
+                            //AddToCartPfix();
+                        }
+                    }
+
+            }
+
+            /**
+                * mostra ui x scelta del tipo biglietto dopo aver ottenuto un posto
+                * @param infoPostiObj  oggetto con proprietà bsid, op, ds, posti (array di un elemento con id posto) 
+                * @param autoa
+                * @param ctr
+                */
+            function selTktType(infoPostiObj,autoa,ctr) {
+                var bok = true;
+                //
+                var id_posto = infoPostiObj.posti[0];
+                var bsid = infoPostiObj.bsid;
+                var op = "";
+                if (trim(infoPostiObj.op) != "") {
+                    op = infoPostiObj.op;
+                } else {
+                    op = mapManager.getOpPosto(id_posto);
+                }
+                //
+                var ds_ctr_cdpromopr_plus = "";
+                if (trim(autoa) == "1") { ds_ctr_cdpromopr_plus = " Num " + ctr; }
+                //
+                
+                var type_codix_tt = "";
+                var htm_el_tkt = "";
+                var htm_el_tktNew = "";
+                if (op != "") {
+                    var frsttkt = true;
+                    exist_tt_with_cdpromopr = false;
+                    var countTitoli = 0;
+                    var descrPlus = ""; 
+
+
+                  
+
+                    for (var i in tipologieTitolo) {
+
+                        var item = {};
+
+                        var titObj = null;
+                        titObj = tipologieTitolo[i];
+                        if (titObj.TIT_op == op) {
+                            //htm_el_tkt += "<li>";
+                            countTitoli++;
+                            
+                            //
+                            //if (!frsttkt) { htm_el_tkt += "<hr>"; }
+
+
+                            descrPlus = "";
+                            descrPlus = titObj.TIT_ds_plus;
+
+                            item.title = titObj.TIT_nome;
+                            item.subtitle = titObj.TIT_ds_plus;
+
+                            //var visual_tkt_type = "<span class='nome-titolo'>"+titObj.TIT_nome + " </span><span class='prezzo-titolo'>€ " + titObj.TIT_prz.toFixed(2) + "</span> + <span class='prezzo-prevendita-titolo'>€ " + titObj.TIT_prv.toFixed(2) + " d.p. </span><span class='descrizione-titolo'>" + descrPlus+"</span>";
+                            //var visual_tkt_type_przhide = "<span class='nome-titolo'>"+titObj.TIT_nome + "</span><span class='prezzo-titolo'><span class='descrizione-titolo'>" + descrPlus+"</span>";
+                            var idsingletkttosel = "tkop_" + id_posto + "_" + titObj.TIT_id;
+
+                            titObj.TIT_ds_plus=null;
+                            //
+                            if (titObj.TIT_cd_promopr >0){ type_codix_tt="p"; }else if (titObj.TIT_cd_cat >0){ type_codix_tt="c"; }else{ type_codix_tt =""; }
+                            //if (titObj.TIT_cd_promopr >1){ visual_tkt_type = visual_tkt_type_przhide; }
+                            //
+
+
+                            if (titObj.TIT_status_ID == 0) {
+                                if (trim(type_codix_tt) != "") {
+
+                                    var modalBiglRowTpl = _.template($('script#single_ticket_template_promo').html());
+
+                                    item.idsingletkttosel_promo = idsingletkttosel
+                                    item.TIT_id = titObj.TIT_id
+                                    item.id_posto = id_posto
+                                    item.bsid = bsid
+                                    item.type_codix_tt = type_codix_tt
+                                    item.autoa = autoa
+
+                                    if (titObj.TIT_cd_promopr > 1) {
+                                        //prezzo nascosto
+                                        item.price = "";
+                                        item.dp = "";
+                                    } else if (titObj.TIT_cd_promopr > 0) {
+                                        item.price = "€ " + titObj.TIT_prz.toFixed(2);
+                                        item.dp = " + " + titObj.TIT_prv.toFixed(2);
+                                        item.dp = " + " + titObj.TIT_prv.toFixed(2);
+                                    }
+
+
+                                    exist_tt_with_cdpromopr = true;
+
+                                    //var lnk_go_sel = "<a id='" + idsingletkttosel + "' onClick=BigliettiPianta.procediDopoSelezioneTitolo(" + titObj.TIT_id + ",'" + id_posto + "','" + bsid + "','" + type_codix_tt + "','" + autoa + "'); class='btn btn-rw btn btn-rw btn-primary lnkvrfycdprm'>OK</a>";
+                                    //htm_el_tkt += "<a id='ver_" + idsingletkttosel + "' class='clslnkseltktop_2' onClick=BigliettiPianta.seltktcdx('" + id_posto + "_" + titObj.TIT_id + "','" + type_codix_tt + "');>" + visual_tkt_type + "</a>";
+                                    //htm_el_tkt += "<div id='dvpfx_cd" + type_codix_tt + "_" + id_posto + "_" + titObj.TIT_id + "' class='dvpfxttcd' style='display:none;'>" + LBL_INS_CDPLUS_TT + ds_ctr_cdpromopr_plus + " <input type='text' class='iptcdprm' name='pfx_cd" + type_codix_tt + "_" + id_posto + "_" + titObj.TIT_id + "' id='pfx_cd" + type_codix_tt + "_" + id_posto + "_" + titObj.TIT_id + "' /> " + lnk_go_sel + "</div>";
+
+                                } else {
+
+                                    var modalBiglRowTpl = _.template($('script#single_ticket_template').html());
+
+                                    item.idsingletkttosel = idsingletkttosel
+                                    item.TIT_id = titObj.TIT_id
+                                    item.id_posto = id_posto
+                                    item.bsid = bsid
+                                    item.type_codix_tt = type_codix_tt
+                                    item.autoa = autoa
+
+                                    item.price = titObj.TIT_prz.toFixed(2);
+                                    item.dp = titObj.TIT_prv.toFixed(2);
+
+                                    //htm_el_tkt += "<a id='" + idsingletkttosel + "' class='clslnkseltktop' onClick=BigliettiPianta.procediDopoSelezioneTitolo(" + titObj.TIT_id + ",'" + id_posto + "','" + bsid + "','" + type_codix_tt + "','" + autoa + "');>" + visual_tkt_type + "</a>";
+                                }
+                            } else {
+                                var modalBiglRowTpl = _.template($('script#single_ticket_template_noaction').html());
+                                item.idsingletkttosel = idsingletkttosel
+                                item.TIT_id = titObj.TIT_id
+                                item.TIT_status_ID = titObj.TIT_status_ID
+                                item.TIT_status_DS = titObj.TIT_status_DS
+
+                                item.price = titObj.TIT_prz.toFixed(2);
+                                item.dp = titObj.TIT_prv.toFixed(2);
+
+                            }
+
+
+                            titObj.TIT_ds_plus=descrPlus;
+                            frsttkt = false;
+                            //htm_el_tkt += "</li>";
+                            //
+                            var $modalBiglRowTpl = $(trim(modalBiglRowTpl(item)));
+                            htm_el_tktNew += $modalBiglRowTpl[0].outerHTML;
+                        }
+
+                        
+                    }
+                    //htm_el_tkt += "</ul>";
+                    htm_el_tkt = htm_el_tktNew;
+
+                    if (countTitoli==0) {
+                        bok = false;
+                        if (titObj.TIT_ctsa == "I2-B" && titObj.TIT_id_man == "CY36") {
+
+                            visualBoxMsg("Per il posto selezionato è disponibile solo il <strong>VIP PACK - Meet & Greet</strong> <a id='CY36' href='manifestazione/D036/barbascura-x-meet-and-greet-estate-al-castello-2023'>clicca qui per acquistarlo</a>", t('INFO TARIFFE'), null, null, function () { }, '', true);
+
+                        } else if (tipologieAbbonamentoByOp.hasOwnProperty(op)) {
+                            visualBoxMsg("Per il posto selezionato è acquistabile un ABBONAMENTO.<br />Acquistalo  <a href='/abbonamenti/0F46/wanted-clan-2026'>clicca QUI </a>", t('INFO TARIFFE'), null, null, function () { }, '', true);                            
+
+                        
+                        } else {
+                            //alert("Non risulta alcun biglietto disponibile per la selezione effettuata.");
+                            alert(t('MSG_ERR_NO_TKTTYPE_SEL'));
+                        }
+
+                    }  else {
+                        htm_el_tkt += "<input type='hidden' id='bxtitpfixsel' name='bxtitpfixsel' value='" + id_posto + "' />";
+                        var title = t('MSG_SEL_TIT');
+                        //$('#eltktop').html(htm_el_tkt);
+
+                        if (trim(type_codix_tt) != "") {
+                            //$('#bx_tit').attr("title", "Seleziona il biglietto " + ds_ctr_cdpromopr_plus);
+                            title = t('MSG_SEL_TIT_FOR_CDPROMO') + " " + ds_ctr_cdpromopr_plus;
+                            
+                        }
+                        title += "<br><span class='descrizione-contesto-posto'>"+infoPostiObj.ds+"</span";
+                        //callback per rilasciare i posti in caso si chiuda il dialog
+                        var closeCallback = (function (id_p) {
+                            var innerval = id_p;
+                            return function () {
+                                /*
+                                if (jsonStringAutoA && Object.keys(jsonStringAutoA).length > 0) {
+                                    var OBJESITO = JSON.parse(jsonStringAutoA);
+                                    var posti = OBJESITO.posti;
+                                    for (var i in posti) {
+                                        var obj_posto = posti[i];
+                                        var xx = obj_posto.id_p;
+                                        jsCallSeatRelease(xx);
+                                    }
+                                } else {
+
+                                    jsCallSeatRelease(innerval);
+                                }
+                                */
+                                for (var key in AR_art) {
+                                    if (AR_art[key].TT_id <= 0) {
+                                        var id_posto = AR_art[key].TT_posto_id;
+                                            //
+                                        jsCallSeatRelease(id_posto);
+                                    }
+                                }
+
+                            }
+                        })(id_posto);
+                         
+                        if (countTitoli == 1 && !exist_tt_with_cdpromopr) {
+                            //in questo caso selezione automatica dell'unico titolo disponibile
+                            var $html = $(htm_el_tkt);
+                            setTimeout(function () {
+                                $('a.clslnkseltktop', $html).click();
+                            }, 1);
+                        } else {
+                            visualBoxMsg(htm_el_tkt, title, null, null, closeCallback, "", true);   
+                        }
+                    }
+                } else {
+                    bok = false;
+                    //alert("Ordine di posto non valido per la selezione effettuata.");
+                    alert(t('MSG_ERR_OP_KO_SEL'));
+                }
+                if (!bok) { jsCallSeatRelease(id_posto); }
+            }
+            /*
+                * blocco di un posto e successiva scelta di tipologia biglietto
+                * @param seatId
+            */
+            function jsCallSeatBlock(seatId) {
+
+                function OnBlockSuccess(jsonString) {
+                    mailticketUIHoldOn(false);
+                    var autoa = "0";
+                    var ctr = 1;
+                    var OBJESITO = JSON.parse(jsonString);
+                    if (OBJESITO) {
+                        var id_posto = OBJESITO.posti[0];
+                        var op = mapManager.getOpPosto(id_posto);
+
+                        mapManager.notifyStatusChange(id_posto, "10");
+
+                        art = {};
+                        art.TT_evemltk_id = idEveMailtick;
+                        art.TT_id = 0;
+                        art.TT_ds = "";
+                        art.TT_qnt = 1;
+                        art.TT_cd_promopr = "";
+                        art.TT_cd_cat = "";
+                        art.TT_posto_id = id_posto;
+                        art.TT_op = op;
+                        art.TT_posto_bsid = OBJESITO.bsid;
+                        art.TT_posto_ds = mapManager.getDsPosto(id_posto);
+
+                         
+
+                                if (typeof is_abil_posti_contigui === 'undefined') {
+                                    // variable is undefined
+                                } else if(is_abil_posti_contigui == true) {
+                                    var jsonData = {CheckCongiunti:is_abil_posti_contigui};                                    
+                                    art.TT_custom_information = JSON.stringify(jsonData);
+                                }
+
+                        AR_art[id_posto] = art;
+                        //inserire in dv_bx_pfix_selection e richiedere 'continua' a utente per poi proseguire come con selTktTypeAutoA
+                        setTimeout(function () {
+                            //refreshLocalCart();
+                            selTktTypeAutoA();
+                        }, 1);
+
+                        //
+                        //richiamo refresh stato posti
+                        mapManager.refreshStatus();
+                        //
+                    } else {
+                        if (man_gst_distanziam > 0) {
+                            //richiamo refresh stato posti
+                            mapManager.refreshStatus();
+                            alert(t("TX_PST_NO_SELEZIONABILE"));
+                        }
+                    }
+                }
+                function OnBlockFailure(error) {
+                    mailticketUIHoldOn(false);
+                    alert("OnBlockFailure: " + error);
+                }
+
+                mailticketUIHoldOn(true);
+                PageMethods.bloccoPosto(idMan, seatId, idEv, OnBlockSuccess, OnBlockFailure);
+            }
+
+            this.jsCallSeatRelease = function (seatId) {
+                jsCallSeatRelease(seatId);
+            }
+
+            /**
+                * rilascio di un posto e conseguente rimozione del biglietto dal cart locale
+                * @param seatId
+                */
+            function jsCallSeatRelease(seatId) {
+                function OnReleaseSuccess(jsonString) {
+                    totalToRelease--;
+                    
+                    var OBJESITO = JSON.parse(jsonString);
+                    if (OBJESITO) {
+                        var id_posto = OBJESITO.posti[0];
+                        delete (AR_art[id_posto]);
+                        refreshLocalCart();
+                        mapManager.notifyStatusChange(id_posto, "0");
+                    }
+                    if (totalToRelease <= 0) {
+                        mailticketUIHoldOn(false);
+                        //richiamo refresh stato posti
+                        mapManager.refreshStatus();
+                    }
+                }
+                function OnReleaseFailure(error) {
+                    totalToRelease--;                    
+                    if (totalToRelease <= 0) {
+                        mailticketUIHoldOn(false);
+                        //richiamo refresh stato posti
+                        mapManager.refreshStatus();
+                    }
+                    //alert("OnReleaseFailure: " + error);
+                    alert(t('MSG_ERR_KO_RELEASE_P') + " " + error);
+
+                }
+                mailticketUIHoldOn(true);
+                var totalToRelease = 1;
+                if (man_gst_distanziamType == "2" || man_gst_distanziamType == "3") {
+                    totalToRelease = Object.keys(AR_art).length;
+                    for (var i in AR_art) {
+                        PageMethods.rilascioPosto(idMan, i, idEv, OnReleaseSuccess, OnReleaseFailure);
+                    }
+                } else {
+                    PageMethods.rilascioPosto(idMan, seatId, idEv, OnReleaseSuccess, OnReleaseFailure);
+                }
+                
+            }
+
+            ////
+            function jsCallSeatAutoBlock(ordinePosto, idSettore, numeroPosti) {
+                function OnAutoBlockSuccess(jsonString) {
+                    mailticketUIHoldOn(false);
+                    var OBJESITO = JSON.parse(jsonString);
+                    if (OBJESITO) {
+                        var posti = OBJESITO.posti;
+                        for (var i in posti) {
+                            var obj_posto = posti[i];
+                            //mapManager.notifyStatusChange(obj_posto.id_p, "10"); //questa non serve?!?!....
+                            var ds_p_autoa = mapManager.getDsPostoAutoA(obj_posto.id_settore);
+                            //
+                            art = {};
+                            art.TT_evemltk_id = idEveMailtick;
+                            art.TT_id = 0;
+                            art.TT_ds = "";
+                            art.TT_qnt = 1;
+                            art.TT_cd_promopr = "";
+                            art.TT_cd_cat = "";
+                            art.TT_posto_id = obj_posto.id_p;
+                            art.TT_op = ordinePosto;
+                            art.TT_posto_bsid = OBJESITO.bsid;
+                            art.TT_posto_ds = ds_p_autoa;
+
+                            AR_art[obj_posto.id_p] = art;
+                            //
+                        }
+                        setTimeout(function () {
+                            selTktTypeAutoA();
+                        }, 200);
+                
+                    }
+                }
+                function OnAutoBlockFailure(error) {
+                    mailticketUIHoldOn(false);
+                    alert("OnAutoBlockFailure: " + error);
+                }
+
+                mailticketUIHoldOn(true);
+                PageMethods.postiAutoBlocco(idMan, idEv, ordinePosto, idSettore, numeroPosti, OnAutoBlockSuccess, OnAutoBlockFailure);
+            }
+            /////
+            
+            /**
+                * funzione richiamata sul click di un posto nella mappa.
+                * TODO: creare meccanismo di lock delle operazioni sulla mappa per evitare azioni multiple
+                * fino al completamento dell'azione
+                * TODO: in caso di stato 10, al momento non c'è nessuna azione.
+                * (posti in stato 10 possono essere posti occupati dalla pagina corrente oppure già nel carrello)
+                * @param single_site_id
+                */
+            function mapSeatClick(single_site_id) {
+                if (tipologieTitolo) {
+                    //
+                    //qua devo saper se è congiunto o meno e gestire nuovo stato 22 e metterlo cliccabile come "0"
+                    //
+                    if (mapManager.getStatoPosto(single_site_id) == "0") {
+                        jsCallSeatBlock(single_site_id);
+                    } else if (mapManager.getStatoPosto(single_site_id) == "10") {
+                        
+                    } else if (mapManager.getStatoPosto(single_site_id) == "22") { //stato di posto contiguo "appartenente" a me
+                        if (is_abil_posti_contigui) { //es. se è congiunto
+                            jsCallSeatBlock(single_site_id);
+                        }
+                    }
+                    //                  
+                } else {
+                    jsCallSeatRelease(single_site_id);
+                    //alert("Non risulta alcun biglietto configurato per la selezione effettuata.");
+                    alert(t('MSG_ERR_KO_SEL_TIT_FOR_PFIX_SEL'));
+                }
+            }
+            function mapGroupClick(key_g){
+                alert("Click On Group " + key_g);
+            }
+            /**
+                * funzione richiamata da click su settore mappa
+                * @param id_entity
+                * @param detail_level
+                */
+            function mapSectorClick(id_entity, detail_level) {        
+                $('#lnkgotoallmap').show();
+            }
+            /**
+                * * funzione richiamata da click su settore autoassegnazione mappa
+                * @param id_entity
+                * @param op
+                */
+            function mapSectorAutoAClick(id_entity, op) {
+                //Assegno ai bottoni add/remove l'ID settore da caricare (se passato alla funzione)
+                if (id_entity) {
+                    $("#biglietti_panel_container").find(".addQta").attr("data-settore", id_entity);
+                    $("#biglietti_panel_container").find(".removeQta").attr("data-settore", id_entity);
+                }
+
+                //i biglietti in settori autoA vengono gestiti con click su biglietto e this.assegnazioneAutomatica
+                var $panelBiglietti = $('#biglietti_panel_container');
+                var panelBigliettiHtml = $panelBiglietti.html();
+                $panelBiglietti.html('');                
+
+                var $newBigliettiSelection = $("<div><section class='section-artist-content'>" + panelBigliettiHtml + "</section><div>");
+                var n = 0;
+                for (var i in tipologieTitolo) {
+                    var tit_op = tipologieTitolo[i].TIT_op;
+                    var tit_id = tipologieTitolo[i].TIT_id;
+                    if (op != tit_op) {
+                        $('div#tbigl_' + tit_id, $newBigliettiSelection).hide();
+                    } else {
+                        $('div#tbigl_' + tit_id, $newBigliettiSelection).show();
+                        n++;
+                    }                   
+                }
+                if (n > 0) {
+                    var calcW = $("#pianta_container div.container").width();
+                    if (!calcW) calcW = "80%";
+                    var dialogAction = $("<button type='button' class='btn btn-default'>" + t('LABEL_PROCEDI') + "</button>").click(
+                        function (e) {
+                            $('#bx_dialog').modal('hide');
+                        }
+                    );
+                    visualBoxMsg($newBigliettiSelection.html(), t('TITLE_MODAL_SELEZIONE_AUTOA'), calcW, "", function () {
+                        $('#biglietti_panel_container').html(panelBigliettiHtml);
+                    }, dialogAction, true);
+                    refreshLocalCart();
+                } else {
+                    $('#biglietti_panel_container').html(panelBigliettiHtml);
+                    visualBoxMsg(t('BIGL_MSG_NON_DISP'), "", "", "");
+                }
+            }
+
+            function redrawMap(id_entity, detail_level) {
+                //NB: verificare se rimuovere i posti/tkt aggiunti in locale quando si ritorna ad anteprima d'insieme!!!
+                if (id_entity <= 0) {
+                    $('#lnkgotoallmap').hide();
+                } else {
+                     $('#lnkgotoallmap').show();
+                }
+                mapManager.redrawMap(id_entity, detail_level);
+            }
+
+            this.redrawMap = function (id_entity, detail_level) {
+                redrawMap(id_entity, detail_level);
+            }
+            /**
+             * 
+             **/
+            function mapStatusUpdatedPosti() {
+                signPostiInCart(AR_tktpfix_incart);
+
+                //dopo che i posti sono stati caricati, nascondo la pianta se non ci sono posti per i titoli configurati
+                var ordiniPosto = mapManager.ordiniPostoPresenti();
+                var piantaUtilizzabile = false;
+                if (tipologieTitolo) {
+                    for (var i in tipologieTitolo) {
+                        var op = tipologieTitolo[i].TIT_op;
+                        if (ordiniPosto.indexOf(op) >= 0) {
+                            piantaUtilizzabile = true;
+                            break;
+                        }
+                    }
+                }
+
+
+                if (!piantaUtilizzabile) {
+                    $('#pianta_container').hide();
+                    try {
+                        processScrollToIds();
+                    } catch (ex){ }
+                }
+
+                //disabilito settori autoa senza biglietti
+                var ordiniPostoAutoA = mapManager.getOrdiniPostoSettoriAutoA();                
+                for (var i in ordiniPostoAutoA) {
+                    var ordinePostoUtilizzabile = false;
+                    var opAutoA = ordiniPostoAutoA[i];
+                    for (var i in tipologieTitolo) {
+                        var op = tipologieTitolo[i].TIT_op;
+                        if (op == opAutoA) {
+                            ordinePostoUtilizzabile = true;
+                            break;
+                        }
+                    }
+                    if (!ordinePostoUtilizzabile) {
+                        mapManager.disabilitaSettoriAutoA(opAutoA);
+                    }
+                }
+            }
+            /**
+             * differenzia lo stato dei posti che sono attualmente nel carrello dell'utente (per differenziarli da quelli semplicemente bloccati)
+             * @param TktPostiInCartObj
+             */
+            function signPostiInCart(TktPostiInCartObj) {
+                if(TktPostiInCartObj){
+                    for (var i in TktPostiInCartObj) {
+                        var tpInCartObj = TktPostiInCartObj[i];
+                        if (tpInCartObj.ROWORD_posto_id != "" & tpInCartObj.ROWORD_posto_id > 0 & tpInCartObj.ROWORD_eve_idmltk_ass==idEveMailtick) {
+                            mapManager.notifyStatusChange(tpInCartObj.ROWORD_posto_id, "11");
+                        }
+                    }
+                }
+            }
+
+            this.testZoomIn=function() {
+                mapManager.zoomIn(1.5);
+            }
+            this.testZoomOut=function() {
+                mapManager.zoomOut(1.5);
+            }
+            this.testAutoFit=function() {
+                mapManager.autoFit();
+            }
+
+            this.AddToCartPfix = function () {
+                AddToCartPfix();
+            }
+            function AddToCartPfix() {
+                function OnSuccessAddToCart(response) {
+                    var gotopg = "";
+                    var msg = "";
+                    if (trim(response.WS_esito) == "ok") {
+
+                        if (typeof GoogleTagManager != 'undefined') {
+                            const gtm = new GoogleTagManager();
+                            gtm.addToCart(AR_art);
+
+                            gtm.push();
+                        }
+
+                        AR_art = {};
+                        refreshLocalCart();
+                        //
+                        gotopg = "checkout_1";
+                        msg = trim(response.WS_msg);
+                        if (trim(response.WS_goto) != "") {
+                            gotopg = trim(response.WS_goto);
+                        }
+
+
+                    } else {
+                        mailticketUIHoldOn(false);
+                        //AR_art = {};
+                        refreshLocalCart();
+                        //alert(trim(response.WS_msg));
+                        visualBoxMsg(trim(response.WS_msg), "", "", "");
+                    }
+                    function proceed() {
+                        if (trim(gotopg) != "") { $(window.location).attr('href', gotopg); }
+                    }
+                    var dialogAction = $("<button type='button' class='btn btn-default'>" + t('LABEL_PROCEDI') + "</button>").click(
+                        function (e) {
+                            $('#bx_dialog').modal('hide');
+                        }
+                    );
+
+                    if (msg != "") {
+                        visualBoxMsg(msg, "", "", "", function () { proceed(); }, dialogAction, true);
+                    } else {
+                        proceed();
+                    }
+                    
+                }
+                function OnFailureAddToCart(msg, error) {
+                    mailticketUIHoldOn(false);
+                    //alert("error ADD to cart:" + msg);
+                    visualBoxMsg(t('MSG_ERR_ADD_CART_KO') + " " + msg, "", "", "");                    
+                }
+
+                var AR_art_ajx = new Array();
+                var tipo = "bigl"; //??....
+                var bok = true;        
+                if (Object.keys(AR_art).length > 0) {
+                    mailticketUIHoldOn(true);
+                    //
+                    //TODO: in AR_art verificare che tutti i codici promo siano stati inseriti
+
+                    var ctr = 0;
+                    for (var key in AR_art) { AR_art_ajx[ctr] = AR_art[key]; ctr += 1; }
+                    //
+                    checkCartCaptcha(function () {
+                        
+                        ajpage = "ws_cms/WsCms.asmx/WSmltk_addTit";
+                        $.ajax({
+                            type: "POST",
+                            contentType: "application/json; charset=utf-8",
+                            url: ajpage,
+                            dataType: "json",
+                            processData: false,
+                            data: "{'tp': '" + tipo + "', articoli: " + JSON.stringify(AR_art_ajx) + "}",
+                            beforeSend: function () {
+                                //
+                            },
+                            complete: function () {
+                                //
+                            },
+                            success: function (data) {
+                                OnSuccessAddToCart(data.d);
+                            },
+                            error: function (msg, error, errorThrown) {
+                                OnFailureAddToCart(msg,error);
+                            }
+                        });
+                    });
+
+                } else {
+                    //alert("Occorre selezionare almeno un posto per poter aggiungere al carrello...");BigliettiPianta.jsCallSeatRelease
+                    visualBoxMsg(t('MSG_ERR_NO_PFIX_TO_ADD_CART'),"","","");
+                    
+                }
+            }
+
+        }
+    })();
+
+    $(document).ready(function () {
+
+        $('#pfix_cart_container').on('showed', function (ev) {
+            if (($('#dv_bx_pfixtit_now').is(":visible"))) {
+                $('#toggle_dv_bx_pfixtit_now').removeClass('fa-chevron-up');
+                $('#toggle_dv_bx_pfixtit_now').addClass('fa-chevron-down');
+            } else {
+                $('#toggle_dv_bx_pfixtit_now').removeClass('fa-chevron-down');
+                $('#toggle_dv_bx_pfixtit_now').addClass('fa-chevron-up');
+            }
+        })
+
+        $('#toggle_dv_bx_pfixtit_now').click(function () {
+            var act = !($('#dv_bx_pfixtit_now').is(":visible"));
+            if (act) {
+                $('#dv_bx_pfixtit_now').show();
+                $(this).addClass('fa-chevron-down');
+                $(this).removeClass('fa-chevron-up');
+
+            } else {
+                $('#dv_bx_pfixtit_now').hide();
+                $(this).addClass('fa-chevron-up');
+                $(this).removeClass('fa-chevron-down');
+            }
+            
+            
+        });
+    });
+
+</script>
+
+
+<script type="text/template" id="single_ticket_template">
+<div>
+<a id="{{item.idsingletkttosel  }}" class="clslnkseltktop" onclick="BigliettiPianta.procediDopoSelezioneTitolo({{item.TIT_id  }},'{{item.id_posto  }}','{{item.bsid  }}','{{item.type_codix_tt  }}','{{item.autoa  }}');">
+    <div class="single-slot row">
+        <div class="col-md-8">
+            <div class="row flex-column">
+                <div class="col-12 txt">
+                    <p class="title_singbigl"><strong>{{item.title  }}</strong></p>
+                    <p class="subtitle_singbigl">{{item.subtitle  }}</p>
+                </div>
+            </div>
+        </div>
+            <div class="price_singbigl col-md-4">
+                <p>€ {{item.price  }} + {{item.dp  }}</p>
+            </div>
+        </div>           
+</a>
+</div>
+</script>
+
+<script type="text/template" id="single_ticket_template_noaction">
+<div>
+<a id="{{item.idsingletkttosel }}" class="clslnkseltktop" onclick="javascript:void(0)">
+    <div class="single-slot row">
+        <div class="col-md-8">
+            <div class="row flex-column">
+                <div class="col-12 txt">
+                    <p class="title_singbigl"><strong>{{item.title  }}</strong></p>
+                    <p class="subtitle_singbigl">{{item.subtitle  }}</p>
+                </div>
+            </div>
+        </div>
+            <div class="price_singbigl col-md-4">
+                <p>€ {{item.price  }} + {{item.dp  }}</p>
+                <p>{{item.TIT_status_DS  }}</p>
+            </div>
+        </div>           
+</a>
+</div>
+</script>
+
+<script type="text/template" id="single_ticket_template_promo">
+<div>
+   <div class="single-slot row">
+        <div class="col-md-8">
+            <div class="row flex-column">
+                <div class="col-12 txt">
+                    <p class="title_singbigl"><strong>{{item.title  }}</strong></p>
+                    <p class="subtitle_singbigl">{{item.subtitle  }}</p>
+                </div>
+                <div class="codepromo_singbigl col-12 txt">
+                    <p>
+                        <input type="text" placeholder="Inserisci codice promo" class='iptcdprm' name='pfx_cd{{item.type_codix_tt  }}_{{item.id_posto  }}_{{item.TIT_id  }}' id='pfx_cd{{item.type_codix_tt  }}_{{item.id_posto  }}_{{item.TIT_id  }}' />
+                        <a id="{{item.idsingletkttosel_promo  }}"  onclick="BigliettiPianta.procediDopoSelezioneTitolo({{item.TIT_id  }},'{{item.id_posto  }}','{{item.bsid  }}','{{item.type_codix_tt  }}','{{item.autoa  }}');" class="btn btn-rw btn btn-rw btn-primary lnkvrfycdprm">OK</a>
+
+                    </p>
+                    <div class="codepromores_singbigl"></div>
+                </div>
+            </div>
+        </div>
+            <div class="price_singbigl col-md-4">
+                <p class="price_promo_hide_{{item.id_posto  }}">{{item.price  }} {{item.dp  }}</p>
+            </div>
+        </div>      
+
+</div>
+</script>
+
+
+<script type="text/template" id="pfix_ticketcart_template">
+	<div class="artist-event-item single-ticket tkpfxsel" id="{{item.boxid}}">
+        <div class="row">
+            <div class="artist-event-item-info col-sm-9">
+	            <h3>{{item.titolo }}</h3>
+                <div>{{item.descrizione_aggiuntiva }}</div>
+            </div>
+            <div class="ticket-cart-item-price col-sm-3">
+	            <span><strong>€ {{item.prezzo  }}</strong><small>+ € {{item.prevendita }} d.p.</small></span>
+	            <a onclick="BigliettiPianta.jsCallSeatRelease('{{item.posto_id}}')" ><i class="fas fa-times"></i></a>
+            </div>
+        </div>
+    </div>
+</script>
+<div id="biglietti_container" style="display:none">
+	
+    <section class="section-artist-content single-ticket">
+	    <div class="container">
+		    <div class="row">
+			    <div class="col-sm-12 col-md-12">
+				    <div class="col-md-12">
+					    <h2 class="box-title border-orange mb-20">Biglietti</h2>
+                        
+					    <div id="biglietti_panel_container">
+		<div class="panel-biglietti">
+						    <div class="row">
+			                   
+						    </div>
+					    </div>
+	</div>
+				    </div>
+					
+			    </div>
+		    </div>
+	    </div>
+    </section>
+
+</div>
+
+
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiMan" id="ContentPlaceHolder1_ctl01_sisEventiMan" value="0F46" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiEv" id="ContentPlaceHolder1_ctl01_sisEventiEv" value="213" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiIdMacroarea" id="ContentPlaceHolder1_ctl01_sisEventiIdMacroarea" value="514" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiSettoriMacroarea" id="ContentPlaceHolder1_ctl01_sisEventiSettoriMacroarea" value="{&quot;g_8070&quot;:{&quot;id&quot;:&quot;8070&quot;,&quot;ds&quot;:&quot;Planimetria&quot;,&quot;x&quot;:&quot;0.00&quot;,&quot;y&quot;:&quot;0.00&quot;,&quot;rotazione&quot;:&quot;0&quot;},&quot;g_8071&quot;:{&quot;id&quot;:&quot;8071&quot;,&quot;ds&quot;:&quot;Platea&quot;,&quot;x&quot;:&quot;0.00&quot;,&quot;y&quot;:&quot;0.00&quot;,&quot;rotazione&quot;:&quot;0&quot;},&quot;s_4778&quot;:{&quot;g&quot;:&quot;8070&quot;,&quot;id&quot;:&quot;4778&quot;,&quot;ds&quot;:&quot;Planimetria&quot;,&quot;x&quot;:0,&quot;y&quot;:0,&quot;c&quot;:&quot;#01953f&quot;,&quot;posti&quot;:&quot;0&quot;,&quot;ordine_posto&quot;:null,&quot;ordini_posto&quot;:null,&quot;w&quot;:1,&quot;h&quot;:1,&quot;autoa&quot;:&quot;0&quot;},&quot;s_4779&quot;:{&quot;g&quot;:&quot;8071&quot;,&quot;id&quot;:&quot;4779&quot;,&quot;ds&quot;:&quot;1&quot;,&quot;x&quot;:5,&quot;y&quot;:12,&quot;c&quot;:&quot;#01953f&quot;,&quot;posti&quot;:&quot;97&quot;,&quot;ordine_posto&quot;:&quot;PT&quot;,&quot;ordini_posto&quot;:&quot;PT&quot;,&quot;w&quot;:8,&quot;h&quot;:20.5,&quot;autoa&quot;:&quot;0&quot;}}" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiMinLivDett" id="ContentPlaceHolder1_ctl01_sisEventiMinLivDett" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiRequiredLivDett" id="ContentPlaceHolder1_ctl01_sisEventiRequiredLivDett" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiRequiredIdDett" id="ContentPlaceHolder1_ctl01_sisEventiRequiredIdDett" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiTipologieTitolo" id="ContentPlaceHolder1_ctl01_sisEventiTipologieTitolo" value="[{&quot;TIT_eve_id_ass&quot;:56070,&quot;TIT_id_man&quot;:&quot;0F46&quot;,&quot;TIT_ds_man&quot;:&quot;WANTED-CLAN-2026&quot;,&quot;TIT_id&quot;:85352,&quot;TIT_ctsa&quot;:&quot;I2-B&quot;,&quot;TIT_nome&quot;:&quot;INTERO&quot;,&quot;TIT_nome_ING&quot;:&quot;&quot;,&quot;TIT_nome_FRA&quot;:&quot;&quot;,&quot;TIT_nome_SPA&quot;:&quot;&quot;,&quot;TIT_prz&quot;:&quot;6,50&quot;,&quot;TIT_prv&quot;:&quot;1,00&quot;,&quot;TIT_validita_ds&quot;:&quot;&quot;,&quot;TIT_tipo&quot;:&quot;B&quot;,&quot;TIT_op&quot;:&quot;PT&quot;,&quot;TIT_ds_plus&quot;:&quot;&quot;,&quot;TIT_ds_plus_ING&quot;:&quot;&quot;,&quot;TIT_ds_plus_FRA&quot;:&quot;&quot;,&quot;TIT_ds_plus_SPA&quot;:&quot;&quot;,&quot;TIT_ds_tipo&quot;:&quot;&quot;,&quot;TIT_riservato&quot;:0,&quot;TIT_cd_cat&quot;:0,&quot;TIT_cd_promopr&quot;:0,&quot;TIT_crnt_id&quot;:0,&quot;TIT_ordinam&quot;:&quot;1&quot;,&quot;TIT_img&quot;:&quot;&quot;,&quot;TIT_cart_min&quot;:0,&quot;TIT_cart_max&quot;:0,&quot;TIT_vendita_non_iniziata&quot;:0,&quot;TIT_vendita_conclusa&quot;:0,&quot;TIT_vendita_sospesa&quot;:0,&quot;TIT_disp_esaurita&quot;:0,&quot;TIT_disp_in_esaurim&quot;:0,&quot;TIT_status_ID&quot;:0,&quot;TIT_status_DS&quot;:&quot;&quot;,&quot;TIT_status_DS_detail&quot;:&quot;&quot;,&quot;TIT_with_pianta&quot;:1,&quot;TIT_eve_id_fisc_ass&quot;:0,&quot;TIT_qnt_in_crnt_dinamico&quot;:0,&quot;TIT_is_tt_nominativo&quot;:0,&quot;TIT_is_vendita_a_fascie_orarie&quot;:0,&quot;TIT_infoposto&quot;:&quot;&quot;,&quot;TIT_pubblicato&quot;:true,&quot;isWithCodicePromo&quot;:false,&quot;isWithPrezzoNascosto&quot;:false},{&quot;TIT_eve_id_ass&quot;:56070,&quot;TIT_id_man&quot;:&quot;0F46&quot;,&quot;TIT_ds_man&quot;:&quot;WANTED-CLAN-2026&quot;,&quot;TIT_id&quot;:85353,&quot;TIT_ctsa&quot;:&quot;R7-B&quot;,&quot;TIT_nome&quot;:&quot;RIDOTTO&quot;,&quot;TIT_nome_ING&quot;:&quot;&quot;,&quot;TIT_nome_FRA&quot;:&quot;&quot;,&quot;TIT_nome_SPA&quot;:&quot;&quot;,&quot;TIT_prz&quot;:&quot;5,50&quot;,&quot;TIT_prv&quot;:&quot;1,00&quot;,&quot;TIT_validita_ds&quot;:&quot;&quot;,&quot;TIT_tipo&quot;:&quot;B&quot;,&quot;TIT_op&quot;:&quot;PT&quot;,&quot;TIT_ds_plus&quot;:&quot;\u003cspan style=\&quot;color: #ff6600;\&quot;\u003eRiservato a Under26, Over65, community AMP, tesserati Spazio Tertulliano e alle associate di \&quot;Women in Film Television Media Italia\&quot;\u003c/span\u003e&quot;,&quot;TIT_ds_plus_ING&quot;:&quot;&quot;,&quot;TIT_ds_plus_FRA&quot;:&quot;&quot;,&quot;TIT_ds_plus_SPA&quot;:&quot;&quot;,&quot;TIT_ds_tipo&quot;:&quot;&quot;,&quot;TIT_riservato&quot;:0,&quot;TIT_cd_cat&quot;:0,&quot;TIT_cd_promopr&quot;:0,&quot;TIT_crnt_id&quot;:0,&quot;TIT_ordinam&quot;:&quot;1&quot;,&quot;TIT_img&quot;:&quot;&quot;,&quot;TIT_cart_min&quot;:0,&quot;TIT_cart_max&quot;:0,&quot;TIT_vendita_non_iniziata&quot;:0,&quot;TIT_vendita_conclusa&quot;:0,&quot;TIT_vendita_sospesa&quot;:0,&quot;TIT_disp_esaurita&quot;:0,&quot;TIT_disp_in_esaurim&quot;:0,&quot;TIT_status_ID&quot;:0,&quot;TIT_status_DS&quot;:&quot;&quot;,&quot;TIT_status_DS_detail&quot;:&quot;&quot;,&quot;TIT_with_pianta&quot;:1,&quot;TIT_eve_id_fisc_ass&quot;:0,&quot;TIT_qnt_in_crnt_dinamico&quot;:0,&quot;TIT_is_tt_nominativo&quot;:0,&quot;TIT_is_vendita_a_fascie_orarie&quot;:0,&quot;TIT_infoposto&quot;:&quot;&quot;,&quot;TIT_pubblicato&quot;:true,&quot;isWithCodicePromo&quot;:false,&quot;isWithPrezzoNascosto&quot;:false}]" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiTipologieAbbonamento" id="ContentPlaceHolder1_ctl01_sisEventiTipologieAbbonamento" value="{}" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiIdEveMailtick" id="ContentPlaceHolder1_ctl01_sisEventiIdEveMailtick" value="56070" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiTktPostiInCart" id="ContentPlaceHolder1_ctl01_sisEventiTktPostiInCart" value="[]" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiManGstDistanziam" id="ContentPlaceHolder1_ctl01_sisEventiManGstDistanziam" value="0" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiManGstDistanziamType" id="ContentPlaceHolder1_ctl01_sisEventiManGstDistanziamType" value="0" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventimManCustomOption" id="ContentPlaceHolder1_ctl01_sisEventimManCustomOption" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiInfoPosto" id="ContentPlaceHolder1_ctl01_sisEventiInfoPosto" value="true,true,true" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$sisEventiFasceOrarie" id="ContentPlaceHolder1_ctl01_sisEventiFasceOrarie" value="0" />
+
+
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$MAN_LBL_NESSUN_POSTO" id="ContentPlaceHolder1_ctl01_MAN_LBL_NESSUN_POSTO" value="Nessun posto disponibile" />
+<input type="hidden" name="ctl00$ContentPlaceHolder1$ctl01$MAN_LBL_POSTI_DISPONIBILI" id="ContentPlaceHolder1_ctl01_MAN_LBL_POSTI_DISPONIBILI" value="posti disponibili" />
+
+<div id="fasce_container" style="display:none">
+	
+    <section class="section-artist-content single-ticket">
+        <div class="container">
+	        <div class="row">
+		        <div class="col-sm-12 col-md-12">
+			        <div class="col-md-12">
+				        <h2 class="box-title border-orange mb-20">Fasce orarie</h2>
+                        <div>
+		
+                            <div id="panel-fasce">
+                                <div id="panel-fasce-inner">
+                                    
+                                </div>
+                            </div>
+                        
+	</div>
+
+			        </div>
+		        </div>
+	        </div>
+        </div>
+    </section>
+
+</div>
+
+<section style="display:none" id="pianta_container" class="section-artist-content single-ticket">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-12">
+				
+				<div class="col-md-12">
+					
+					<div class="artist-event-item single-ticket">
+						<div class="row">
+
+                            <div class="artist-event-item single-ticket">
+                                <div class="row">
+                                    <fieldset>
+                                        <legend style="font-size: 1.08em">Legenda</legend>
+                                        <br />
+                                             <br />
+                                            <label for="fname"><img src="../imagesn/leg5.png" style="width:2%" /> Posto non disponibile</label> <br />
+                                             <br />
+                                                                                     
+                                    </fieldset>
+                                </div>
+	                            <div class="row">
+                                    <div id="dv_bx_pfix_selection"></div>
+                                    <div id="map-controls">                                    
+                                        <a onclick="BigliettiPianta.testZoomOut();" ><i class="fas fa-minus"></i></a>
+                                        <a onclick="BigliettiPianta.testAutoFit();" ><i class="fas fa-expand"></i></a>
+                                        <a onclick="BigliettiPianta.testZoomIn();" ><i class="fas fa-plus"></i></a>
+                                        <a id='lnkgotoallmap' onClick="BigliettiPianta.redrawMap('0','')" style="display: none"><i class="fas fa-home"></i></a>
+                                    </div>
+
+                                    
+
+                                    <div id="pianta_drawing" style="width:100%; height:600px"></div>
+	                            </div>
+                            </div>  
+						</div>
+					</div>
+				</div>
+					
+			</div>
+		</div>
+	</div>
+</section>      
+<section id="pfix_cart_container" class="section-artist-content single-ticket">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-12">
+				
+				<div class="col-md-12">
+					
+					<div class="artist-event-item single-ticket">
+						<div class="row">       
+                            <h2 class="box-title border-orange mb-20">I tuoi biglietti <i id="toggle_dv_bx_pfixtit_now" class="fa" aria-hidden="true"></i></h2>
+                            <div id="dv_bx_pfixtit_now" class="dv_visualelttpfixsel"></div>    
+                            
+                            <div class="artist-event-item single-ticket" id="pfix_cart_summary">
+	                            <div class="row">
+                                            
+		                            <div class="artist-event-item-info col-sm-9">
+			                            <ul class="row">
+				                            <li class="col-sm-6"><span class="title">Quantità </span><span id="bigl_lbl_qnt_tot">0</span>
+				                            </li>
+				                            <li class="col-sm-6"><span class="title">Totale € </span><span id="bigl_lbl_prz_tot">0,00</span>
+				                            </li>
+			                            </ul>
+		                            </div>
+		                            <div class="artist-event-item-price col-sm-3">
+			                            <a onclick="BigliettiPianta.AddToCartPfix();" class="mt-20">Aggiungi al carrello</a>
+		                            </div>
+	                            </div>
+                            </div>  
+						</div>
+					</div>
+				</div>
+					
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+
+
+    
+        
+    
+    
+
+
+    
+
+    <section class="section-page-content" id="event-status-message"></section>
+    
+    
+    <!-- section info-->
+    <section class="section-event-single-content" id="page_more_info">
+        <div class="container">
+            <div class="row">
+                <div id="primary" class="col-sm-12 col-md-12">
+                    <div class="event-info">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="event-info-about">
+                                    <h2 class="box-title border-orange mb-20">Info Evento</h2>
+                                    <div class="box-title-link" style="padding-top: 0px; padding-bottom: 15px;">
+                                        
+                                    </div>
+                                    
+                                    <p>di Marcel Barelli</p>
+
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h2 class="box-title border-orange mb-20">INFO LOCATION</h2>
+
+                                
+<div class="col-md-12">            <div  style=" padding-top: 0px;  padding-bottom: 15px;">
+                <a id="ContentPlaceHolder1_ctl00_LinkEventiLocation" class="linkEventsAndDate fasiconlink" title="Spazio Tertulliano - Tutti gli eventi " href="/location/0131450661311/spazio-tertulliano">TUTTI GLI EVENTI @Spazio Tertulliano - Milano</a>
+            </div>
+    <div class="event-info-img">
+        <div id="slider" class="flexslider">
+            <ul class="slides">
+                <li>
+                    <img id="ContentPlaceHolder1_ctl00_imgLocation" class="infoLocation" src="//boxfiles.mailticket.it//files/location/2024/11/spazio-tertulliano-milano.jpg" />
+                </li>
+            </ul>
+
+        </div>
+        <div class="artist-details-info">            
+
+            <div class="infoLocationTitle">
+                <span id="ContentPlaceHolder1_ctl00_Name_Location">Spazio Tertulliano</span>
+            </div>
+            <div class="infoLocation">
+                <a id="ContentPlaceHolder1_ctl00_Link_Location" class="fasiconlinkMaps" target="blank" href="https://www.spaziotertulliano.it/">www.spaziotertulliano.it</a>
+            </div>
+            <div class="infoLocation">
+                <a id="ContentPlaceHolder1_ctl00_UrlMaps_Location" class="location-address"><span id='indirizzoEvento'>Via Tertulliano, 68, 20137, Milano (MI)</span></a>
+            </div>
+
+            <div class="infoLocation">
+                <iframe class="_iub_cs_activate" width="100%" height="400" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="//cdn.iubenda.com/cookie_solution/empty.html" suppressedsrc="https://maps.google.com/maps?width=100%25&amp;height=400&amp;hl=en&amp;q=Via+Tertulliano%2c+68%2c+20137%2c+Milano+(MI)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed" style="border: solid 1px #797575;"></iframe>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" name="ctl00$ContentPlaceHolder1$codprg" id="codprg" />
+    </section>
+
+    <div class="mt50 hidden-xs"></div>
+    
+    <link href="css/mltk_stili_plus.css" rel="stylesheet" />
+
+    <script src="js/mltk_eve.js?v=3.0"></script>
+    <script src="https://cdn.seats.io/chart.js"></script>
+    <input type="hidden" name="verjx" id="verjx" value="false" />
+
+
+    <link href="css/mltk_stili_dett.css?v=2.6" rel="stylesheet" />
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('button.lnkcdpromoinfolbl').css('display', 'none');
+
+            if (window.location.hash.length > 0) {
+                id = window.location.hash + "container";
+                if ($(id).length > 0) {
+
+                    var targetOffset = $(id).offset().top - 130;
+                    if (id != undefined && id != '') {
+                        $('html, body').animate({
+                            scrollTop: targetOffset
+                        }, 500, 'linear');
+                    }
+                }
+            }
+        });
+    </script>
+
+
+
+        <!-- Begin Footer -->
+        
+<!-- INIZIO FOOTER -->
+<footer id="colophon" class="site-footer">
+    <div class="top-footer">
+        <div class="container mobile-padding">
+            <div class="row">
+                <div class="col-sm-8 col-md-8">
+                    <a href="#">
+                        <img src="imagesn/mailticket_logo_white.png" alt="logo"></a>
+                    <div class="footer_payoff">
+                        La vera alternativa alle solite prevendite online
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <p>&copy; Copyright © 2025 Mailticket srl </p>
+                    <p style="margin:0px;font-size:11px;">P.iva IT12609310961 • Capitale sociale 100.000€ • REA: MI - 2672356</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="main-footer">
+        <div class="container mobile-padding">
+            <div class="row">
+                <div class="footer-1 col-sm-9 col-md-9">
+                    <div class="about clearfix">
+                        <h3>
+                            AZIENDA</h3>
+                        <ul>
+                            <li>
+                                <a id="Footer_ID_def_chi_siamo" href="/info/chi-siamo">CHI SIAMO</a></li>
+                            <li>
+                                <a id="Footer_ID_def_condizioni_di_acquisto" href="/info/condizioni-di-acquisto">CONDIZIONI GENERALI D'ACQUISTO</a></li>
+                            <li>
+                                <a id="Footer_ID_def_privacy" href="/info/privacy">PRIVACY</a>
+                            </li>
+                            <li>
+                                <a href="https://www.iubenda.com/privacy-policy/33091255/cookie-policy" id="Footer_ID_link_cookie_policy" class="iubenda-nostyle no-brand iubenda-noiframe iubenda-embed iubenda-noiframe " title="Cookie Policy ">COOKIE POLICY</a><script type="text/javascript">(function (w, d) { var loader = function () { var s = d.createElement("script"), tag = d.getElementsByTagName("script")[0]; s.src = "https://cdn.iubenda.com/iubenda.js"; tag.parentNode.insertBefore(s, tag); }; if (w.addEventListener) { w.addEventListener("load", loader, false); } else if (w.attachEvent) { w.attachEvent("onload", loader); } else { w.onload = loader; } })(window, document);</script>
+                            </li>
+                            <li>
+                                <a id="Footer_ID_def_contatti" href="/info/contatti">CONTATTI</a></li>
+                        </ul>
+                        <ul class="ulsecondary-fotter">
+                            <li><a href='#' class='iubenda-cs-preferences-link'>  <img style='width: 2rem' src="data:image/svg+xml;charset=UTF-8,%3csvg version='1.1' id='Layer_1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' viewBox='0 0 30 14' style='enable-background:new 0 0 30 14;' xml:space='preserve'%3e%3cstyle type='text/css'%3e .st0%7bfill-rule:evenodd;clip-rule:evenodd;fill:%23FFFFFF;%7d .st1%7bfill-rule:evenodd;clip-rule:evenodd;fill:%230066FF;%7d .st2%7bfill:%23FFFFFF;%7d .st3%7bfill:%230066FF;%7d %3c/style%3e%3cg%3e%3cg id='final---dec.11-2020_1_'%3e%3cg id='_x30_208-our-toggle_2_' transform='translate(-1275.000000, -200.000000)'%3e%3cg id='Final-Copy-2_2_' transform='translate(1275.000000, 200.000000)'%3e%3cpath class='st0' d='M7.4,12.8h6.8l3.1-11.6H7.4C4.2,1.2,1.6,3.8,1.6,7S4.2,12.8,7.4,12.8z'/%3e%3c/g%3e%3c/g%3e%3c/g%3e%3cg id='final---dec.11-2020'%3e%3cg id='_x30_208-our-toggle' transform='translate(-1275.000000, -200.000000)'%3e%3cg id='Final-Copy-2' transform='translate(1275.000000, 200.000000)'%3e%3cpath class='st1' d='M22.6,0H7.4c-3.9,0-7,3.1-7,7s3.1,7,7,7h15.2c3.9,0,7-3.1,7-7S26.4,0,22.6,0z M1.6,7c0-3.2,2.6-5.8,5.8-5.8 h9.9l-3.1,11.6H7.4C4.2,12.8,1.6,10.2,1.6,7z'/%3e%3cpath id='x' class='st2' d='M24.6,4c0.2,0.2,0.2,0.6,0,0.8l0,0L22.5,7l2.2,2.2c0.2,0.2,0.2,0.6,0,0.8c-0.2,0.2-0.6,0.2-0.8,0 l0,0l-2.2-2.2L19.5,10c-0.2,0.2-0.6,0.2-0.8,0c-0.2-0.2-0.2-0.6,0-0.8l0,0L20.8,7l-2.2-2.2c-0.2-0.2-0.2-0.6,0-0.8 c0.2-0.2,0.6-0.2,0.8,0l0,0l2.2,2.2L23.8,4C24,3.8,24.4,3.8,24.6,4z'/%3e%3cpath id='y' class='st3' d='M12.7,4.1c0.2,0.2,0.3,0.6,0.1,0.8l0,0L8.6,9.8C8.5,9.9,8.4,10,8.3,10c-0.2,0.1-0.5,0.1-0.7-0.1l0,0 L5.4,7.7c-0.2-0.2-0.2-0.6,0-0.8c0.2-0.2,0.6-0.2,0.8,0l0,0L8,8.6l3.8-4.5C12,3.9,12.4,3.9,12.7,4.1z'/%3e%3c/g%3e%3c/g%3e%3c/g%3e%3c/g%3e%3c/svg%3e" alt="California Consumer Privacy Act (CCPA) Opt-Out Icon"/>IMPOSTA COOKIES</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="support clearfix">
+                        <h3>
+                            ASSISTENZA</h3>
+                        <ul>
+                            <li>
+                                <a id="Footer_ID_def_come_funziona" href="/info/come-funziona">COME FUNZIONA MAILTICKET</a></li>
+                            <li>
+                                <a id="Footer_ID_def_faq" href="/info/faq">FAQ</a></li>
+                            <li>
+                                <a id="Footer_ID_def_recupero_biglietti_acquistati" href="/info/recupero-biglietti-acquistati">RECUPERO BIGLIETTI ACQUISTATI</a></li>
+                            <li>
+                                <a id="Footer_ID_def_assistenza_e_info" href="/info/assistenza-e-info">ASSISTENZA E INFO</a></li>
+                            </ul>
+                        <ul class="ulsecondary-fotter">
+                            <li>
+                                <a id="Footer_ID_def_rimetti_in_vendita" href="/area_riservata/rimetti_in_vendita">RIMETTI IN VENDITA</a></li>
+                            <li>
+                                <a id="Footer_ID_def_cambio_nominativo" href="/area_riservata/cambio_nominativo">CAMBIO NOMINATIVO</a></li>
+                            <li>
+                                <a id="Footer_ID_def_voucher" href="/area_riservata/voucher">VOUCHER</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="support clearfix">
+                        <h3>
+                            PAGAMENTI ACCETTATI</h3>
+                        <ul>
+                            <li>
+                                <img src="imagesn/paymode.png" class="paymode"></li>
+                        </ul>
+                    </div>
+
+                    <div class="social clearfix">
+                        <h3>Social</h3>
+                        <ul>
+                            <li class="facebook">
+                                <a href="https://www.facebook.com/mailticket">
+                                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                                    Facebook
+                                </a>
+                            </li>
+                            <!--li class="twitter">
+                                <a href="https://twitter.com/MailTicketIT">
+                                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                                    Twitter
+                                </a>
+                            </li-->
+                            <li class="twitter">
+                                <a href="https://www.instagram.com/mailticket_official">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                    Instagram
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+
+                <div class="footer-2 col-sm-3 col-md-3">
+                    <div class="footer-dashboard">
+                        <h3>
+                            ORGANIZZATORI</h3>
+                        <ul>
+                            <li>
+                                <a id="Footer_ID_def_organizzatori" href="/info/organizzatori">SCOPRI LE NOSTRE SOLUZIONI INTEGRATE DI BIGLIETTERIA, PREVENDITE ONLINE E CONTROLLO ACCESSI</a></li>
+                            <!--<li><a id="Footer_ID_def_rl" href="/info/rl">AFFILIAZIONE</a></li>-->
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</footer>
+
+        <!-- End Footer -->
+    
+
+<script type="text/javascript">
+//<![CDATA[
+const GTM_UserLoginState='logged-out';const GTM_ItemId='0F46_43036_56070';const GTM_ItemName='MARY ANNING, CACCIATRICE DI FOSSILI';const GTM_ItemBrand='683';const GTM_ItemCategory='3';const GTM_LocationId='0131450661311';//]]>
+</script>
+</form>
+
+    <a id="back-to-top" class="btn btn-primary btn-lg back-to-top" role="button" title="" data-toggle="tooltip" data-placement="left"><span class="glyphicon glyphicon-chevron-up"></span></a>
+
+
+    <script src="jsn/bootstrap-slider.min.js"></script>
+    <script src="jsn/bootstrap-select.min.js"></script>
+    <script src="jsn/jquery.scrolling-tabs.min.js"></script>
+    <script src="jsn/jquery.countdown.min.js"></script>
+    <script src="jsn/jquery.flexslider-min.js"></script>
+
+    <script src="jsn/owl.carousel.min.js"></script>
+
+    <!-- non serve
+	<script src="jsn/jquery.imagemapster.min.js"></script>
+	<script src="jsn/tooltip.js"></script>
+    -->
+    <script src="jsn/bootstrap.min.js"></script>
+    <script src="jsn/featherlight.min.js"></script>
+    <script src="jsn/featherlight.gallery.min.js"></script>
+    <script src="jsn/bootstrap.offcanvas.min.js"></script>
+    <script src="jsn/main.js?v=1.0.1"></script>
+
+    <script src="jsn/custom.js?v=3.1"></script>
+
+    <!--script per providers ajax  di contenuti da cms esterno-->
+    <script src="js/contentProviders.js?v2.0"></script>
+
+    
+
+        <script src="https://challenges.cloudflare.com:443/turnstile/v0/api.js?onload=recaptchaOnLoad&render=explicit" async defer></script>
+
+    
+
+</body>
+</html>

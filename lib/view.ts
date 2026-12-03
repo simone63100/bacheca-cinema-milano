@@ -105,6 +105,29 @@ export function rankForYou(films: BoardFilm[], near: Set<string>, now: Date) {
     .sort((a, b) => b.score - a.score || a.rows[0].startsAt.localeCompare(b.rows[0].startsAt));
 }
 
+/**
+ * "Per te" shows every film on in the city (Simone, 3 Dec 2026: none may vanish). First the films in the
+ * chosen radius, ranked by rankForYou; then the others, nearest cinema first, then by next screening.
+ */
+export function forYou<C extends LatLng & { id: string }>(films: BoardFilm[], cinemas: C[], place: Place, now: Date) {
+  const km = new Map(cinemas.map((c) => [c.id, distanceKm(place, c)]));
+  const near = new Set(cinemas.filter((c) => (km.get(c.id) ?? Infinity) <= place.radiusKm).map((c) => c.id));
+  const ranked = rankForYou(films, near, now);
+  const shown = new Set(ranked.map((x) => x.f.id));
+  const rest = films
+    .filter((f) => !shown.has(f.id))
+    .map((f) => {
+      const rows = f.screenings
+        .filter((s) => new Date(s.startsAt) > now && km.has(s.cinemaId))
+        .sort((a, b) => (km.get(a.cinemaId)! - km.get(b.cinemaId)!) || a.startsAt.localeCompare(b.startsAt));
+      return { f, rows, km: rows.length ? km.get(rows[0].cinemaId)! : Infinity, score: 0 };
+    })
+    .filter((x) => x.rows.length > 0)
+    .sort((a, b) => a.km - b.km || a.rows[0].startsAt.localeCompare(b.rows[0].startsAt))
+    .map(({ f, rows, score }) => ({ f, rows: [...rows].sort((a, b) => a.startsAt.localeCompare(b.startsAt)), score }));
+  return [...ranked, ...rest];
+}
+
 /** Screenings from 18:00 today, in the city's own evening. */
 export function tonight(films: BoardFilm[], near: Set<string>, now: Date, tz: string) {
   const k = clock(tz);

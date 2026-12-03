@@ -1,0 +1,459 @@
+{
+ "source": "Biglietteria Fondazione Prada (immagini), trascritta da refs/godard-programma-2026-12.md",
+ "updated": "2026-12-03",
+ "url": "https://ticketing.fondazioneprada.org/ticketing/UIPublic/CinemaHome.aspx",
+ "screenings": [
+  {
+   "date": "2026-12-03",
+   "time": "18:30",
+   "title": "Bellissima",
+   "section": "Classici",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-03",
+   "time": "20:45",
+   "title": "Club Kid",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-04",
+   "time": "14:30",
+   "title": "Club Kid",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-04",
+   "time": "17:00",
+   "title": "Girlfriends",
+   "section": "Classici",
+   "vo": false,
+   "special": true,
+   "guest": "Claudia Weill"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "20:00",
+   "title": "Coward",
+   "section": "Queerelle / LD",
+   "vo": false,
+   "special": true,
+   "guest": "Lukas Dhont"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "16:00",
+   "title": "Your Name.",
+   "section": "Moderni",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-05",
+   "time": "18:15",
+   "title": "Close",
+   "section": "Queerelle",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-05",
+   "time": "20:30",
+   "title": "Club Kid",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-06",
+   "time": "16:00",
+   "title": "Tempi moderni",
+   "section": "Classici",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-06",
+   "time": "18:00",
+   "title": "Girl",
+   "section": "Queerelle",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-06",
+   "time": "20:15",
+   "title": "Club Kid",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-10",
+   "time": "16:45",
+   "title": "Club Kid",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-10",
+   "time": "20:00",
+   "title": "Caregiving e Alzheimer: il valore delle relazioni umane",
+   "section": "Human Brains: Screen Talk",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "16:00",
+   "title": "Il corsetto",
+   "section": "Selezione",
+   "vo": false,
+   "special": false,
+   "director": "Louis Clichy",
+   "year": 2026
+  },
+  {
+   "date": "2026-12-11",
+   "time": "17:45",
+   "title": "I Swear – È più forte di me",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "20:30",
+   "title": "Ben'imana",
+   "section": "Anteprima",
+   "vo": false,
+   "special": true,
+   "guest": "Marie-Clementine Dusabejambo"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "16:00",
+   "title": "Il corsetto",
+   "section": "Selezione",
+   "vo": true,
+   "special": false,
+   "director": "Louis Clichy",
+   "year": 2026
+  },
+  {
+   "date": "2026-12-12",
+   "time": "18:00",
+   "title": "Josephine",
+   "section": "Classici",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-12",
+   "time": "21:00",
+   "title": "Club Kid",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:00",
+   "title": "Il corsetto",
+   "section": "Selezione",
+   "vo": false,
+   "special": false,
+   "director": "Louis Clichy",
+   "year": 2026
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "title": "I Swear – È più forte di me",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-13",
+   "time": "20:30",
+   "title": "Club Kid",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-17",
+   "time": "18:30",
+   "title": "I Swear – È più forte di me",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-17",
+   "time": "20:45",
+   "title": "Camp Miasma: adolescenza, sesso e morte",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-18",
+   "time": "16:00",
+   "title": "Primetime",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-18",
+   "time": "18:30",
+   "title": "Lady Bird",
+   "section": "Moderni",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-18",
+   "time": "20:30",
+   "title": "The Lighthouse",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:30",
+   "title": "Il corsetto",
+   "section": "Selezione",
+   "vo": true,
+   "special": false,
+   "director": "Louis Clichy",
+   "year": 2026
+  },
+  {
+   "date": "2026-12-19",
+   "time": "17:30",
+   "title": "Club Kid",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-19",
+   "time": "20:00",
+   "title": "Rose",
+   "section": "Anteprima",
+   "vo": false,
+   "special": true,
+   "guest": "Markus Schleinzer"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:00",
+   "title": "Microcosmos – Il popolo dell'erba",
+   "section": "Moderni",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-20",
+   "time": "17:45",
+   "title": "Odissea",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-20",
+   "time": "21:00",
+   "title": "Lost in Translation – L'amore tradotto",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-26",
+   "time": "16:00",
+   "title": "Tempi moderni",
+   "section": "Classici",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-26",
+   "time": "17:45",
+   "title": "La gradiva",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-26",
+   "time": "20:30",
+   "title": "Drive",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-27",
+   "time": "16:00",
+   "title": "Il corsetto",
+   "section": "Selezione",
+   "vo": false,
+   "special": false,
+   "director": "Louis Clichy",
+   "year": 2026
+  },
+  {
+   "date": "2026-12-27",
+   "time": "18:00",
+   "title": "I diavoli",
+   "section": "Classici",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-27",
+   "time": "20:30",
+   "title": "Se mi lasci ti cancello",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-28",
+   "time": "16:00",
+   "title": "Minotaur – Nel labirinto del potere",
+   "section": "Replay",
+   "vo": true,
+   "special": false,
+   "director": "Andrey Zvyagintsev",
+   "year": 2026
+  },
+  {
+   "date": "2026-12-28",
+   "time": "18:45",
+   "title": "A New Dawn",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-28",
+   "time": "20:30",
+   "title": "Digger",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-30",
+   "time": "16:00",
+   "title": "L'estranea",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-30",
+   "time": "18:15",
+   "title": "Josephine",
+   "section": "Classici",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2026-12-30",
+   "time": "20:30",
+   "title": "The Debut – La grande occasione",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2027-01-01",
+   "time": "16:00",
+   "title": "Fatherland",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2027-01-01",
+   "time": "18:00",
+   "title": "Camp Miasma: adolescenza, sesso e morte",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2027-01-01",
+   "time": "20:30",
+   "title": "The Debut – La grande occasione",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2027-01-02",
+   "time": "16:00",
+   "title": "Il corsetto",
+   "section": "Selezione",
+   "vo": true,
+   "special": false,
+   "director": "Louis Clichy",
+   "year": 2026
+  },
+  {
+   "date": "2027-01-02",
+   "time": "18:00",
+   "title": "Wild Horse Nine",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2027-01-02",
+   "time": "20:30",
+   "title": "The Debut – La grande occasione",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2027-01-03",
+   "time": "16:00",
+   "title": "Il corsetto",
+   "section": "Selezione",
+   "vo": false,
+   "special": false,
+   "director": "Louis Clichy",
+   "year": 2026
+  },
+  {
+   "date": "2027-01-03",
+   "time": "18:00",
+   "title": "Fjord",
+   "section": "Replay",
+   "vo": false,
+   "special": false
+  },
+  {
+   "date": "2027-01-03",
+   "time": "20:45",
+   "title": "The Debut – La grande occasione",
+   "section": "Selezione",
+   "vo": false,
+   "special": false
+  }
+ ]
+}

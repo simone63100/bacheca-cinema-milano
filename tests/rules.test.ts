@@ -5,7 +5,7 @@ import { distanceKm, withinRadius } from "@/lib/geo";
 import { CINEMAS } from "@/lib/cinemas";
 import { cityById } from "@/lib/cities";
 import type { BoardFilm } from "@/lib/board";
-import { ribbon, tonight } from "@/lib/view";
+import { forYou, ribbon, tonight } from "@/lib/view";
 
 const NOW = new Date("2026-11-20T09:00:00Z");
 const at = (days: number, hour = 20) => new Date(NOW.getTime() + days * 86_400_000 + (hour - 10) * 3_600_000).toISOString();
@@ -193,5 +193,25 @@ describe("fuso della città", () => {
     const last = { id: 1, finishedAt: "2026-11-26T15:00:00Z" };
     expect(freshness(last, new Date("2026-12-02T15:00:00Z"), null, cityById("bogota")).stale).toBe(false);
     expect(freshness(last, new Date("2026-12-02T15:00:00Z"), null, cityById("milano")).stale).toBe(true);
+  });
+});
+
+describe("Per te: tutti i film", () => {
+  const now = new Date("2026-12-03T09:00:00Z");
+  const halls = [
+    { id: "vicina", lat: 45.4642, lng: 9.19 },
+    { id: "lontana", lat: 45.52, lng: 9.25 }, // ~7,5 km
+  ];
+  const film = (id: number, cinemaId: string, startsAt: string) =>
+    ({ id, tmdbId: null, title: `F${id}`, originalTitle: null, director: null, year: null, runtime: null, poster: null, trailer: null, tags: [], accent: null,
+      screenings: [{ cinemaId, startsAt, vo: false, special: false, url: null }] }) as unknown as BoardFilm;
+  const place = { label: "Duomo", lat: 45.4642, lng: 9.19, radiusKm: 3, precise: false };
+
+  it("i film delle sale fuori dal raggio restano, in fondo; nessun taglio", () => {
+    const films = [film(1, "lontana", "2026-12-03T16:00:00Z"), ...Array.from({ length: 30 }, (_, i) => film(100 + i, "vicina", "2026-12-04T19:00:00Z"))];
+    const out = forYou(films, halls, place, now);
+    expect(out).toHaveLength(31);
+    expect(out.at(-1)?.f.id).toBe(1);
+    expect(out.slice(0, 30).every((x) => x.rows[0].cinemaId === "vicina")).toBe(true);
   });
 });

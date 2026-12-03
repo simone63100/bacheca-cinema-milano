@@ -27,6 +27,8 @@ export interface FomoFilm {
   title: string;
   /** true when the film is not a first release (classic, restoration, re-run). */
   rerun: boolean;
+  /** Poster shown in the mail (TMDB, or the Spanish one in Bogotá). */
+  poster?: string | null;
 }
 
 export interface UserList {
