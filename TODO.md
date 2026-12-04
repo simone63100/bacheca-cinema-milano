@@ -111,6 +111,8 @@ Scritte da Claude su dettatura di Simone, senza cambiare il codice. Le cose segn
     - *In comune:* serif classico per i titoli, sfondo chiaro, colori pochissimi, logo piccolo al centro, foto grandi e molto spazio. Nessun elemento "da discount". Nota: Bijoux oggi è su fondo scuro, quindi il riferimento va tradotto, non copiato.
   - *Dubbio mio, non richiesta:* i due stili vanno insieme solo se uno resta contenuto (per esempio sticker piccoli sopra uno sfondo e un'impaginazione molto sobri).
 
+- [ ] **Carosello su telefono: scorrendo veloce salta i film (4 dic, 14:17).** Simone ha notato che da telefono, se scorre le copertine in fretta, il carosello salta i film e va a quelli successivi: per fermarsi sul film giusto deve scorrere **lentamente**. Da sistemare così che anche uno scorrimento veloce non salti nessun film (si deve poter scorrere una copertina alla volta, o fermarsi sul film vicino al punto in cui si lascia il dito).
+
 ### Altro
 - [x] **Banner cookie.** Oggi qualcuno gli ha chiesto "non ha il banner per accettare i cookie?" e non ha saputo rispondere. `/privacy` dice che ci sono solo cookie tecnici (`bijoux.citta` e sessione). Serve una risposta chiara da dare, e decidere se basta l'informativa o serve un banner o un link visibile dalla home.
   *Risposta (3 dic): il banner non serve. Le linee guida del Garante (2021) chiedono il consenso solo per cookie di profilazione o di terze parti che tracciano. Bijoux ha solo cookie tecnici (`bijoux.citta` e la sessione dopo il login), niente analytics, pubblicità o embed; posizione, tema e film salvati restano nel browser. Basta l'informativa, che c'è: `/privacy`, linkata dal foglio impostazioni, dall'accesso e da `/account`.*
