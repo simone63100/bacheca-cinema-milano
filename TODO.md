@@ -104,6 +104,11 @@ Scritte da Claude su dettatura di Simone, senza cambiare il codice. Le cose segn
 
 - [ ] **Riferimenti di eleganza: confetterie di lusso (4 dic, 12:05).** Simone ha mandato tre siti di confetterie italiane di lusso come riferimento per **abbellire** Bijoux: https://conticonfetteria.it/?lang=it (quello che gli piace di più), https://www.marchesi1824.com/it-eu e https://www.dicarlo.it. Da prenderli come ispirazione per l'aspetto (non per copiare codice o immagini). Nota: leggendo i siti come testo non si vedono colori e font, quindi i dettagli visivi vanno guardati dal vivo (Simone può mandare screenshot).
   - **Conflitto da decidere (lo sa Simone):** gli sticker (VHS/discount, prezzi vintage, esplosioni) sono in contrasto con un'estetica di lusso. Per ora **si tengono entrambi**, anche se cozzano; poi Simone deciderà come aggiustare.
+  - **Cosa ho visto aprendo i siti nel browser (4 dic, 12:10; schermata stretta tipo telefono, leggo font e colori dal codice):**
+    - *Conti Confetteria:* sfondo bianco, testo quasi nero (#222). Titoli in **EB Garamond** (h2 da 60 px), testo in **Jost** (sans leggera); menu in maiuscolo piccolo. Logo ovale piccolo al centro dell'intestazione. Foto grandi a tutta larghezza (scatole esagonali con piastrelle, confetti), carosello con un'etichetta piccola "SHOP NOW" a bordo sottile. Molto spazio bianco, nessuna illustrazione.
+    - *Marchesi 1824:* sfondo bianco/avorio, testo quasi nero. Titoli in **Adobe Caslon** (48 px), testo in **Neue Haas Unica** (sans neutra). Logo corsivo piccolo al centro, foto a tutta larghezza, pulsanti pieni neri.
+    - *Di Carlo:* testo blu notte (rgb 22,44,63) su bianco, font **Petrona** (serif) ovunque. Fascia annunci color oro in alto, logo piccolo al centro, foto grandi di prodotto con titoli sovrapposti in bianco.
+    - *In comune:* serif classico per i titoli, sfondo chiaro, colori pochissimi, logo piccolo al centro, foto grandi e molto spazio. Nessun elemento "da discount". Nota: Bijoux oggi è su fondo scuro, quindi il riferimento va tradotto, non copiato.
   - *Dubbio mio, non richiesta:* i due stili vanno insieme solo se uno resta contenuto (per esempio sticker piccoli sopra uno sfondo e un'impaginazione molto sobri).
 
 ### Altro
