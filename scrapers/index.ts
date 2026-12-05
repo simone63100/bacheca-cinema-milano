@@ -15,6 +15,7 @@ import * as alfieri from "./alfieri";
 import * as galliera from "./galliera";
 import * as lacompagnia from "./lacompagnia";
 import * as massimo from "./massimo";
+import * as cinemafiume from "./cinemafiume";
 import * as godard from "./godard";
 import godardProgramme from "./__data__/godard.json";
 import * as palestrina from "./palestrina";
@@ -107,6 +108,17 @@ export const SCRAPERS: Record<CinemaId, ScraperDef> = {
   rossini: mp("rossini"),
   candiani: mp("candiani"),
   "palazzo-ve": mp("palazzo-ve"),
+  // Verona
+  fiume: { id: "fiume", fixture: "fiume.html", format: "text", parse: (b, n) => cinemafiume.parse(b, "fiume", src("fiume"), n) },
+  kappadue: { id: "kappadue", fixture: "kappadue.html", format: "text", parse: (b, n) => cinemafiume.parse(b, "kappadue", src("kappadue"), n) },
+  diamante: { id: "diamante", fixture: "diamante.html", format: "text", parse: (b, n) => cinemafiume.parse(b, "diamante", src("diamante"), n) },
+  pindemonte: { id: "pindemonte", fixture: "pindemonte.html", format: "text", parse: (b, n) => cinemafiume.parse(b, "pindemonte", src("pindemonte"), n) },
+  // Palermo
+  "rouge-et-noir": t18("rouge-et-noir"),
+  "lux-pa": mp("lux-pa"),
+  tiffany: mp("tiffany"),
+  gaudium: mp("gaudium"),
+  "ariston-pa": mp("ariston-pa"),
   "cinecolombia-santafe": {
     id: "cinecolombia-santafe",
     fixture: "cine-colombia-santafe.json",

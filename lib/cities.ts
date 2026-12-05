@@ -1,7 +1,7 @@
 import type { LatLng } from "./geo";
 import { distanceKm } from "./geo";
 
-export type CityId = "milano" | "roma" | "bologna" | "napoli" | "torino" | "firenze" | "venezia" | "bogota";
+export type CityId = "milano" | "roma" | "bologna" | "napoli" | "torino" | "firenze" | "venezia" | "verona" | "palermo" | "bogota";
 
 export interface City extends LatLng {
   id: CityId;
@@ -183,6 +183,48 @@ export const CITIES: City[] = [
       { label: "Lido", lat: 45.4135, lng: 12.3685 },
       { label: "Mestre centro", lat: 45.4935, lng: 12.2425 },
       { label: "Marghera", lat: 45.4785, lng: 12.2285 },
+    ],
+  },
+  {
+    id: "verona",
+    name: "Verona",
+    lat: 45.4384,
+    lng: 10.9916,
+    tz: "Europe/Rome",
+    tmdbLang: "it-IT",
+    tmdbRegion: "IT",
+    staleAfterHours: 26,
+    titles: "tmdb",
+    quartieri: [
+      { label: "Centro storico", lat: 45.4386, lng: 10.9928 },
+      { label: "San Zeno", lat: 45.4425, lng: 10.979 },
+      { label: "Borgo Trento", lat: 45.452, lng: 10.987 },
+      { label: "Veronetta", lat: 45.44, lng: 11.004 },
+      { label: "Borgo Venezia", lat: 45.443, lng: 11.023 },
+      { label: "Borgo Milano", lat: 45.44, lng: 10.962 },
+      { label: "Golosine / Santa Lucia", lat: 45.423, lng: 10.97 },
+      { label: "Borgo Roma", lat: 45.414, lng: 10.99 },
+    ],
+  },
+  {
+    id: "palermo",
+    name: "Palermo",
+    lat: 38.1157,
+    lng: 13.3615,
+    tz: "Europe/Rome",
+    tmdbLang: "it-IT",
+    tmdbRegion: "IT",
+    staleAfterHours: 26,
+    titles: "tmdb",
+    quartieri: [
+      { label: "Centro storico / Kalsa", lat: 38.1157, lng: 13.37 },
+      { label: "Capo / Teatro Massimo", lat: 38.1197, lng: 13.357 },
+      { label: "Politeama / Libertà", lat: 38.127, lng: 13.35 },
+      { label: "Notarbartolo", lat: 38.133, lng: 13.344 },
+      { label: "Matteotti / Piemonte", lat: 38.14, lng: 13.342 },
+      { label: "Zisa", lat: 38.118, lng: 13.338 },
+      { label: "Oreto / Stazione", lat: 38.105, lng: 13.36 },
+      { label: "Strasburgo / Resuttana", lat: 38.152, lng: 13.33 },
     ],
   },
   {

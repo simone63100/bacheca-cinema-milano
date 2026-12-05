@@ -62,6 +62,15 @@ export type CinemaId =
   | "candiani"
   | "palazzo-ve"
   | "wanted"
+  | "fiume"
+  | "kappadue"
+  | "diamante"
+  | "pindemonte"
+  | "rouge-et-noir"
+  | "lux-pa"
+  | "tiffany"
+  | "gaudium"
+  | "ariston-pa"
   | "cinemateca-bogota"
   | "cinecolombia-santafe";
 

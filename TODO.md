@@ -79,7 +79,8 @@ Scritte da Claude su dettatura di Simone, senza cambiare il codice. Le cose segn
   *La regola oggi (3 dic): la scelta è per sala, non per film. Prendiamo tutto quello che proiettano le sale della lista (`lib/cinemas.ts`), scelte perché d'essai; nessun multisala tipo UCI. Ma alcune sale d'essai, come il Colosseo, proiettano anche film commerciali, e quelli entrano. Se Simone vuole toglierli si può (per esempio niente film di grandi studi con molte sale in città), ma è una scelta sua: resta aperta.*
 
 ### Città da aggiungere
-- [ ] Verona, Palermo, Genova, Bari, Catania, Brescia, Padova, Modena (come le altre: `refs/<città>-ricognizione.md`, scraper, soglia in `CLAUDE.md`).
+- [x] Verona e Palermo (4 dic: `refs/verona-ricognizione.md`, `refs/palermo-ricognizione.md`).
+- [ ] Genova, Bari, Catania, Brescia, Padova, Modena (come le altre: `refs/<città>-ricognizione.md`, scraper, soglia in `CLAUDE.md`).
 
 ### Cinema
 - [x] **Wanted Clan** è già nella bacheca (commit `c116af2`), ma Simone vuole mostrarlo a un'amica che ci lavora, quindi deve essere giusto. Verificare la settimana 3–6 dic sui programmi pubblicati come immagini su `https://www.wantedcinema.eu/it/home`: gio 3 e ven 4: 17:00 *Urchin*, 19:00 *Palestina 36 – Quando tutto ebbe inizio*, 21:00 *Il canto della foresta*. Sab 5: 16:00 *Mary Anning, cacciatrice di fossili* (versione italiana), 19:00 *Il canto della foresta*, 21:00 *Palestina 36*. Dom 6: 17:00 e 21:00 *Il canto della foresta*, 19:00 *Palestina 36*. Il programma dice "l'ingresso è riservato ai soci Wanted Clan". Decisione di Simone (3 dic) sulla domanda "solo soci": **B, va bene così.** Simone ha fatto la tessera l'anno scorso e conferma che si fa in sala in circa 5 minuti, quindi i film si vedono comunque. In `refs/wanted-clan.md` c'è scritto "da chiedere 24 ore prima": da correggere.

@@ -72,6 +72,17 @@ export const CINEMAS: Cinema[] = [
   { id: "rossini", called: "Il Rossini", city: "venezia", name: "Rossini", lat: 45.4352, lng: 12.3331, url: "https://movieplayer.it/cinema/multisala-rossini_2778/", source: "https://movieplayer.it/cinema/multisala-rossini_2778/", todayOnly: true },
   { id: "candiani", called: "Il Candiani", city: "venezia", name: "IMG Candiani", lat: 45.4946, lng: 12.24, url: "https://imgcinemas.it/", source: "https://movieplayer.it/cinema/img-cinemas-candiani_1560/", todayOnly: true },
   { id: "palazzo-ve", called: "Il Palazzo", city: "venezia", name: "IMG Palazzo", lat: 45.4956, lng: 12.2436, url: "https://imgcinemas.it/", source: "https://movieplayer.it/cinema/multisala-palazzo_1565/", todayOnly: true },
+  // Verona — refs/verona-ricognizione.md
+  { id: "fiume", called: "Il Fiume", city: "verona", name: "Cinema Fiume", lat: 45.4426, lng: 10.9769, url: "https://cinemafiume.it/cinema/cinema-fiume/", source: "https://cinemafiume.it/cinema/cinema-fiume/" },
+  { id: "kappadue", called: "Il Kappadue", city: "verona", name: "Kappadue", lat: 45.4398, lng: 10.9815, url: "https://cinemafiume.it/cinema/cinema-kappadue/", source: "https://cinemafiume.it/cinema/cinema-kappadue/" },
+  { id: "diamante", called: "Il Diamante", city: "verona", name: "Diamante", lat: 45.4203, lng: 10.9734, url: "https://cinemafiume.it/cinema/cinema-diamante/", source: "https://cinemafiume.it/cinema/cinema-diamante/" },
+  { id: "pindemonte", called: "Il Pindemonte", city: "verona", name: "Pindemonte", lat: 45.4565, lng: 10.9817, url: "https://cinemafiume.it/cinema/cinema-pindemonte/", source: "https://cinemafiume.it/cinema/cinema-pindemonte/" },
+  // Palermo — refs/palermo-ricognizione.md
+  { id: "rouge-et-noir", called: "Il Rouge et Noir", city: "palermo", name: "Rouge et Noir", lat: 38.1198, lng: 13.3581, url: "https://rougeetnoirpalermo.18tickets.it/", source: "https://rougeetnoirpalermo.18tickets.it/" },
+  { id: "lux-pa", called: "Il Lux", city: "palermo", name: "Cineteatro Lux", lat: 38.1396, lng: 13.3443, url: "https://movieplayer.it/cinema/lux_983/", source: "https://movieplayer.it/cinema/lux_983/", todayOnly: true },
+  { id: "tiffany", called: "Il Tiffany", city: "palermo", name: "Cityplex Tiffany", lat: 38.1416, lng: 13.3409, url: "https://movieplayer.it/cinema/tiffany_990/", source: "https://movieplayer.it/cinema/tiffany_990/", todayOnly: true },
+  { id: "gaudium", called: "Il Gaudium", city: "palermo", name: "Gaudium", lat: 38.1305, lng: 13.3451, url: "https://movieplayer.it/cinema/gaudium_976/", source: "https://movieplayer.it/cinema/gaudium_976/", todayOnly: true },
+  { id: "ariston-pa", called: "L’Ariston", city: "palermo", name: "Ariston", lat: 38.1368, lng: 13.3455, url: "https://movieplayer.it/cinema/ariston_967/", source: "https://movieplayer.it/cinema/ariston_967/", todayOnly: true },
   {
     id: "cinemateca-bogota", called: "La Cinemateca",
     city: "bogota",

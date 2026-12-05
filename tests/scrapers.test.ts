@@ -167,6 +167,30 @@ describe("scraper delle sale su fixture", () => {
     expect(new Set(CINEMAS.map((c) => c.id)).size).toBe(CINEMAS.length);
   });
 
+  it("verona e palermo: 4 e 5 sale, nessun id in comune con altre città", () => {
+    expect(CINEMAS.filter((c) => c.city === "verona")).toHaveLength(4);
+    const pa = CINEMAS.filter((c) => c.city === "palermo");
+    expect(pa).toHaveLength(5);
+    expect(pa.filter((c) => !c.todayOnly).map((c) => c.id)).toEqual(["rouge-et-noir"]);
+    expect(new Set(CINEMAS.map((c) => c.id)).size).toBe(CINEMAS.length);
+  });
+
+  it("cinemafiume (Verona): titolo prima del genere, giorni senza anno, V.O. dall'asterisco, regia", async () => {
+    const now = new Date("2026-12-04T08:00:00Z");
+    const fiume = sanitize(SCRAPERS.fiume.parse(await load("fiume.html", "text"), now));
+    // "martedì 8 Dicembre" / "15:15 | 18:00 | 20:45*", nota "versione originale con sottotitoli"
+    expect(fiume.find((r) => r.startsAt === "2026-12-08T19:45:00.000Z")).toMatchObject({ title: "Fjord", vo: true, director: "Cristian Mungiu" });
+    expect(fiume.find((r) => r.startsAt === "2026-12-08T14:15:00.000Z")?.vo).toBe(false);
+    // "orari da definire" (Fargo, 11 gennaio) non diventa una proiezione
+    expect(fiume.some((r) => /fargo/i.test(r.title))).toBe(false);
+    // "STORIE PARALLELE (Parallel tales)": il titolo originale fra parentesi resta fuori
+    const pin = sanitize(SCRAPERS.pindemonte.parse(await load("pindemonte.html", "text"), now));
+    expect(pin.some((r) => r.title === "Storie Parallele")).toBe(true);
+    for (const id of ["kappadue", "diamante"] as const) {
+      expect(sanitize(SCRAPERS[id].parse(await load(`${id}.html`, "text"), now)).length).toBeGreaterThan(10);
+    }
+  });
+
   it("la compagnia: settimana a schede, data dal bottone, V.O. dai crediti, niente [SALETTA] nel titolo", async () => {
     const rows = sanitize(SCRAPERS.lacompagnia.parse(await load("lacompagnia.html", "text"), FIXTURE_NOW));
     expect(new Set(rows.map((r) => r.startsAt.slice(0, 10))).size).toBe(7);

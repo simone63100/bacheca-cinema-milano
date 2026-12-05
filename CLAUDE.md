@@ -6,7 +6,7 @@ Leggi prima `SPEC.md`: decisioni, fuori scope e pass bar. La direzione visiva è
 - `pnpm typecheck && pnpm lint && pnpm build`
 - `pnpm test` — parser delle sale su fixture, regole FOMO, raggio, guardia di freschezza
 - `pnpm scrape --dry` — scraping dal vivo, report per sala (Milano, ≥11/14 con proiezioni)
-- `pnpm scrape --dry --city=roma` — Roma, ≥9/11; `--city=bologna` ≥11/14; `--city=napoli` ≥4/6; `--city=torino` ≥6/8; `--city=firenze` ≥4/6; `--city=venezia` ≥2/4 (fonti e scelte in `refs/<città>-ricognizione.md`)
+- `pnpm scrape --dry --city=roma` — Roma, ≥9/11; `--city=bologna` ≥11/14; `--city=napoli` ≥4/6; `--city=torino` ≥6/8; `--city=firenze` ≥4/6; `--city=venezia` ≥2/4; `--city=verona` ≥3/4; `--city=palermo` ≥3/5 (fonti e scelte in `refs/<città>-ricognizione.md`)
 - `pnpm eval:match` — matching TMDB su 40 titoli etichettati (≥90%)
 - `pnpm e2e` — Playwright a 375px e 1280px con geolocalizzazione simulata
 
