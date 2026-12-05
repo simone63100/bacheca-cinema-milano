@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Bijoux — sticker da prezzatrice e cartellino (4 dic)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Corben:wght@700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,900,100,1&display=block" rel="stylesheet">
+<style>
+/* Riferimenti di Simone: etichette della prezzatrice consumate, cartellini a esplosione da supermercato,
+   foglio di adesivi vintage. Tradotti nei colori del sito: arancio #f78b43, bianco/crema, inchiostro bruno,
+   rosso ceralacca. Ogni categoria ha la sua forma; il testo dice sempre la categoria. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #3a3a3a; color: #ddd; font: 15px/1.4 system-ui; padding: 40px; }
+.dir { margin-bottom: 56px; }
+.dir > h2 { font: 600 22px system-ui; color: #fff; margin-bottom: 4px; }
+.dir > p { color: #bbb; max-width: 1250px; margin-bottom: 18px; }
+.frames { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.cap { color: #ccc; font-size: 14px; margin-top: 8px; max-width: 390px; }
+:root { --or: #f78b43; --or-d: #c2410c; --ink: #2b0d02; --cream: #fbeee4; --paper: #f7f1e6; --seal: #8f1d14; --sand: #e6c9b5; --dark: #170a04; --dark2: #2a150c; }
+
+/* ---------- carta consumata: una grana appena visibile e un bordo che non è mai perfetto ---------- */
+.worn { position: relative; }
+.worn::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: multiply; clip-path: inherit; border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---------- gli sticker ---------- */
+.stk { position: absolute; display: grid; place-items: center; text-align: center; color: var(--ink); filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35)); }
+.stk b, .stk i { font-style: normal; display: block; }
+/* VO: esplosione arancio, scritta bianca con il filo d'inchiostro come il logo */
+.s-vo { width: 50px; height: 50px; }
+.s-vo .shape { position: absolute; inset: 0; background: var(--or); clip-path: polygon(50% 0%, 58% 14%, 72% 4%, 74% 20%, 90% 16%, 84% 31%, 100% 36%, 88% 48%, 100% 60%, 85% 66%, 92% 82%, 75% 80%, 72% 96%, 59% 86%, 50% 100%, 41% 86%, 28% 96%, 25% 80%, 8% 82%, 15% 66%, 0% 60%, 12% 48%, 0% 36%, 16% 31%, 10% 16%, 26% 20%, 28% 4%, 42% 14%); }
+.s-vo .rim { position: absolute; inset: -4px; background: var(--paper); clip-path: inherit; }
+.s-vo .rim { clip-path: polygon(50% 0%, 58% 14%, 72% 4%, 74% 20%, 90% 16%, 84% 31%, 100% 36%, 88% 48%, 100% 60%, 85% 66%, 92% 82%, 75% 80%, 72% 96%, 59% 86%, 50% 100%, 41% 86%, 28% 96%, 25% 80%, 8% 82%, 15% 66%, 0% 60%, 12% 48%, 0% 36%, 16% 31%, 10% 16%, 26% 20%, 28% 4%, 42% 14%); }
+.s-vo b { position: relative; font: 800 17px/1 Archivo; font-variation-settings: "wdth" 70; color: #fff; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; letter-spacing: .02em; transform: rotate(-8deg); }
+/* Restaurato: cerchio dentellato crema, scritta arancio scuro in diagonale */
+.s-re { width: 68px; height: 68px; }
+.s-re .shape { position: absolute; inset: 0; background: var(--paper); border-radius: 50%;
+  -webkit-mask: radial-gradient(circle at 50% 50%, #000 62%, transparent 63%), conic-gradient(from 0deg, #000 0 5deg, transparent 5deg 10deg); -webkit-mask-composite: source-over; mask-composite: add;
+  -webkit-mask-size: 100% 100%, 100% 100%; }
+.s-re .shape { mask: radial-gradient(circle, #000 63%, transparent 63.5%), repeating-conic-gradient(#000 0 6deg, transparent 6deg 12deg); mask-composite: add; -webkit-mask-composite: source-over; }
+.s-re b { position: relative; font: 800 14px/1 Archivo; font-variation-settings: "wdth" 62; color: var(--or-d); transform: rotate(-20deg); }
+.s-re i { position: relative; font: 700 11px/1 Archivo; color: var(--ink); transform: rotate(-24deg); margin-top: 2px; }
+/* Anteprima: etichetta della prezzatrice, carta bianca sporca, angolo strappato, cifre timbrate */
+.s-an { width: auto; padding: 6px 10px 5px; border-top: 2px solid var(--or-d); background: var(--paper); clip-path: polygon(0 0, 88% 0, 100% 22%, 100% 100%, 6% 100%, 0 84%); display: block; text-align: left; }
+.s-an i { font: 600 10px/1 Archivo; font-variation-settings: "wdth" 80; color: var(--or-d); border-bottom: 1px solid var(--or-d); padding-bottom: 3px; margin-bottom: 4px; }
+.s-an b { font: 800 16px/1 Archivo; font-variation-settings: "wdth" 62; color: var(--ink); letter-spacing: .02em; opacity: .9; }
+/* Ultime sere: ovale rosso ceralacca, scritta crema */
+.s-ul { width: 92px; height: 38px; border-radius: 50%; background: var(--seal); border: 2px solid var(--cream); box-shadow: inset 0 0 0 2px var(--seal); }
+.s-ul b { font: 800 15px/1 Archivo; font-variation-settings: "wdth" 66; color: var(--cream); }
+.s-ul i { font: 600 11px/1 Archivo; color: var(--sand); margin-bottom: 2px; }
+
+/* ---------- foglio adesivi ---------- */
+.sheet { width: 520px; height: 300px; background: var(--dark); border-radius: 12px; position: relative; }
+.sheet.light { background: var(--or); }
+
+/* ---------- telefono con carosello ---------- */
+.ph { position: relative; width: 390px; height: 700px; overflow: hidden; font-family: Archivo; }
+.ph.light { background: var(--or); color: var(--ink); } .ph.dark { background: var(--dark); color: var(--sand); }
+.flow { position: relative; height: 470px; perspective: 1100px; }
+.cov { position: absolute; left: 50%; top: 20px; width: 280px; height: 420px; margin-left: -140px; background: center/cover; border: 1px solid rgb(255 255 255 / .3); overflow: hidden; }
+.cov.c { z-index: 5; overflow: visible; }
+.cov.l { transform: translateX(-218px) rotateY(62deg) scale(.82); filter: brightness(.6); }
+.cov.r { transform: translateX(218px) rotateY(-62deg) scale(.82); filter: brightness(.6); }
+.cov .in { position: absolute; inset: 10px; } /* gli sticker stanno tutti dentro la copertina, 10px dal bordo */
+.top { display: grid; justify-items: center; padding-top: 10px; }
+.info { text-align: center; padding: 0 22px; }
+.tt { font: 700 31px/1.12 Corben; letter-spacing: -.01em; }
+.ph.light .tt { color: var(--ink); } .ph.dark .tt { color: var(--cream); }
+.meta { font-size: 16px; margin-top: 6px; }
+
+/* ---------- cartellino orario: etichetta della prezzatrice ---------- */
+.tags { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.tag2 { position: relative; width: 76px; height: 52px; display: grid; place-items: center; background: var(--paper); color: var(--ink);
+  /* estremità a smerlo, come le etichette della prezzatrice */
+  -webkit-mask: radial-gradient(circle 5px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 5px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .3)); }
+.tag2 span { font: 700 23px/1 Archivo; font-variation-settings: "wdth" 66; letter-spacing: .03em; font-variant-numeric: tabular-nums; opacity: .92; }
+.tag2::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 1.5px; background: var(--or-d); opacity: .75; } /* la riga rossa stampata in alto */
+.tag2 small { position: absolute; bottom: 6px; font: 600 14px/1 Archivo; font-variation-settings: "wdth" 70; color: var(--or-d); }
+.tag2.big { height: 66px; } .tag2.big span { margin-top: -12px; }
+.tag2.on { background: var(--or); }
+.tag2.on::before { background: var(--ink); opacity: .5; }
+/* salvato: arancio e la spunta d'inchiostro in alto a destra, come oggi */
+.tag2.on::after { content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='%23fbeee4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.row { display: grid; grid-template-columns: 76px 1fr 48px; gap: 14px; align-items: center; padding: 12px 14px; }
+.row + .row { border-top: 1px solid rgb(43 13 2 / .12); }
+.vit { width: 390px; background: #fff; border-radius: 14px; overflow: hidden; color: var(--ink); }
+.vit.dark { background: var(--dark2); color: var(--cream); }
+.vit.dark .row + .row { border-top-color: rgb(251 238 228 / .12); }
+.vt { font: 700 18px/1.15 Corben; }
+.vw { font-size: 15px; opacity: .78; margin-top: 3px; }
+.vthumb { width: 48px; height: 72px; border-radius: 4px; background: center/cover; }
+.old { position: relative; width: 72px; height: 56px; border-radius: 6px; background: var(--or); color: var(--ink); display: grid; place-items: center; font: 700 22px/1 Archivo; font-variation-settings: "wdth" 72; border: 1px solid rgb(43 13 2 / .16); padding-left: 10px; }
+.old::before { content: ""; position: absolute; left: 7px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P = {"vertigo": "https://image.tmdb.org/t/p/w500/5Aae7GBLVvuCPHlWDhvswcxuaZv.jpg", "k2001": "https://image.tmdb.org/t/p/w500/uvSRVMXGHaCeYAj2pCYNdC31b2u.jpg", "a": "https://image.tmdb.org/t/p/w500/e6qR7qbqxe66vh2ONZ8d5pCphA6.jpg", "b": "https://image.tmdb.org/t/p/w500/aV3dZ2xlUoGHT0N6a47ZZOACZmv.jpg"};
+let uid = 0;
+function logo(w) {
+  const id = "lg" + uid++, d = 13, at = (i) => `x="${14 + (d - i) * 0.8}" y="${108 + d - i}"`;
+  let L = ""; for (let i = 0; i <= d; i++) L += `<text ${at(i)} fill="#b3121b" stroke="#b3121b" stroke-width="6" stroke-linejoin="round">bijoux</text>`;
+  for (let i = 0; i < d; i++) L += `<text ${at(i)} fill="url(#${id})">bijoux</text>`;
+  return `<svg viewBox="0 8 350 150" width="${w}" height="${(w * 150) / 350}"><defs><pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><rect width="10" height="10" fill="#ffd23f"/><rect width="5" height="10" fill="#f78b43"/></pattern></defs><g font-family="Fraunces" font-size="120" font-weight="900" letter-spacing="-3" style="font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144">${L}<text x="14" y="108" fill="#fff" stroke="#b3121b" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke">bijoux</text></g></svg>`;
+}
+const S = {
+  vo: (x, y, r = -8) => `<span class="stk s-vo" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><span class="rim"></span><span class="shape worn"></span><b>VO</b></span>`,
+  re: (x, y, r = 6) => `<span class="stk s-re" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><span class="shape worn"></span><b>Restaurato</b></span>`,
+  an: (x, y, r = -3) => `<span class="stk s-an worn" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><b>Anteprima</b></span>`,
+  ul: (x, y, r = 4) => `<span class="stk s-ul" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><b>Ultime sere</b></span>`,
+};
+function phone(theme, poster, stickers, title, meta) {
+  return `<div class="ph ${theme}"><div class="top">${logo(112)}</div><div class="flow">
+    <div class="cov l" style="background-image:url(${P.a})"></div>
+    <div class="cov c" style="background-image:url(${poster})"><div class="in">${stickers}</div></div>
+    <div class="cov r" style="background-image:url(${P.b})"></div></div>
+    <div class="info"><div class="tt">${title}</div><div class="meta">${meta}</div></div></div>`;
+}
+const tag = (t, o = {}) => `<span class="tag2${o.on ? " on" : ""}${o.sala ? " big" : ""}"><span>${t}</span>${o.sala ? `<small>${o.sala}</small>` : ""}</span>`;
+const vrow = (t, film, where, poster, on) => `<div class="row">${tag(t, { on })}<div><div class="vt">${film}</div><div class="vw">${where}</div></div><span class="vthumb" style="background-image:url(${poster})"></span></div>`;
+document.getElementById("root").innerHTML = `
+<section class="dir"><h2>Sticker — un adesivo per categoria, ognuno con la sua forma</h2>
+<p>VO: esplosione arancio con la scritta bianca filettata come il logo. Restaurato: cerchio dentellato crema (scrive "4K" solo se la sala lo indica). Anteprima: etichetta della prezzatrice con l'angolo strappato. Ultime sere: ovale rosso ceralacca. Carta appena consumata, un po' storti. Il testo dice sempre la categoria.</p>
+<div class="frames">
+<div><div class="sheet">${S.vo(30, 40)}${S.re(140, 30)}${S.an(260, 50)}${S.ul(390, 40)}${S.vo(70, 180, 10)}${S.an(200, 190, 4)}${S.ul(340, 190, -6)}</div><p class="cap">foglio al buio</p></div>
+<div><div class="sheet light">${S.vo(30, 40)}${S.re(140, 30)}${S.an(260, 50)}${S.ul(390, 40)}${S.re(80, 180, -10)}${S.vo(230, 180, 12)}</div><p class="cap">foglio sull'arancio</p></div>
+</div></section>
+<section class="dir"><h2>Sulla copertina — tutti dentro la locandina, 10px dal bordo</h2>
+<p>Grandi come gli adesivi di prima: al massimo due per film, negli angoli in alto, il soggetto della locandina resta libero.</p>
+<div class="frames">
+${`<div>${phone("light", P.k2001, S.vo(4, 4) + S.re(188, 6), "2001: Odissea nello spazio", "Stanley Kubrick, 1968")}<p class="cap">VO + Restaurato</p></div>`}
+${`<div>${phone("dark", P.vertigo, S.ul(164, 8) + S.vo(4, 4, -10), "La donna che visse due volte", "Alfred Hitchcock, 1958")}<p class="cap">VO + Ultime sere, al buio</p></div>`}
+${`<div>${phone("light", P.a, S.an(6, 8), "Fjord", "Cristian Mungiu, 2026")}<p class="cap">Anteprima</p></div>`}
+</div></section>
+<section class="dir"><h2>Cartellino dell'orario — etichetta della prezzatrice</h2>
+<p>Carta crema con le estremità a smerlo, la riga rossa stampata in alto, le cifre "timbrate" strette. Salvato: diventa arancio con la spunta, come oggi. Nei Salvati porta anche la sala.</p>
+<div class="frames">
+<div><div class="tags" style="background:#fff;padding:16px;border-radius:12px"><span class="old"><span>18:00</span></span><span style="color:#999">oggi →</span>${tag("18:00")}${tag("18:00", { on: true })}${tag("18:00", { sala: "Arlecchino" })}</div><p class="cap">prima e dopo, sul foglio bianco</p></div>
+<div><div class="tags" style="background:#2a150c;padding:16px;border-radius:12px">${tag("21:45")}${tag("21:45", { on: true })}${tag("21:45", { sala: "Anteo" })}</div><p class="cap">al buio</p></div>
+</div>
+<div class="frames" style="margin-top:24px">
+<div><div class="vit">${vrow("17:30", "Il canto della foresta", "Centrale, 0,6 km", P.b, false)}${vrow("18:00", "2001: Odissea nello spazio", "Arlecchino, 0,6 km", P.k2001, true)}${vrow("19:00", "Fjord", "Anteo, 1,7 km", P.a, false)}</div><p class="cap">vetrina di Stasera, chiaro</p></div>
+<div><div class="vit dark">${vrow("17:30", "Il canto della foresta", "Centrale, 0,6 km", P.b, false)}${vrow("18:00", "2001: Odissea nello spazio", "Arlecchino, 0,6 km", P.k2001, true)}${vrow("19:00", "Fjord", "Anteo, 1,7 km", P.a, false)}</div><p class="cap">vetrina di Stasera, scuro</p></div>
+</div></section>`;
+</script>
+</body>
+</html>
